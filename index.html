@@ -866,6 +866,9 @@ section { padding: 72px 0; }
 .q-tb { color: #5eead4; }
 .q-cursor { display: inline-block; width: 8px; height: 16px; background: #7cc4ff; border-radius: 1px; animation: q-blink 1.1s steps(1) infinite; }
 @keyframes q-blink { 50% { opacity: 0; } }
+/* Hero: the Python line takes the place of the "Hello, I'm" label */
+.hero .query { margin-bottom: 18px; }
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
 /* The query types itself, one character at a time, when its heading scrolls into view */
 .query .q-type { display: inline-block; white-space: pre; clip-path: inset(0 100% 0 0); }
 .visible .query .q-type { animation: q-type var(--q-dur, 700ms) steps(var(--q-n, 20), end) 150ms forwards; }
@@ -1408,7 +1411,8 @@ section { padding: 72px 0; }
 <header class="hero" id="home">
   <div class="container hero-grid">
     <div class="reveal">
-      <span class="tag">Hello, I'm</span>
+      <p class="query" aria-hidden="true"><span class="q-prompt">&gt;&gt;&gt;</span><span><span class="q-kw">print</span>(<span class="q-tb">&quot;Hello, I&#39;m&quot;</span>)</span><span class="q-cursor"></span></p>
+      <span class="sr-only">Hello, I'm</span>
       <div class="hero-name">
         <span class="grid-bg grid-bg--hero" aria-hidden="true"></span>
         <h1>Hossain <span>Alvi</span></h1>
@@ -1499,7 +1503,7 @@ section { padding: 72px 0; }
   <div class="container">
     <div class="section-head reveal">
       <span class="grid-bg" aria-hidden="true"></span>
-      <p class="query" aria-hidden="true"><span class="q-prompt">&gt;</span><span><span class="q-kw">SELECT</span> * <span class="q-kw">FROM</span> <span class="q-tb">projects</span>;</span><span class="q-cursor"></span></p>
+      <p class="query" aria-hidden="true"><span class="q-prompt">&gt;</span><span><span class="q-kw">EVALUATE</span> <span class="q-tb">&#39;Projects&#39;</span></span><span class="q-cursor"></span></p>
       <h2>Projects</h2>
       <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-projects" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 34 L40 36 L78 24 L116 28 L154 17 L192 21 L230 11 L268 14 L306 6 L338 8" stroke="url(#spark-projects)"/><circle class="halo" cx="338" cy="8" r="8"/><circle class="pt" cx="338" cy="8" r="4"/></svg>
       <p>Analytics projects from my MBA at IMC and my internship at TDAI.</p>
@@ -1593,7 +1597,7 @@ section { padding: 72px 0; }
   <div class="container">
     <div class="section-head reveal">
       <span class="grid-bg" aria-hidden="true"></span>
-      <p class="query" aria-hidden="true"><span class="q-prompt">&gt;</span><span><span class="q-kw">SELECT</span> * <span class="q-kw">FROM</span> <span class="q-tb">education</span>;</span><span class="q-cursor"></span></p>
+      <p class="query" aria-hidden="true"><span class="q-prompt">fx</span><span>=<span class="q-kw">SORT</span>(<span class="q-tb">Education</span>, 1, -1)</span><span class="q-cursor"></span></p>
       <h2>Education</h2>
       <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-education" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 40 L40 37 L78 35 L116 30 L154 31 L192 24 L230 20 L268 17 L306 10 L338 6" stroke="url(#spark-education)"/><circle class="halo" cx="338" cy="6" r="8"/><circle class="pt" cx="338" cy="6" r="4"/></svg>
       <p>The study behind my analysis, from IT foundations to business analytics.</p>
@@ -1622,7 +1626,7 @@ section { padding: 72px 0; }
   <div class="container">
     <div class="section-head reveal">
       <span class="grid-bg" aria-hidden="true"></span>
-      <p class="query" aria-hidden="true"><span class="q-prompt">&gt;</span><span><span class="q-kw">SELECT</span> * <span class="q-kw">FROM</span> <span class="q-tb">experience</span>;</span><span class="q-cursor"></span></p>
+      <p class="query" aria-hidden="true"><span class="q-prompt">&gt;&gt;&gt;</span><span>spark.<span class="q-kw">table</span>(<span class="q-tb">&quot;experience&quot;</span>).<span class="q-kw">show</span>()</span><span class="q-cursor"></span></p>
       <h2>Experience</h2>
       <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-experience" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 30 L40 34 L78 26 L116 31 L154 20 L192 24 L230 14 L268 18 L306 9 L338 5" stroke="url(#spark-experience)"/><circle class="halo" cx="338" cy="5" r="8"/><circle class="pt" cx="338" cy="5" r="4"/></svg>
       <p>Hands-on work, from client websites to data analysis.</p>
@@ -1663,7 +1667,7 @@ section { padding: 72px 0; }
   <div class="container">
     <div class="section-head reveal">
       <span class="grid-bg" aria-hidden="true"></span>
-      <p class="query" aria-hidden="true"><span class="q-prompt">&gt;</span><span><span class="q-kw">SELECT</span> * <span class="q-kw">FROM</span> <span class="q-tb">certifications</span>;</span><span class="q-cursor"></span></p>
+      <p class="query" aria-hidden="true"><span class="q-prompt">fx</span><span>= <span class="q-kw">Table.SelectRows</span>(<span class="q-tb">Certifications</span>, <span class="q-kw">each</span> [Verified])</span><span class="q-cursor"></span></p>
       <h2>Certifications</h2>
       <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-certifications" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 36 L40 32 L78 34 L116 26 L154 22 L192 25 L230 16 L268 12 L306 13 L338 6" stroke="url(#spark-certifications)"/><circle class="halo" cx="338" cy="6" r="8"/><circle class="pt" cx="338" cy="6" r="4"/></svg>
     </div>
@@ -1690,7 +1694,7 @@ section { padding: 72px 0; }
 <section id="contact" class="contact">
   <div class="container contact-box">
     <span class="grid-bg" aria-hidden="true"></span>
-    <div class="reveal"><p class="query" aria-hidden="true"><span class="q-prompt">&gt;</span><span><span class="q-kw">SELECT</span> * <span class="q-kw">FROM</span> <span class="q-tb">contact</span>;</span><span class="q-cursor"></span></p></div>
+    <div class="reveal"><p class="query" aria-hidden="true"><span class="q-prompt">$</span><span><span class="q-kw">git commit</span> -m <span class="q-tb">&quot;contact&quot;</span></span><span class="q-cursor"></span></p></div>
     <div class="contact-badge reveal"><span class="dot" aria-hidden="true"></span>Open to Data &amp; Business Analyst Roles</div>
     <h2 class="reveal">Let's make your numbers <span>talk.</span></h2>
     <svg class="spark spark--center reveal" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-contact" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 32 L40 28 L78 33 L116 24 L154 27 L192 18 L230 21 L268 12 L306 15 L338 7" stroke="url(#spark-contact)"/><circle class="halo" cx="338" cy="7" r="8"/><circle class="pt" cx="338" cy="7" r="4"/></svg>
