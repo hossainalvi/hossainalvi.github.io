@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en-AU" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects | Hossain Alvi – Data &amp; Business Analyst in Tasmania</title>
+<meta name="description" content="Data analytics projects by Hossain Alvi, from an MBA in Business Analytics at IMC and an internship at TDAI.">
+<link rel="canonical" href="https://hossainalvi.github.io/projects.html">
+<link rel="icon" type="image/png" href="images/favicon/favicon.png">
+<link rel="apple-touch-icon" href="images/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- STEP 3: background layer (glows + grain), behind everything -->
+<div class="bg-glows" aria-hidden="true">
+  <span class="glow glow--1"></span>
+  <span class="glow glow--2"></span>
+  <span class="glow glow--3"></span>
+  <span class="glow glow--4"></span>
+  <span class="glow glow--5"></span>
+  <span class="glow glow--6"></span>
+  <span class="glow glow--7"></span>
+</div>
+<div class="bg-grain" aria-hidden="true"></div>
+
+<main>
+<section id="projects" class="all-projects">
+  <div class="container">
+    <a class="text-link page-back" href="./#projects"><span class="arrow" aria-hidden="true">&rarr;</span> Back to home</a>
+
+    <div class="section-head reveal visible">
+      <span class="grid-bg" aria-hidden="true"></span>
+      <h1 class="h2-like">Projects</h1>
+      <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-all-projects" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 34 L40 36 L78 24 L116 28 L154 17 L192 21 L230 11 L268 14 L306 6 L338 8" stroke="url(#spark-all-projects)"/><circle class="halo" cx="338" cy="8" r="8"/><circle class="pt" cx="338" cy="8" r="4"/></svg>
+    </div>
+
+    <!-- The cards are read from the Projects section of index.html, so each card is written only once. -->
+    <div class="projects-grid" id="all-projects">
+      <noscript><p class="proj-empty">Turn on JavaScript to see the projects, or go back to the home page.</p></noscript>
+    </div>
+  </div>
+</section>
+</main>
+
+<script>
+{
+  const grid = document.getElementById('all-projects');
+  fetch('index.html')
+    .then(r => r.text())
+    .then(html => {
+      const home = new DOMParser().parseFromString(html, 'text/html');
+      const cards = home.querySelectorAll('#projects .projects-grid > a.project');
+      cards.forEach((card, i) => {
+        const c = document.importNode(card, true);
+        c.classList.remove('hide');
+        c.style.transitionDelay = Math.min(i, 8) * 70 + 'ms';
+        grid.append(c);
+      });
+      if (!cards.length) grid.innerHTML = '<p class="proj-empty">No projects yet.</p>';
+      requestAnimationFrame(() => requestAnimationFrame(() => grid.querySelectorAll('.reveal').forEach(c => c.classList.add('visible'))));
+      setTimeout(() => grid.querySelectorAll('.project').forEach(c => { c.style.transitionDelay = ''; }), 1500);
+    })
+    .catch(() => { grid.innerHTML = '<p class="proj-empty">The projects could not load. <a class="text-link" href="./#projects">See them on the home page</a></p>'; });
+}
+</script>
+</body>
+</html>
