@@ -1,29 +1,165 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>YouTube Trending Videos Clustering | Hossain Alvi</title>
-<!-- Hidden from search results while the page is empty. Delete this line when the content is added. -->
-<meta name="robots" content="noindex">
+<meta name="description" content="Case study: K-Means clustering of 16,200 YouTube trending-video observations from Brazil, built in KNIME by Hossain Alvi.">
+<link rel="canonical" href="https://hossainalvi.github.io/projects/youtube-trending-clustering.html">
 <link rel="icon" type="image/png" href="../images/favicon/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="project.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
-<main class="page">
-  <a class="back" href="../#projects"><span class="arrow" aria-hidden="true">&larr;</span> Back to projects</a>
-  <h1>YouTube Trending Videos Clustering</h1>
 
-  <!-- PAGE CONTENT: add this project's case study here -->
-  <div class="content"></div>
+<header class="cs-bar" id="bar">
+  <div class="wrap">
+    <a class="pill-link" href="../projects.html"><span aria-hidden="true">&larr;</span> All projects</a>
+    <span class="cs-bar-title" aria-hidden="true">YouTube Trending Videos Clustering</span>
+    <span class="cs-bar-space" aria-hidden="true"></span>
+  </div>
+</header>
 
-  <!-- SAVED FROM THE OLD CARD, ready to use on this page:
-       Longer text: Grouped 16,200 trending YouTube videos from Brazil into four clusters using K-means on views, likes, dislikes and comments. Built the workflow in KNIME with min-max normalisation and scatter plots coloured by cluster. Group project.
-       Skill tags: KNIME, K-means, Normalisation
-       Link: View on KNIME Hub -> https://hub.knime.com/s/0ugQFmacHbmKiSat -->
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="cs-hero" id="top">
+    <div>
+      <p class="cs-kicker"><b>01</b>Case study · KNIME clustering</p>
+      <h1>YouTube Trending Videos <span>Clustering</span></h1>
+      <p class="cs-lead">K-Means clustering of 16,200 trending-video observations from Brazil, built in KNIME to compare reach and interaction.</p>
+      <p class="cs-role">Group project · <strong>I designed the project and the KNIME workflow.</strong></p>
+      <div class="chips"><span class="chip">KNIME</span><span class="chip">K-Means</span><span class="chip">Normalisation</span><span class="chip">Unsupervised learning</span></div>
+      <div class="cs-actions">
+        <a class="btn btn-primary" href="https://hub.knime.com/s/0ugQFmacHbmKiSat" target="_blank" rel="noopener">View workbook <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#findings">Key findings</a>
+      </div>
+    </div>
+    <div class="cs-feature">
+      <span class="badge badge--top">k = 4<small>clusters</small></span>
+      <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Youtube_Trending_Analysis</span></div><button class="shot" type="button" data-lb data-title="Full KNIME workflow" data-cap="CSV Reader → Column Filter → Normalizer → k-Means, then a coloured scatter plot and a GroupBy summary exported to CSV" aria-label="View larger: Full KNIME workflow"><img src="../images/projects/youtube-trending-clustering/workflow.webp" width="1390" height="825" alt="The full KNIME workflow: CSV Reader, Column Filter, Normalizer and k-Means, branching to Color Palette Designer and Scatter Plot, and to GroupBy and CSV Writer" fetchpriority="high"></button></div>
+      <span class="badge badge--bottom">16,200<small>observations</small></span>
+    </div>
+  </section>
+
+  <!-- 01 SHORT VERSION -->
+  <section class="cs-section reveal" id="overview">
+    <p class="cs-label">01 · In 30 seconds</p>
+    <h2>The short version</h2>
+    <div class="story">
+      <div class="card"><h3>The question</h3><p>How does engagement differ across 16,200 YouTube trending-video observations from Brazil?</p></div>
+      <div class="card"><h3>What I did</h3><p>Kept views, likes, dislikes and comments, scaled them to 0–1 with min–max normalisation, and grouped them with K-Means (k = 4) in KNIME.</p></div>
+      <div class="card"><h3>What I found</h3><p>Engagement is very uneven: 14,401 observations sit in the minimal-engagement cluster and only 35 in the high-engagement one.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat card"><b>16,200</b><span>Observations clustered</span></div>
+      <div class="stat card"><b>4</b><span>Engagement features</span></div>
+      <div class="stat card"><b>14,401</b><span>In the minimal-engagement cluster</span></div>
+      <div class="stat card"><b>35</b><span>In the high-engagement cluster</span></div>
+    </div>
+  </section>
+
+  <!-- 02 VISUALS -->
+  <section class="cs-section reveal" id="visuals">
+    <p class="cs-label">02 · Visual analysis</p>
+    <h2>KNIME outputs</h2>
+    <p class="cs-intro">Click any screenshot to see it full size.</p>
+    <div class="figs">
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Scatter Plot</span></div><button class="shot" type="button" data-lb data-title="Views against likes, by cluster" data-cap="Purple (cluster_3) and red (cluster_0) sit near the origin, blue (cluster_1) in the mid-range and green (cluster_2) furthest out" aria-label="View larger: Views against likes, by cluster"><img src="../images/projects/youtube-trending-clustering/scatter-plot.webp" width="1700" height="271" alt="Scatter plot of scaled views against scaled likes, coloured by cluster" loading="lazy"></button></div>
+        <figcaption><strong>Views against likes, by cluster</strong><span>Purple (cluster_3) and red (cluster_0) sit near the origin, blue (cluster_1) in the mid-range and green (cluster_2) furthest out. The plot is set to draw up to 2,500 rows.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">GroupBy</span></div><button class="shot" type="button" data-lb data-title="Cluster summary (GroupBy)" data-cap="Mean scaled values and number of observations for each cluster" aria-label="View larger: Cluster summary (GroupBy)"><img src="../images/projects/youtube-trending-clustering/cluster-summary.webp" width="1762" height="158" alt="GroupBy table with mean likes, dislikes, comments and views, and the count of observations for each of the four clusters" loading="lazy"></button></div>
+        <figcaption><strong>Cluster summary (GroupBy)</strong><span>Mean scaled likes, dislikes, comments and views for each cluster, with the number of observations in each.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 METHOD -->
+  <section class="cs-section reveal" id="process">
+    <p class="cs-label">03 · Method</p>
+    <h2>How it was done</h2>
+    <p class="cs-intro">Four steps in KNIME. Select one to see the detail.</p>
+    <div class="steps" role="tablist" aria-label="Method steps" style="--n: 4"><button class="step-tab" type="button" role="tab" id="tab-01" aria-controls="step-01" aria-selected="true" tabindex="0"><i>01</i>Prepare</button><button class="step-tab" type="button" role="tab" id="tab-02" aria-controls="step-02" aria-selected="false" tabindex="-1"><i>02</i>Scale</button><button class="step-tab" type="button" role="tab" id="tab-03" aria-controls="step-03" aria-selected="false" tabindex="-1"><i>03</i>Cluster</button><button class="step-tab" type="button" role="tab" id="tab-04" aria-controls="step-04" aria-selected="false" tabindex="-1"><i>04</i>Summarise</button></div>
+      <div class="step-panel card" role="tabpanel" id="step-01" aria-labelledby="tab-01">
+        <span class="step-num" aria-hidden="true">01</span>
+        <div><h3>Prepare the data</h3><p>Read BR_Trending.csv (16,200 rows, 13 columns), then kept the four engagement columns: views, likes, dislikes and comments.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Column Filter</span></div><button class="shot" type="button" data-lb data-title="Column Filter settings" data-cap="The four engagement columns kept for clustering" aria-label="View larger: Column Filter settings"><img src="../images/projects/youtube-trending-clustering/step-column-filter.webp" width="382" height="338" alt="KNIME Column Filter settings with views, likes, dislikes and comments included" loading="lazy"></button></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-02" aria-labelledby="tab-02" hidden>
+        <span class="step-num" aria-hidden="true">02</span>
+        <div><h3>Scale to 0–1</h3><p>Min–max normalised all four columns to a 0–1 range, so large view counts don’t dominate the distance calculation.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Normalizer</span></div><button class="shot" type="button" data-lb data-title="Normalizer settings" data-cap="Min–max normalisation on views, likes, dislikes and comments" aria-label="View larger: Normalizer settings"><img src="../images/projects/youtube-trending-clustering/step-normalizer.webp" width="382" height="462" alt="KNIME Normalizer settings using min–max normalisation with a minimum of 0" loading="lazy"></button></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-03" aria-labelledby="tab-03" hidden>
+        <span class="step-num" aria-hidden="true">03</span>
+        <div><h3>Group with K-Means</h3><p>Grouped the scaled rows into 4 clusters, using random centroid initialisation and a fixed random seed.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">k-Means</span></div><button class="shot" type="button" data-lb data-title="k-Means settings" data-cap="4 clusters, random initialisation, static random seed" aria-label="View larger: k-Means settings"><img src="../images/projects/youtube-trending-clustering/step-kmeans.webp" width="382" height="490" alt="KNIME k-Means settings with 4 clusters, random initialisation and a static random seed" loading="lazy"></button></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-04" aria-labelledby="tab-04" hidden>
+        <span class="step-num" aria-hidden="true">04</span>
+        <div><h3>Visualise and summarise</h3><p>Coloured each cluster, plotted views against likes, then used GroupBy to get each cluster’s means and size, exported to CSV.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Scatter Plot</span></div><button class="shot" type="button" data-lb data-title="Scatter Plot settings" data-cap="Views against likes, coloured by Cluster, up to 2,500 rows" aria-label="View larger: Scatter Plot settings"><img src="../images/projects/youtube-trending-clustering/step-scatter-settings.webp" width="382" height="302" alt="KNIME Scatter Plot settings: views on the horizontal axis, likes on the vertical, coloured by Cluster, max rows 2500" loading="lazy"></button></div>
+      </div>
+  </section>
+
+  <!-- 04 FINDINGS -->
+  <section class="cs-section reveal" id="findings">
+    <p class="cs-label">04 · Key findings</p>
+    <h2>Four engagement tiers</h2>
+    <p class="cs-intro">Means are on the 0–1 scale, so they compare clusters, not real counts.</p>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Cluster</span><span>Mean likes (0–1)</span><span></span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>cluster_2 · High engagement</strong><small>35 observations · mean views 0.217, comments 0.299</small></div><div class="bar" aria-hidden="true"><span style="--w: 60.9%"></span></div><span class="rank-v">0.609</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>cluster_1 · Moderate engagement</strong><small>212 observations · mean views 0.046, comments 0.094</small></div><div class="bar" aria-hidden="true"><span style="--w: 25.0%"></span></div><span class="rank-v">0.250</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>cluster_0 · Low engagement</strong><small>1,552 observations · mean views 0.013, comments 0.032</small></div><div class="bar" aria-hidden="true"><span style="--w: 7.3%"></span></div><span class="rank-v">0.073</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>cluster_3 · Minimal engagement</strong><small>14,401 observations · mean views 0.001, comments 0.003</small></div><div class="bar" aria-hidden="true"><span style="--w: 0.6%"></span></div><span class="rank-v">0.006</span></div>
+    </div>
+    <div class="note card">
+      <h3>Keep in mind</h3>
+      <ul>
+        <li>Every dislikes value is zero, so dislikes didn’t help separate the clusters.</li>
+        <li>k = 4 wasn’t compared with other values, so it isn’t shown to be the best number of clusters.</li>
+        <li>A video can trend on several days, so some observations may be the same video.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEXT CASE STUDY -->
+  <a class="next card reveal" href="cochlear-stock-valuation.html">
+    <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">COH_Valuation_final.xlsx</span></div><div class="win-media"><span class="cover-text" aria-hidden="true">COH</span></div></div>
+    <div>
+      <p class="cs-label">Next case study</p>
+      <h2>Cochlear Limited Stock Valuation</h2>
+      <span class="read-next">Read next <span class="arrow" aria-hidden="true">&rarr;</span></span>
+    </div>
+  </a>
 </main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <nav aria-label="Contact">
+      <a href="mailto:alvihossain2584@gmail.com">alvihossain2584@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hossainalvi" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/hossainalvi" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p>Copyright &copy; <span id="year">2026</span> Hossain Alvi. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Larger view for screenshots -->
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-cap"><strong id="lb-title"></strong><span id="lb-count"></span></div>
+  <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot">&larr;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next screenshot">&rarr;</button>
+</dialog>
+
+<script src="case-study.js"></script>
 </body>
 </html>
