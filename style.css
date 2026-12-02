@@ -920,6 +920,8 @@ section { padding: 72px 0; }
 /* Picture slot: add <img class="win-img" src="images/projects/..." alt=""> inside .win-media */
 .win-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .win-media:has(.win-img) .cover-text { display: none; }
+/* Add win-img--fit to show the whole picture without cropping, on white (for screenshots with a white background) */
+.win-img--fit { object-fit: contain; padding: 10px; background: #ffffff; }
 .proj-label, .project-body .proj-label { margin: 0 0 6px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .project-body p.proj-short, .project-body .proj-full p { margin-bottom: 10px; }
 /* The whole card is a link to its project page */
