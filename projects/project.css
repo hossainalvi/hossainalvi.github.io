@@ -157,6 +157,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (hover: hover) { .next:hover { border-color: rgba(var(--accent-rgb), 0.5); } .next:hover .arrow { transform: translateX(4px); } }
 .next:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
 .next .win-media { display: grid; place-items: center; height: 170px; background: linear-gradient(160deg, rgba(30, 58, 138, 0.45), rgba(7, 18, 38, 0.30)); }
+.next .win-media:has(.next-img) { height: auto; aspect-ratio: 1264 / 800; }
+.next-img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .next .cover-text { font-family: "Space Grotesk", sans-serif; font-size: 2.6rem; color: var(--accent); }
 .next h2 { font-size: clamp(1.5rem, 3vw, 2rem); margin: 4px 0 10px; }
 .read-next { display: inline-flex; align-items: center; gap: 8px; color: var(--accent); font-weight: 600; font-size: 0.9rem; }
