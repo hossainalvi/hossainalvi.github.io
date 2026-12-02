@@ -1,29 +1,182 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Cochlear Limited Stock Valuation | Hossain Alvi</title>
-<!-- Hidden from search results while the page is empty. Delete this line when the content is added. -->
-<meta name="robots" content="noindex">
+<meta name="description" content="Case study: a free-cash-flow based dividend discount model valuing Cochlear Limited (ASX: COH) in Excel, by Hossain Alvi.">
+<link rel="canonical" href="https://hossainalvi.github.io/projects/cochlear-stock-valuation.html">
 <link rel="icon" type="image/png" href="../images/favicon/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="project.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
-<main class="page">
-  <a class="back" href="../#projects"><span class="arrow" aria-hidden="true">&larr;</span> Back to projects</a>
-  <h1>Cochlear Limited Stock Valuation</h1>
 
-  <!-- PAGE CONTENT: add this project's case study here -->
-  <div class="content"></div>
+<header class="cs-bar" id="bar">
+  <div class="wrap">
+    <a class="pill-link" href="../projects.html"><span aria-hidden="true">&larr;</span> All projects</a>
+    <span class="cs-bar-title" aria-hidden="true">Cochlear Limited Stock Valuation</span>
+    <span class="cs-bar-space" aria-hidden="true"></span>
+  </div>
+</header>
 
-  <!-- SAVED FROM THE OLD CARD, ready to use on this page:
-       Longer text: Valued Cochlear (ASX: COH) with a free-cash-flow based dividend discount model in Excel. The model gave $1,104.63 per share against a market price of $121.75 (30 June 2026), rating the stock undervalued. With r (9.71%) and g (9.41%) this close, the result is very sensitive to small changes. Group project: I built the growth and valuation calculations.
-       Skill tags: Excel, DDM, Free cash flow
-       Link: Download Excel model -> ../assets/COH_Valuation_final.xlsx -->
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="cs-hero" id="top">
+    <div>
+      <p class="cs-kicker"><b>02</b>Case study · Equity valuation</p>
+      <h1>Cochlear Limited <span>Stock Valuation</span></h1>
+      <p class="cs-lead">A free-cash-flow based dividend discount model valuing Cochlear (ASX: COH) in Excel, from FY2024–FY2026 cash flows.</p>
+      <p class="cs-role">Group project (3 members) · <strong>I built the FCF growth and valuation calculations in Excel, and tested alternative companies when the model gave unrealistic results.</strong></p>
+      <div class="chips"><span class="chip">Excel</span><span class="chip">DDM</span><span class="chip">Free cash flow</span><span class="chip">FORECAST</span></div>
+      <div class="cs-actions">
+        <a class="btn btn-primary" href="../assets/COH_Valuation_final.xlsx" download>Download workbook <span class="arrow" aria-hidden="true">&darr;</span></a>
+        <a class="btn btn-ghost" href="#findings">Key findings</a>
+      </div>
+    </div>
+    <div class="cs-feature">
+      <span class="badge badge--top">$1,104.63<small>value per share</small></span>
+      <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">COH_Valuation_final.xlsx</span></div><button class="shot" type="button" data-lb data-title="Valuation inputs to verdict" data-cap="D1, g, r and r − g, then company value, value per share and the market comparison" aria-label="View larger: Valuation inputs to verdict"><img src="../images/projects/cochlear-stock-valuation/inputs-verdict.webp" width="1083" height="834" alt="Excel rows 23 to 40: valuation inputs, company value, value per share of $1,104.63, market price of $121.75, difference of $982.88 and the verdict Undervalued" fetchpriority="high"></button></div>
+      <span class="badge badge--bottom">$121.75<small>market price</small></span>
+    </div>
+  </section>
+
+  <!-- 01 SHORT VERSION -->
+  <section class="cs-section reveal" id="overview">
+    <p class="cs-label">01 · In 30 seconds</p>
+    <h2>The short version</h2>
+    <div class="story">
+      <div class="card"><h3>The question</h3><p>What is one Cochlear (ASX: COH) share worth under a free-cash-flow based dividend discount model?</p></div>
+      <div class="card"><h3>What I did</h3><p>Forecast FY2027 free cash flow from FY2024–FY2026 data, averaged the growth rates for g, used ROA as r and valued the company as D1 ÷ (r − g).</p></div>
+      <div class="card"><h3>What I found</h3><p>The model gives $1,104.63 a share against a $121.75 market price, so COH rates undervalued, but r − g is only 0.2982%, so the result is extremely sensitive.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat card"><b>$1,104.63</b><span>Model value per share</span></div>
+      <div class="stat card"><b>$121.75</b><span>Market price, 30 June 2026</span></div>
+      <div class="stat card"><b>9.4118%</b><span>Average growth rate, g</span></div>
+      <div class="stat card"><b>0.2982%</b><span>Gap between r and g</span></div>
+    </div>
+  </section>
+
+  <!-- 02 VISUALS -->
+  <section class="cs-section reveal" id="visuals">
+    <p class="cs-label">02 · Visual analysis</p>
+    <h2>Excel model</h2>
+    <p class="cs-intro">Click any screenshot to see it full size.</p>
+    <div class="figs">
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">COH_Valuation_final.xlsx</span></div><button class="shot" type="button" data-lb data-title="Free cash flow and growth" data-cap="FY2024–FY2026 from Yahoo Finance, FY2027 forecast, and the average growth rate" aria-label="View larger: Free cash flow and growth"><img src="../images/projects/cochlear-stock-valuation/fcf-growth.webp" width="2024" height="676" alt="Excel rows 8 to 21: free cash flow for FY2024 to FY2026 and the FY2027 forecast, the three year-on-year growth rates and the average g of 9.4118%" loading="lazy"></button></div>
+        <figcaption><strong>Free cash flow and growth</strong><span>FY2024–FY2026 free cash flow from Yahoo Finance, the FY2027 forecast, and the three growth rates that average to g = 9.4118%.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">COH_Valuation_final.xlsx</span></div><button class="shot" type="button" data-lb data-title="Why FY2023 was left out" data-cap="With FY2023 included, g is 9.7606%, above r" aria-label="View larger: Why FY2023 was left out"><img src="../images/projects/cochlear-stock-valuation/fy2023-check.webp" width="2024" height="436" alt="Excel rows 45 to 51: with FY2023 included the four growth rates average 9.7606%, above r, so the model gives a negative value" loading="lazy"></button></div>
+        <figcaption><strong>Why FY2023 was left out</strong><span>Adding FY2023 makes the average g 9.7606%, just above r (9.71%), so r − g turns negative and the value comes out negative.</span></figcaption>
+      </figure>
+      <figure class="fig fig--tall">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">COH_Valuation_final.xlsx</span></div><button class="shot" type="button" data-lb data-title="The full model" data-cap="The whole Valuation sheet, from free cash flow to the verdict" aria-label="View larger: The full model"><img src="../images/projects/cochlear-stock-valuation/full-model.webp" width="1629" height="1930" alt="The whole Valuation sheet in Excel, rows 1 to 51" loading="lazy"></button></div>
+        <figcaption><strong>The full model</strong><span>The whole Valuation sheet on one page, from free cash flow to the verdict.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 METHOD -->
+  <section class="cs-section reveal" id="process">
+    <p class="cs-label">03 · Method</p>
+    <h2>How it was done</h2>
+    <p class="cs-intro">Five steps in Excel. Select one to see the detail.</p>
+    <div class="steps" role="tablist" aria-label="Method steps" style="--n: 5"><button class="step-tab" type="button" role="tab" id="tab-01" aria-controls="step-01" aria-selected="true" tabindex="0"><i>01</i>Collect</button><button class="step-tab" type="button" role="tab" id="tab-02" aria-controls="step-02" aria-selected="false" tabindex="-1"><i>02</i>Forecast</button><button class="step-tab" type="button" role="tab" id="tab-03" aria-controls="step-03" aria-selected="false" tabindex="-1"><i>03</i>Growth</button><button class="step-tab" type="button" role="tab" id="tab-04" aria-controls="step-04" aria-selected="false" tabindex="-1"><i>04</i>Value</button><button class="step-tab" type="button" role="tab" id="tab-05" aria-controls="step-05" aria-selected="false" tabindex="-1"><i>05</i>Compare</button></div>
+      <div class="step-panel card" role="tabpanel" id="step-01" aria-labelledby="tab-01">
+        <span class="step-num" aria-hidden="true">01</span>
+        <div><h3>Collect free cash flow</h3><p>Entered FY2024–FY2026 free cash flow from Yahoo Finance: $299.0m, $135.0m and $277.3m.</p></div>
+        <div class="formula"><small>Source</small><code>Yahoo Finance cash flow statement</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-02" aria-labelledby="tab-02" hidden>
+        <span class="step-num" aria-hidden="true">02</span>
+        <div><h3>Forecast FY2027</h3><p>Forecast FY2027 free cash flow with Excel’s FORECAST function, giving $215.4m as D1.</p></div>
+        <div class="formula"><small>Formula</small><code>=FORECAST(E11, B10:D10, B11:D11)</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-03" aria-labelledby="tab-03" hidden>
+        <span class="step-num" aria-hidden="true">03</span>
+        <div><h3>Find the growth rate</h3><p>Worked out each year-on-year growth rate, then averaged the three to get g = 9.4118%.</p></div>
+        <div class="formula"><small>Formulas</small><code>=(C10-B10)/B10<br>=AVERAGE(C18:E18)</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-04" aria-labelledby="tab-04" hidden>
+        <span class="step-num" aria-hidden="true">04</span>
+        <div><h3>Value the company</h3><p>Used ROA (9.71%) as r, valued the company as D1 ÷ (r − g) = $72.24 billion, then divided by 65.4 million shares.</p></div>
+        <div class="formula"><small>Formulas</small><code>=B24/B27<br>=B30/B32</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-05" aria-labelledby="tab-05" hidden>
+        <span class="step-num" aria-hidden="true">05</span>
+        <div><h3>Compare with the market</h3><p>Compared the $1,104.63 value per share with the $121.75 closing price on 30 June 2026.</p></div>
+        <div class="formula"><small>Formula</small><code>=IF(B35&gt;B38, &quot;Undervalued&quot;, &quot;Overvalued&quot;)</code></div>
+      </div>
+  </section>
+
+  <!-- 04 FINDINGS -->
+  <section class="cs-section reveal" id="findings">
+    <p class="cs-label">04 · Key findings</p>
+    <h2>Undervalued on paper, with a caveat</h2>
+    <p class="cs-intro">The model rates COH undervalued, but the result rests on a very small gap between r and g.</p>
+    <h3 class="rank-title">Model against market</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Per share</span><span></span><span></span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Model value per share</strong><small>Company value $72.24 billion ÷ 65.4 million shares</small></div><div class="bar" aria-hidden="true"><span style="--w: 100%"></span></div><span class="rank-v">$1,104.63</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Market price</strong><small>COH.AX closing price, 30 June 2026</small></div><div class="bar" aria-hidden="true"><span style="--w: 11.0%"></span></div><span class="rank-v">$121.75</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>Gap</strong><small>Model value above market price, about 807%</small></div><div class="bar" aria-hidden="true"><span style="--w: 89.0%"></span></div><span class="rank-v">$982.88</span></div>
+    </div>
+    <h3 class="rank-title">Why the number is so large</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Input</span><span></span><span></span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Required return, r</strong><small>Return on assets (ROA) from Yahoo Finance</small></div><div class="bar" aria-hidden="true"><span style="--w: 97.1%"></span></div><span class="rank-v">9.71%</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Growth rate, g</strong><small>Average of the three year-on-year growth rates</small></div><div class="bar" aria-hidden="true"><span style="--w: 94.1%"></span></div><span class="rank-v">9.4118%</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>r − g</strong><small>The small gap the whole valuation divides by</small></div><div class="bar" aria-hidden="true"><span style="--w: 3.0%"></span></div><span class="rank-v">0.2982%</span></div>
+    </div>
+    <div class="note card">
+      <h3>Keep in mind</h3>
+      <ul>
+        <li>The FY2026 cash-flow recovery came largely from working capital, not equal earnings growth.</li>
+        <li>Gross margin fell from 74% to 71% and underlying net profit fell 22% to $322.4m in FY2026.</li>
+        <li>On 22 April 2026 Cochlear cut its FY2026 profit guidance and the share price fell 40.7% to $99.58.</li>
+        <li>The model doesn’t fully capture margin pressure, the lower guidance or demand and geographic risks.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEXT CASE STUDY -->
+  <a class="next card reveal" href="netflix-content-analysis.html">
+    <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Tableau Public</span></div><div class="win-media"><span class="cover-text" aria-hidden="true">2016&ndash;25</span></div></div>
+    <div>
+      <p class="cs-label">Next case study</p>
+      <h2>Netflix Content Analysis</h2>
+      <span class="read-next">Read next <span class="arrow" aria-hidden="true">&rarr;</span></span>
+    </div>
+  </a>
 </main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <nav aria-label="Contact">
+      <a href="mailto:alvihossain2584@gmail.com">alvihossain2584@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hossainalvi" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/hossainalvi" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+    <p>Copyright &copy; <span id="year">2026</span> Hossain Alvi. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Larger view for screenshots -->
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-cap"><strong id="lb-title"></strong><span id="lb-count"></span></div>
+  <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot">&larr;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next screenshot">&rarr;</button>
+</dialog>
+
+<script src="case-study.js"></script>
 </body>
 </html>
