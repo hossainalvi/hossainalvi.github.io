@@ -4,19 +4,19 @@
    ===================================================================== */
 :root {
   /* Colours */
-  --bg: #071226;
+  --bg: #0d1b31;            /* softer navy (was #071226) */
   --text: #e8eef8;
   --muted: #a3b3cb;
   --accent: #4da3ff;            /* site blue (same as Download CV) */
   --accent-2: #7cc4ff;
   --accent-rgb: 77, 163, 255;
   --line: rgba(255, 255, 255, 0.10);
-  --solid-card: #102446;
+  --solid-card: #16294a;
 
   /* Glass */
   --glass-fill: rgba(255, 255, 255, 0.055);
   --glass-sheen: rgba(255, 255, 255, 0.06);       /* soft brightening at the top */
-  --glass-fallback: rgba(16, 33, 62, 0.94);       /* used when backdrop-filter is not supported */
+  --glass-fallback: rgba(24, 42, 72, 0.94);       /* used when backdrop-filter is not supported */
   --glass-blur: 18px;
   --glass-sat: 170%;
   --glass-border: rgba(255, 255, 255, 0.12);
@@ -50,7 +50,7 @@
   /* Layout */
   --radius: 18px;
   --max: 1120px;
-  --glow-opacity: 1;
+  --glow-opacity: 0.72;     /* glows toned down for a softer background */
 }
 
 /* Light theme: set data-theme="light" on <html> to use it */
@@ -351,11 +351,11 @@ h1, h2, h3 { font-family: "Space Grotesk", sans-serif; line-height: 1.2; }
   100% { transform: translate3d(calc(var(--dx) * -0.6), calc(var(--dy) * 0.5), 0) scale(0.95); }
 }
 /* Positions alternate left / right / centre down the page */
-.glow--1 { top: -6%;  left: -14%; width: min(62vw, 780px); height: min(52vw, 640px); --c: rgba(29, 78, 216, 0.42);  --t: 26s; --dx: 40px;  --dy: 30px;  --ds: 1.06; }
+.glow--1 { top: -6%;  left: -14%; width: min(62vw, 780px); height: min(52vw, 640px); --c: rgba(37, 99, 235, 0.30);  --t: 26s; --dx: 40px;  --dy: 30px;  --ds: 1.06; }
 .glow--2 { top: 1%;   right: -12%; width: min(52vw, 640px); height: min(52vw, 640px); --c: rgba(56, 189, 248, 0.24); --t: 33s; --dx: -36px; --dy: 24px;  --ds: 1.08; }
 .glow--3 { top: 21%;  right: -8%;  width: min(56vw, 700px); height: min(40vw, 500px); --c: rgba(20, 184, 166, 0.15); --t: 38s; --dx: -30px; --dy: -26px; --ds: 1.05; }
 .glow--4 { top: 34%;  left: -16%;  width: min(60vw, 740px); height: min(52vw, 640px); --c: rgba(96, 165, 250, 0.17); --t: 22s; --dx: 34px;  --dy: -20px; --ds: 1.07; }
-.glow--5 { top: 53%;  left: 26%;   width: min(66vw, 820px); height: min(40vw, 500px); --c: rgba(30, 58, 138, 0.50);  --t: 35s; --dx: -40px; --dy: 22px;  --ds: 1.05; }
+.glow--5 { top: 53%;  left: 26%;   width: min(66vw, 820px); height: min(40vw, 500px); --c: rgba(37, 82, 170, 0.32);  --t: 35s; --dx: -40px; --dy: 22px;  --ds: 1.05; }
 .glow--6 { top: 69%;  right: -14%; width: min(50vw, 620px); height: min(46vw, 580px); --c: rgba(29, 78, 216, 0.28);  --t: 29s; --dx: -26px; --dy: -30px; --ds: 1.08; }
 .glow--7 { top: 84%;  left: 12%;   width: min(76vw, 940px); height: min(46vw, 600px); --c: rgba(56, 189, 248, 0.20); --t: 40s; --dx: 32px;  --dy: -24px; --ds: 1.04; }
 
@@ -845,7 +845,7 @@ section { padding: 72px 0; }
   place-items: center;
   height: 160px;
   border-radius: calc(var(--radius) - 1px) calc(var(--radius) - 1px) 0 0;
-  background: linear-gradient(160deg, rgba(30, 58, 138, 0.45), rgba(7, 18, 38, 0.30));
+  background: linear-gradient(160deg, rgba(30, 58, 138, 0.45), rgba(13, 27, 49, 0.30));
   border-bottom: 1px solid var(--line);
   box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), inset 0 -14px 30px rgba(0, 0, 0, 0.14);
 }
@@ -881,8 +881,8 @@ section { padding: 72px 0; }
   position: absolute;
   inset: 0;
   background:
-    radial-gradient(ellipse 60% 70% at 50% 55%, rgba(7, 18, 38, 0.80), rgba(7, 18, 38, 0.52) 100%),
-    linear-gradient(180deg, rgba(10, 28, 60, 0.40), rgba(7, 18, 38, 0.60));
+    radial-gradient(ellipse 60% 70% at 50% 55%, rgba(13, 27, 49, 0.80), rgba(13, 27, 49, 0.52) 100%),
+    linear-gradient(180deg, rgba(10, 28, 60, 0.40), rgba(13, 27, 49, 0.60));
 }
 :root[data-theme="light"] .cover-media::after {
   background:
@@ -908,14 +908,14 @@ section { padding: 72px 0; }
 .project.hide { display: none; }
 
 /* Window-style card top (Step 6 redesign) */
-.win { position: relative; margin: 4px 4px 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(7, 18, 38, 0.55); }
+.win { position: relative; margin: 4px 4px 0; border-radius: 14px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12); background: rgba(13, 27, 49, 0.55); }
 .win-bar { display: flex; align-items: center; gap: 10px; height: 34px; padding: 0 12px; background: rgba(255, 255, 255, 0.05); border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
 .win-dots { display: inline-flex; gap: 6px; flex-shrink: 0; }
 .win-dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
 .win-dots i:nth-child(2) { background: #febc2e; }
 .win-dots i:nth-child(3) { background: #28c840; }
 .win-file { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.76rem; color: #a3b3cb; }
-.win-media { position: relative; display: grid; place-items: center; height: 210px; background: linear-gradient(160deg, rgba(30, 58, 138, 0.45), rgba(7, 18, 38, 0.30)); }
+.win-media { position: relative; display: grid; place-items: center; height: 210px; background: linear-gradient(160deg, rgba(30, 58, 138, 0.45), rgba(13, 27, 49, 0.30)); }
 .win-media .cover-text { position: relative; font-family: "Space Grotesk", sans-serif; font-size: 2.6rem; color: var(--accent); opacity: 0.9; }
 /* Picture slot: add <img class="win-img" src="images/projects/..." alt=""> inside .win-media */
 .win-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
