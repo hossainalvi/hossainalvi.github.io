@@ -477,7 +477,7 @@
 <!-- ================= FOOTER (Step 14) ================= -->
 <footer class="site-footer">
   <div class="container">
-    <p>Copyright &copy; <span id="year">2026</span> Hossain Alvi. All rights reserved.</p>
+    <p>Copyright &copy; <span id="year">2027</span> Hossain Alvi. All rights reserved.</p>
   </div>
 </footer>
 
@@ -1009,7 +1009,7 @@ copyBtn.addEventListener('click', async () => {
 });
 
 /* ---------- Step 14: footer year ---------- */
-document.getElementById('year').textContent = new Date().getFullYear();
+document.getElementById('year').textContent = Math.max(2027, new Date().getFullYear());   /* shows 2027 now, then follows the calendar */
 </script>
 </body>
 </html>
