@@ -117,6 +117,13 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 .fig figcaption strong { display: block; font-family: "Space Grotesk", sans-serif; font-size: 1.08rem; margin-bottom: 4px; }
 .fig figcaption span { color: var(--muted); font-size: 0.93rem; }
 
+/* Two figures side by side on wide screens */
+.figs--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+/* Every chart in a paired grid gets the same frame, shown whole on white */
+.figs--2 .shot img { aspect-ratio: 16 / 9; object-fit: contain; background: #ffffff; }
+/* Next-project picture that should show whole, on white */
+.next-img--fit { object-fit: contain; padding: 8px; background: #ffffff; }
+
 /* Method: numbered steps, one panel shown at a time */
 .steps { position: relative; display: grid; grid-template-columns: repeat(var(--n, 4), minmax(0, 1fr)); margin-bottom: 20px; }
 .steps::before { content: ""; position: absolute; left: calc(50% / var(--n, 4)); right: calc(50% / var(--n, 4)); top: 22px; height: 1px; background: var(--line); }
@@ -205,6 +212,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 .rank-title { margin: 0 0 12px; font-size: 1.05rem; }
 
 @media (max-width: 900px) {
+  .figs--2 { grid-template-columns: minmax(0, 1fr); }
   .formula { justify-self: start; }
   .cs-hero { grid-template-columns: minmax(0, 1fr); gap: 48px; padding: 40px 0 72px; }
   .story { grid-template-columns: minmax(0, 1fr); gap: 28px; }
