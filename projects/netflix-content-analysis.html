@@ -1,29 +1,198 @@
 <!DOCTYPE html>
-<html lang="en-AU">
+<html lang="en-AU" class="no-js">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Netflix Content Analysis | Hossain Alvi</title>
-<!-- Hidden from search results while the page is empty. Delete this line when the content is added. -->
-<meta name="robots" content="noindex">
+<meta name="description" content="Case study: a Tableau dashboard of 200 Netflix titles from 2016 to 2025, by country, genre rating and year, by Hossain Alvi.">
+<link rel="canonical" href="https://hossainalvi.github.io/projects/netflix-content-analysis.html">
 <link rel="icon" type="image/png" href="../images/favicon/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="project.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
 </head>
 <body>
-<main class="page">
-  <a class="back" href="../#projects"><span class="arrow" aria-hidden="true">&larr;</span> Back to projects</a>
-  <h1>Netflix Content Analysis</h1>
 
-  <!-- PAGE CONTENT: add this project's case study here -->
-  <div class="content"></div>
+<header class="cs-bar" id="bar">
+  <div class="wrap">
+    <a class="pill-link" href="../projects.html"><span aria-hidden="true">&larr;</span> All projects</a>
+    <span class="cs-bar-title" aria-hidden="true">Netflix Content Analysis</span>
+    <span class="cs-bar-space" aria-hidden="true"></span>
+  </div>
+</header>
 
-  <!-- SAVED FROM THE OLD CARD, ready to use on this page:
-       Longer text: Analysed Netflix titles from 2016 to 2025 and built Tableau dashboards to tell the story of how the catalogue changed. Group project for Data Storytelling and Visualisation.
-       Skill tags: Tableau, Data storytelling
-       Link: View on Tableau Public -> https://public.tableau.com/views/NetflixDataAnalysis_17863509553160/NetflixContentDashboard?:language=en-US&amp;:display_count=n&amp;:origin=viz_share_link -->
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="cs-hero" id="top">
+    <div>
+      <p class="cs-kicker"><b>03</b>Case study · Data storytelling</p>
+      <h1>Netflix Content <span>Analysis</span></h1>
+      <p class="cs-lead">A Tableau dashboard of 200 Netflix titles from 2016 to 2025, showing where they come from, how they rate and how the mix is changing.</p>
+      <p class="cs-role">Coursework · <strong>Data Storytelling and Visualisation</strong></p>
+      <div class="chips"><span class="chip">Tableau</span><span class="chip">Data storytelling</span><span class="chip">Dashboard design</span></div>
+      <div class="cs-actions">
+        <a class="btn btn-primary" href="https://public.tableau.com/app/profile/hossain.alvi/viz/NetflixDataAnalysis_17863509553160/NetflixContentDashboard" target="_blank" rel="noopener">View workbook <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#findings">Key findings</a>
+      </div>
+    </div>
+    <div class="cs-feature">
+      <span class="badge badge--top">115<small>of 200 from the USA</small></span>
+      <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Netflix Content Dashboard</span></div><button class="shot" type="button" data-lb data-title="Netflix Content Dashboard" data-cap="The four charts together, with a shared colour key" aria-label="View larger: Netflix Content Dashboard"><img src="../images/projects/netflix-content-analysis/dashboard.webp" width="2400" height="1452" alt="The Netflix Content Dashboard in Tableau: titles by country, volume against rating, genre ratings, and USA against other countries by year" fetchpriority="high"></button></div>
+      <span class="badge badge--bottom">9.30<small>top genre rating</small></span>
+    </div>
+  </section>
+
+  <!-- 01 SHORT VERSION -->
+  <section class="cs-section reveal" id="overview">
+    <p class="cs-label">01 · In 30 seconds</p>
+    <h2>The short version</h2>
+    <div class="story">
+      <div class="card"><h3>The question</h3><p>Where do Netflix’s titles come from, which genres rate best, and has the mix changed since 2016?</p></div>
+      <div class="card"><h3>What I did</h3><p>Built one Tableau dashboard with four charts: titles by country, genre ratings, volume against rating, and the USA against other countries by year.</p></div>
+      <div class="card"><h3>What I found</h3><p>The USA made 115 of the 200 titles, but its releases fell from 16 in 2016 to 10 in 2025, while other countries rose from 4 to 10.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat card"><b>115 / 200</b><span>Titles from the USA</span></div>
+      <div class="stat card"><b>9.30</b><span>Average IMDb rating of nature documentaries</span></div>
+      <div class="stat card"><b>8.63</b><span>Canada’s average rating, the highest by country</span></div>
+      <div class="stat card"><b>14 vs 6</b><span>Other countries vs the USA in 2024</span></div>
+    </div>
+  </section>
+
+  <!-- 02 VISUALS -->
+  <section class="cs-section reveal" id="visuals">
+    <p class="cs-label">02 · Visual analysis</p>
+    <h2>Dashboard charts</h2>
+    <p class="cs-intro">Click any chart to see it full size.</p>
+    <div class="figs figs--2">
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Titles by country</span></div><button class="shot" type="button" data-lb data-title="Titles by country" data-cap="USA 115, UK 23, South Korea 20, then Spain 9" aria-label="View larger: Titles by country"><img src="../images/projects/netflix-content-analysis/bar.webp" width="2400" height="1195" alt="Bar chart: USA 115 titles, UK 23, South Korea 20, Spain 9, Germany 4, France 3, Canada 3, USA/France 2, UK/USA 2, Brazil 2" loading="lazy"></button></div>
+        <figcaption><strong>Titles by country</strong><span>The USA alone made 115 of the 200 titles, five times the UK’s 23.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Volume vs quality</span></div><button class="shot" type="button" data-lb data-title="Volume against rating" data-cap="Canada 8.63 and the UK 8.14 rate highest; the USA sits at 7.64" aria-label="View larger: Volume against rating"><img src="../images/projects/netflix-content-analysis/scatter.webp" width="1828" height="1041" alt="Scatter plot of number of titles on a log scale against average IMDb rating per country, with an average line" loading="lazy"></button></div>
+        <figcaption><strong>Volume against rating</strong><span>More titles doesn’t mean better ratings: Canada (8.63) and the UK (8.14) rate above the USA (7.64).</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Genre ratings</span></div><button class="shot" type="button" data-lb data-title="Genre ratings" data-cap="Nature Doc 9.30 at the top, Sci-Fi / Horror 8.34 at the bottom" aria-label="View larger: Genre ratings"><img src="../images/projects/netflix-content-analysis/genre.webp" width="2400" height="1168" alt="Dot plot of average IMDb rating for 15 genres, from Nature Doc at 9.30 down to Sci-Fi / Horror at 8.34" loading="lazy"></button></div>
+        <figcaption><strong>Genre ratings</strong><span>Nature documentaries lead with a 9.30 average IMDb rating, well clear of Drama / Legal at 8.90.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Titles by year</span></div><button class="shot" type="button" data-lb data-title="USA against other countries by year" data-cap="USA in red, other countries in grey, 2016 to 2025" aria-label="View larger: USA against other countries by year"><img src="../images/projects/netflix-content-analysis/line.webp" width="1850" height="1019" alt="Line chart of titles per year from 2016 to 2025: USA in red falling from 16 to 10, other countries in grey rising from 4 to 10" loading="lazy"></button></div>
+        <figcaption><strong>USA against other countries by year</strong><span>The USA (red) fell from 16 titles in 2016 to 10 in 2025, while other countries (grey) rose from 4 to 10.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 METHOD -->
+  <section class="cs-section reveal" id="process">
+    <p class="cs-label">03 · Method</p>
+    <h2>How it was done</h2>
+    <p class="cs-intro">Five steps in Tableau. Select one to see the detail.</p>
+    <div class="steps" role="tablist" aria-label="Method steps" style="--n: 5"><button class="step-tab" type="button" role="tab" id="tab-01" aria-controls="step-01" aria-selected="true" tabindex="0"><i>01</i>Count</button><button class="step-tab" type="button" role="tab" id="tab-02" aria-controls="step-02" aria-selected="false" tabindex="-1"><i>02</i>Rate</button><button class="step-tab" type="button" role="tab" id="tab-03" aria-controls="step-03" aria-selected="false" tabindex="-1"><i>03</i>Compare</button><button class="step-tab" type="button" role="tab" id="tab-04" aria-controls="step-04" aria-selected="false" tabindex="-1"><i>04</i>Track</button><button class="step-tab" type="button" role="tab" id="tab-05" aria-controls="step-05" aria-selected="false" tabindex="-1"><i>05</i>Combine</button></div>
+      <div class="step-panel card" role="tabpanel" id="step-01" aria-labelledby="tab-01">
+        <span class="step-num" aria-hidden="true">01</span>
+        <div><h3>Count titles by country</h3><p>Counted the 200 titles by country, with the USA in red and every other country in grey.</p></div>
+        <div class="formula"><small>Chart</small><code>Bar chart · Number of titles by country</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-02" aria-labelledby="tab-02" hidden>
+        <span class="step-num" aria-hidden="true">02</span>
+        <div><h3>Rate the genres</h3><p>Averaged IMDb ratings for each genre and sorted them from highest to lowest.</p></div>
+        <div class="formula"><small>Chart</small><code>Dot plot · Average IMDb rating by genre</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-03" aria-labelledby="tab-03" hidden>
+        <span class="step-num" aria-hidden="true">03</span>
+        <div><h3>Compare volume with quality</h3><p>Plotted each country’s number of titles, on a log scale, against its average IMDb rating, with an average line.</p></div>
+        <div class="formula"><small>Chart</small><code>Scatter plot · Titles (log scale) × average IMDb rating</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-04" aria-labelledby="tab-04" hidden>
+        <span class="step-num" aria-hidden="true">04</span>
+        <div><h3>Track the change over time</h3><p>Split each year’s titles into the USA and other countries, from 2016 to 2025.</p></div>
+        <div class="formula"><small>Chart</small><code>Line chart · Number of titles by year</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-05" aria-labelledby="tab-05" hidden>
+        <span class="step-num" aria-hidden="true">05</span>
+        <div><h3>Build the dashboard</h3><p>Put the four charts on one dashboard with a shared colour key, and gave each chart a headline that states its finding.</p></div>
+        <div class="formula"><small>Dashboard</small><code>Netflix Content Dashboard</code></div>
+      </div>
+  </section>
+
+  <!-- 04 FINDINGS -->
+  <section class="cs-section reveal" id="findings">
+    <p class="cs-label">04 · Key findings</p>
+    <h2>The USA leads on volume, not on ratings</h2>
+    <p class="cs-intro">The USA makes most of the titles, but smaller producers rate higher and other countries are catching up.</p>
+    <h3 class="rank-title">Most titles</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Country</span><span></span><span>Titles</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>USA</strong><small>More than half of all 200 titles</small></div><div class="bar" aria-hidden="true"><span style="--w: 100%"></span></div><span class="rank-v">115</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>UK</strong><small>Average IMDb rating 8.14</small></div><div class="bar" aria-hidden="true"><span style="--w: 20.0%"></span></div><span class="rank-v">23</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>South Korea</strong><small>Average IMDb rating 7.90</small></div><div class="bar" aria-hidden="true"><span style="--w: 17.4%"></span></div><span class="rank-v">20</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>Spain</strong><small>Average IMDb rating 7.46</small></div><div class="bar" aria-hidden="true"><span style="--w: 7.8%"></span></div><span class="rank-v">9</span></div>
+    </div>
+    <h3 class="rank-title">Highest average IMDb rating by country</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Country</span><span></span><span>IMDb</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Canada</strong><small>3 titles</small></div><div class="bar" aria-hidden="true"><span style="--w: 86.3%"></span></div><span class="rank-v">8.63</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>UK</strong><small>23 titles</small></div><div class="bar" aria-hidden="true"><span style="--w: 81.4%"></span></div><span class="rank-v">8.14</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>South Korea</strong><small>20 titles</small></div><div class="bar" aria-hidden="true"><span style="--w: 79.0%"></span></div><span class="rank-v">7.90</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>USA</strong><small>115 titles, just under the average line</small></div><div class="bar" aria-hidden="true"><span style="--w: 76.4%"></span></div><span class="rank-v">7.64</span></div>
+        <div class="rank-row"><span class="rank-n">05</span><div><strong>Germany</strong><small>4 titles</small></div><div class="bar" aria-hidden="true"><span style="--w: 76.0%"></span></div><span class="rank-v">7.60</span></div>
+        <div class="rank-row"><span class="rank-n">06</span><div><strong>Spain</strong><small>9 titles</small></div><div class="bar" aria-hidden="true"><span style="--w: 74.6%"></span></div><span class="rank-v">7.46</span></div>
+        <div class="rank-row"><span class="rank-n">07</span><div><strong>France</strong><small>3 titles</small></div><div class="bar" aria-hidden="true"><span style="--w: 63.3%"></span></div><span class="rank-v">6.33</span></div>
+    </div>
+    <h3 class="rank-title">Genres</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Genre</span><span></span><span>IMDb</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Nature Doc</strong><small>Highest-rated genre</small></div><div class="bar" aria-hidden="true"><span style="--w: 93.0%"></span></div><span class="rank-v">9.30</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Drama / Legal</strong><small></small></div><div class="bar" aria-hidden="true"><span style="--w: 89.0%"></span></div><span class="rank-v">8.90</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>Animation / Action</strong><small></small></div><div class="bar" aria-hidden="true"><span style="--w: 88.5%"></span></div><span class="rank-v">8.85</span></div>
+        <div class="rank-row"><span class="rank-n">15</span><div><strong>Sci-Fi / Horror</strong><small>Lowest of the 15 genres shown</small></div><div class="bar" aria-hidden="true"><span style="--w: 83.4%"></span></div><span class="rank-v">8.34</span></div>
+    </div>
+    <div class="note card">
+      <h3>Keep in mind</h3>
+      <ul>
+        <li>Canada’s and France’s averages each rest on just 3 titles, so a single title moves them a lot.</li>
+        <li>Co-productions such as USA/France and UK/USA are counted as their own groups.</li>
+        <li>In 2023 and 2025 the USA and other countries were level, at 10 titles each.</li>
+        <li>IMDb ratings show what audiences thought of a title, not how many people watched it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEXT CASE STUDY: back to the first project -->
+  <a class="next card reveal" href="youtube-trending-clustering.html">
+    <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">KNIME Hub</span></div><div class="win-media"><img class="next-img next-img--fit" src="../images/projects/youtube-trending-clustering/workflow.webp" width="1390" height="825" alt="" loading="lazy"></div></div>
+    <div>
+      <p class="cs-label">Next case study</p>
+      <h2>YouTube Trending Videos Clustering</h2>
+      <span class="read-next">Read next <span class="arrow" aria-hidden="true">&rarr;</span></span>
+    </div>
+  </a>
 </main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <nav aria-label="Contact">
+      <a href="mailto:alvihossain2584@gmail.com">alvihossain2584@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hossainalvi" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p>Copyright &copy; <span id="year">2027</span> Hossain Alvi. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Larger view for screenshots -->
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-cap"><strong id="lb-title"></strong><span id="lb-count"></span></div>
+  <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot">&larr;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next screenshot">&rarr;</button>
+</dialog>
+
+<script src="case-study.js"></script>
 </body>
 </html>
