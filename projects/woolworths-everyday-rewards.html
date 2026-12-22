@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en-AU" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Woolworths Everyday Rewards Loyalty Dashboard | Hossain Alvi</title>
+<meta name="description" content="Case study: a three-page Power BI report on 10,000 loyalty members and 105,508 transactions across 11 Sydney stores, built on a practice dataset by Hossain Alvi.">
+<link rel="canonical" href="https://hossainalvi.github.io/projects/woolworths-everyday-rewards.html">
+<link rel="icon" type="image/png" href="../images/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<!-- PostHog: visitor analytics (pages viewed, clicks, scroll). Project token is public by design. -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only' });
+</script>
+</head>
+<body>
+
+<header class="cs-bar" id="bar">
+  <div class="wrap">
+    <a class="pill-link" href="../projects.html"><span aria-hidden="true">&larr;</span> All projects</a>
+    <span class="cs-bar-title" aria-hidden="true">Woolworths Everyday Rewards Loyalty Dashboard</span>
+    <span class="cs-bar-space" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="cs-hero" id="top">
+    <div>
+      <p class="cs-kicker"><b>09</b>Case study · Power BI</p>
+      <h1>Everyday Rewards <span>Loyalty Dashboard</span></h1>
+      <p class="cs-lead">A three-page Power BI report on 10,000 loyalty members and 105,508 transactions across 11 Sydney stores, from January 2024 to December 2025.</p>
+      <p class="cs-role">Practice dataset · <strong>Not real Woolworths data, and not affiliated with or endorsed by Woolworths</strong></p>
+      <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Data modelling</span><span class="chip">Drill-through</span></div>
+      <div class="cs-actions">
+        <a class="btn btn-primary" href="#report">See the report <span class="arrow" aria-hidden="true">&darr;</span></a>
+        <a class="btn btn-ghost" href="#findings">Key findings</a>
+      </div>
+    </div>
+    <div class="cs-feature">
+      <span class="badge badge--top">2.48%<small>of points redeemed</small></span>
+      <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">s-4_pbi_Woolies-dashboard.pbix</span></div><button class="shot" type="button" data-lb data-title="Main dashboard" data-cap="All 11 Sydney stores, 2024 and 2025" aria-label="View larger: Main dashboard"><img src="../images/projects/woolworths-everyday-rewards/overview.webp" width="2400" height="1351" alt="Power BI loyalty dashboard with KPI cards, customer registrations, points over time, a store treemap, redemption types, membership status, top redeemers and a store scatter chart" fetchpriority="high"></button></div>
+      <span class="badge badge--bottom">31.1M<small>points earned</small></span>
+    </div>
+  </section>
+
+  <!-- 01 SHORT VERSION -->
+  <section class="cs-section reveal" id="overview">
+    <p class="cs-label">01 · In 30 seconds</p>
+    <h2>The short version</h2>
+    <div class="story">
+      <div class="card"><h3>The question</h3><p>How are loyalty members earning and spending their points, and which stores, customers and reward types drive it?</p></div>
+      <div class="card"><h3>What I built</h3><p>A Power BI report with a main dashboard and two drill-through pages. Right-click a store or a customer to open a page about just that store or person.</p></div>
+      <div class="card"><h3>What it shows</h3><p>Members spend only 2.48% of the points they earn. More than half have never redeemed once, and the rate is low in every store.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat card"><b>31.1M</b><span>Points earned in two years</span></div>
+      <div class="stat card"><b>772K</b><span>Points redeemed, 2.48% of earned</span></div>
+      <div class="stat card"><b>58.5%</b><span>Of members never redeemed once</span></div>
+      <div class="stat card"><b>30.4M</b><span>Points still sitting unused</span></div>
+    </div>
+  </section>
+
+  <!-- 02 REPORT -->
+  <section class="cs-section reveal" id="report">
+    <p class="cs-label">02 · The report</p>
+    <h2>Three pages in Power BI</h2>
+    <p class="cs-intro">Built in Power BI Desktop. Sharing a live Power BI report needs a work or school account with the Power BI service, so these are screenshots. Click any page to see it full size.</p>
+    <div class="figs">
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Page 1 · Main dashboard</span></div><button class="shot" type="button" data-lb data-title="Main dashboard" data-cap="All 11 Sydney stores, with a year slicer" aria-label="View larger: Main dashboard"><img src="../images/projects/woolworths-everyday-rewards/overview.webp" width="2400" height="1351" alt="The main loyalty dashboard" loading="lazy"></button></div>
+        <figcaption><strong>Main dashboard</strong><span>Totals for all stores, filtered by year. Shopping Discount takes 69.8% of redeemed points, and 89.9% of members are Active.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Page 2 · Store drill-through</span></div><button class="shot" type="button" data-lb data-title="Store drill-through" data-cap="Campbelltown: 2.50% redeemed against the 2.48% average" aria-label="View larger: Store drill-through"><img src="../images/projects/woolworths-everyday-rewards/store.webp" width="2400" height="1347" alt="Store drill-through page for Campbelltown with top earners, top redeemers, points over time and a decomposition tree" loading="lazy"></button></div>
+        <figcaption><strong>Store drill-through</strong><span>One store at a time. Campbelltown redeems 2.50%, just above the 2.48% average. The text box and the goal update for whichever store is picked.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Page 3 · Customer drill-through</span></div><button class="shot" type="button" data-lb data-title="Customer drill-through" data-cap="One member: 2,940 points earned, 617 redeemed" aria-label="View larger: Customer drill-through"><img src="../images/projects/woolworths-everyday-rewards/customer.webp" width="2400" height="1353" alt="Customer drill-through page with points earned and redeemed, registration date, a written summary, redemption types, stores visited and points over time" loading="lazy"></button></div>
+        <figcaption><strong>Customer drill-through</strong><span>One member at a time. This member earned 2,940 points and redeemed 20.99%, across 17 visits to 9 stores. The summary is written by DAX measures.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 03 FINDINGS -->
+  <section class="cs-section reveal" id="findings">
+    <p class="cs-label">03 · Key findings</p>
+    <h2>Points pile up and don't get spent</h2>
+    <div class="story">
+      <div class="card"><h3>The problem</h3><p>Members earned 31.1M points but redeemed only 772K. Only 5.2% of transactions include a redemption, and 5,851 of 10,000 members never redeemed in two years. The rate didn't improve: 2.51% in 2024, 2.45% in 2025.</p></div>
+      <div class="card"><h3>Why it's happening</h3><p>It isn't one store: all 11 sit between 2.31% and 2.60%. A bigger balance doesn't help either: members redeem on about 5% of visits whether they hold 500 points or 5,000. The members who never redeem are mostly the ones who shop least often.</p></div>
+      <div class="card"><h3>What I'd recommend</h3><p>Remind members at checkout and in the app once their balance is worth something, and target the 5,851 who have never redeemed, starting with less frequent shoppers. Then track each store against the 2.48% baseline the report already measures.</p></div>
+    </div>
+    <h3 class="rank-title">Members who never redeemed, by how often they shop</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Transactions in two years</span><span></span><span>Never redeemed</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>1 to 5</strong><small>592 members</small></div><div class="bar" aria-hidden="true"><span style="--w: 100.0%"></span></div><span class="rank-v">82.1%</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>6 to 8</strong><small>2,433 members</small></div><div class="bar" aria-hidden="true"><span style="--w: 85.2%"></span></div><span class="rank-v">70.0%</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>9 to 11</strong><small>3,401 members</small></div><div class="bar" aria-hidden="true"><span style="--w: 72.5%"></span></div><span class="rank-v">59.5%</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>12 to 14</strong><small>2,255 members</small></div><div class="bar" aria-hidden="true"><span style="--w: 62.3%"></span></div><span class="rank-v">51.1%</span></div>
+        <div class="rank-row"><span class="rank-n">05</span><div><strong>15 or more</strong><small>1,319 members</small></div><div class="bar" aria-hidden="true"><span style="--w: 44.8%"></span></div><span class="rank-v">36.8%</span></div>
+    </div>
+    <h3 class="rank-title">Chance of redeeming on a visit, by points already held</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Balance before the visit</span><span></span><span>Redeemed</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Up to 500 points</strong><small>23,440 visits</small></div><div class="bar" aria-hidden="true"><span style="--w: 96.6%"></span></div><span class="rank-v">5.1%</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>1,000 to 2,000 points</strong><small>30,778 visits</small></div><div class="bar" aria-hidden="true"><span style="--w: 98.1%"></span></div><span class="rank-v">5.2%</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>3,000 to 5,000 points</strong><small>12,465 visits</small></div><div class="bar" aria-hidden="true"><span style="--w: 100.0%"></span></div><span class="rank-v">5.3%</span></div>
+    </div>
+    <h3 class="rank-title">Share of earned points redeemed, by store</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Store</span><span></span><span>Redeemed</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Sydney</strong><small>Highest of the 11 stores</small></div><div class="bar" aria-hidden="true"><span style="--w: 100.0%"></span></div><span class="rank-v">2.60%</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>All 11 stores</strong><small>The baseline in the report</small></div><div class="bar" aria-hidden="true"><span style="--w: 95.3%"></span></div><span class="rank-v">2.48%</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>Hornsby</strong><small>Lowest of the 11 stores</small></div><div class="bar" aria-hidden="true"><span style="--w: 88.8%"></span></div><span class="rank-v">2.31%</span></div>
+    </div>
+  </section>
+
+  <!-- 04 METHOD -->
+  <section class="cs-section reveal" id="process">
+    <p class="cs-label">04 · Method</p>
+    <h2>How I built it</h2>
+    <p class="cs-intro">From an Excel workbook to a three-page report. Select a step to see the detail.</p>
+    <div class="steps" role="tablist" aria-label="Method steps" style="--n: 5"><button class="step-tab" type="button" role="tab" id="tab-01" aria-controls="step-01" aria-selected="true" tabindex="0"><i>01</i>Clean</button><button class="step-tab" type="button" role="tab" id="tab-02" aria-controls="step-02" aria-selected="false" tabindex="-1"><i>02</i>Model</button><button class="step-tab" type="button" role="tab" id="tab-03" aria-controls="step-03" aria-selected="false" tabindex="-1"><i>03</i>Measure</button><button class="step-tab" type="button" role="tab" id="tab-04" aria-controls="step-04" aria-selected="false" tabindex="-1"><i>04</i>Compare</button><button class="step-tab" type="button" role="tab" id="tab-05" aria-controls="step-05" aria-selected="false" tabindex="-1"><i>05</i>Drill</button></div>
+      <div class="step-panel card" role="tabpanel" id="step-01" aria-labelledby="tab-01">
+        <span class="step-num" aria-hidden="true">01</span>
+        <div><h3>Clean in Power Query</h3><p>Loaded the customer and transaction tables from Excel, set the data types, stored IDs and phone numbers as text, and merged first and last name into one full name.</p></div>
+        <div class="formula"><small>Power Query</small><code>Table.CombineColumns(..., {"first_name", "last_name"}, ..., "full_name")</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-02" aria-labelledby="tab-02" hidden>
+        <span class="step-num" aria-hidden="true">02</span>
+        <div><h3>Model the data</h3><p>One customer has many transactions, so the two tables join one-to-many on customer_id. Filters on customer fields flow through to every transaction.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Model view</span></div><button class="shot" type="button" data-lb data-title="Data model" data-cap="wool_customers1 to wool_transactions2, one-to-many on customer_id" aria-label="View larger: Data model"><img src="../images/projects/woolworths-everyday-rewards/model.webp" width="1200" height="840" alt="Power BI model view: wool_customers1 joined one-to-many to wool_transactions2 on customer_id" loading="lazy"></button></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-03" aria-labelledby="tab-03" hidden>
+        <span class="step-num" aria-hidden="true">03</span>
+        <div><h3>Write DAX measures</h3><p>Wrote 21 measures. The redemption rate divides redeemed by earned points, and a second copy uses ALL to ignore filters, so any store or customer can be compared with the overall 2.48%.</p></div>
+        <div class="formula"><small>DAX</small><code>Points Redemption Threshold =<br>CALCULATE([Points_redemption_rate], ALL(wool_transactions2))</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-04" aria-labelledby="tab-04" hidden>
+        <span class="step-num" aria-hidden="true">04</span>
+        <div><h3>Compare each store with the rest</h3><p>A measure returns Greater, Less or Equal for the selected store, and the text box on the store page uses it to write its sentence.</p></div>
+        <div class="formula"><small>DAX, shortened</small><code>VAR StoreRate = DIVIDE(SUM(points_redeemed), SUM(points_earned))<br>VAR AllRate = CALCULATE(..., ALL(store_location))<br>RETURN IF(StoreRate &lt; AllRate, "Less", IF(StoreRate &gt; AllRate, "Greater", "Equal"))</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-05" aria-labelledby="tab-05" hidden>
+        <span class="step-num" aria-hidden="true">05</span>
+        <div><h3>Add drill-through pages</h3><p>Two pages open from any store or customer. Measures such as Top Earner, Fav Redemption Type and Most Visited Store fill in the written summary, and a decomposition tree splits redeemed points by membership status and reward type.</p></div>
+        <div class="formula"><small>DAX, shortened</small><code>Top Earner =<br>TOPN(1, VALUES(full_name), CALCULATE(SUM(points_earned)), DESC)</code></div>
+      </div>
+  </section>
+
+  <!-- 05 SKILLS -->
+  <section class="cs-section reveal" id="skills">
+    <p class="cs-label">05 · Skills</p>
+    <h2>What this project shows</h2>
+    <div class="story">
+      <div class="card"><h3>Data preparation</h3><p>Cleaning and typing data in Power Query, and building a one-to-many model between customers and transactions.</p></div>
+      <div class="card"><h3>DAX</h3><p>Measures with CALCULATE, ALL, DIVIDE, TOPN and variables, including filter-proof totals for fair comparisons and text measures for written summaries.</p></div>
+      <div class="card"><h3>Report design</h3><p>A main dashboard plus drill-through pages, a decomposition tree, KPI goals and conditional formatting, laid out so each page answers one question.</p></div>
+    </div>
+    <div class="note card">
+      <h3>Keep in mind</h3>
+      <ul>
+        <li>This is a practice dataset, not real Woolworths data, and the project is not affiliated with or endorsed by Woolworths.</li>
+        <li>In this dataset members earn about 1 point per $1 spent, and each redeemed point is worth about $1.</li>
+        <li>Members all registered in 2023, and transactions run from January 2024 to December 2025.</li>
+        <li>The recommendations are ideas to test with a trial, measured against the 2.48% baseline.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEXT CASE STUDY: back to the first project -->
+  <a class="next card reveal" href="youtube-trending-clustering.html">
+    <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">KNIME Hub</span></div><div class="win-media"><img class="next-img next-img--fit" src="../images/projects/youtube-trending-clustering/workflow.webp" width="1390" height="825" alt="" loading="lazy"></div></div>
+    <div>
+      <p class="cs-label">Next case study</p>
+      <h2>YouTube Trending Videos Clustering</h2>
+      <span class="read-next">Read next <span class="arrow" aria-hidden="true">&rarr;</span></span>
+    </div>
+  </a>
+</main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <nav aria-label="Contact">
+      <a href="mailto:alvihossain2584@gmail.com">alvihossain2584@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hossainalvi" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p>Copyright &copy; <span id="year">2026</span> Hossain Alvi. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Larger view for screenshots -->
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-cap"><strong id="lb-title"></strong><span id="lb-count"></span></div>
+  <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot">&larr;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next screenshot">&rarr;</button>
+</dialog>
+
+<script src="case-study.js"></script>
+</body>
+</html>
