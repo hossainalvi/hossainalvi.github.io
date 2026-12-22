@@ -109,6 +109,47 @@ code{font-family:var(--mono);font-size:13px;color:var(--ink)}
 @media (max-width:480px){nav.top{gap:8px 20px}nav.top .brand{flex-basis:100%}}
 @media (max-width:900px){.grid2{grid-template-columns:1fr}.clusters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
 @media (max-width:440px){.clusters{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 56px}}
+
+/* ===== one-screen desktop layout, like the Kmart dashboard ===== */
+@media (min-width:1200px) and (min-height:760px){
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  nav.top{flex:none;padding:10px 32px}
+  main.wrap{flex:1;min-height:0;width:100%;max-width:1400px;padding:6px 32px 12px;gap:12px}
+  footer.sig{flex:none;margin-top:0}
+  footer.sig .in{max-width:1400px;padding:10px 32px}
+  footer.sig .mono{width:36px;height:36px;font-size:13px}
+  footer.sig .name{font-size:15px}
+  h1{font-size:30px}
+  .sub{font-size:14px;margin-top:4px;max-width:none}
+  .kpi{padding:8px 12px}.kpi b{font-size:20px}.kpi span{font-size:12px}
+  .panel{padding:14px 16px;gap:10px;min-height:0}
+}
+@media (min-width:1200px) and (min-height:760px){
+  main.wrap{gap:10px;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);align-content:stretch}
+  main.wrap>header{grid-column:2/4;grid-row:1}
+  main.wrap>.kpis{grid-column:2/4;grid-row:2;gap:8px}
+  main.wrap>.grid1{display:contents}
+  .grid1>.panel:first-child{grid-column:1;grid-row:1/5;display:flex;flex-direction:column}
+  .grid1>.panel:first-child .heatwrap{flex:1;min-height:0;overflow:hidden;padding:0 46px 0 0;display:flex;align-items:center;justify-content:center}
+  .grid1>.panel:first-child .heatlegend{max-width:none}
+  main.wrap>section:nth-child(3){grid-column:2;grid-row:3;align-content:start;display:grid;gap:8px;min-height:0}
+  main.wrap>section:nth-child(3) h2{font-size:16px}
+  .clusters{grid-template-columns:1fr 1fr;gap:8px}
+  .cl{padding:8px 10px;gap:2px}.cl h3{font-size:14px}.cl p,.cl .r{font-size:11.5px;line-height:1.35}
+  .grid1>.panel:last-child{grid-column:3;grid-row:3/5;min-height:0;overflow:auto}
+  .bars{gap:4px}.bar{grid-template-columns:120px 1fr 52px;font-size:12px}
+  main.wrap>section.panel{grid-column:2;grid-row:4;min-height:0;overflow:auto;gap:8px}
+  main.wrap>section.panel h2,.grid1>.panel h2{font-size:16px}
+  ol.method{gap:2px;font-size:11.5px;line-height:1.28;padding-left:16px}
+}
+@media (min-width:1200px) and (min-height:760px){
+  h1{font-size:26px}
+  .sub{font-size:13px;line-height:1.45}
+  .kpi{padding:6px 12px}.kpi b{font-size:18px;line-height:1.3}.kpi span{font-size:11.5px}
+  .panel .hint{font-size:12px}
+}
+html.fit{background:#0b0b0b;overflow:hidden}
 </style>
 </head>
 <body>
@@ -220,6 +261,37 @@ document.getElementById("avgBars").innerHTML=D.shows.map((s,i)=>({s,a:D.avg[i]})
   +`<p class="hint">Minutes per subscriber. Big Bang Theory leads despite 23-minute episodes because viewers watch about ${Math.round(D.eps[idx["Big Bang Theory"]])} episodes on average.</p>`;
 document.getElementById("legend").innerHTML=GROUPS.map(g=>`<span><i style="background:${g.color}"></i>${g.name}</span>`).join("");
 
+</script>
+<script>
+/* one-screen desktop layout: scale the matrix to fit its panel */
+(function(){
+  var mq=matchMedia('(min-width:1200px) and (min-height:760px)');
+  function fit(){
+    var t=document.querySelector('table.heat'), w=document.querySelector('.heatwrap');
+    if(!t||!w) return;
+    t.style.zoom='';
+    if(!mq.matches) return;
+    var z=Math.min(1, (w.clientWidth-52)/t.offsetWidth, (w.clientHeight-4)/t.offsetHeight);
+    t.style.zoom=z.toFixed(3);
+  }
+  addEventListener('load',fit); addEventListener('resize',fit); setTimeout(fit,50);
+})();
+</script>
+<script>
+/* one-screen desktop layout: lay the page out at 1440 x 900, then scale it to fit the window */
+(function(){
+  var mq=matchMedia('(min-width:1200px) and (min-height:760px)'), W=1440, H=900;
+  function fit(){
+    var b=document.body, h=document.documentElement;
+    if(!mq.matches){ h.classList.remove('fit'); ['width','height','minHeight','transform','transformOrigin','position','left','top'].forEach(function(k){b.style[k]='';}); return; }
+    var s=Math.min(innerWidth/W, innerHeight/H);
+    h.classList.add('fit');
+    b.style.width=W+'px'; b.style.height=H+'px'; b.style.minHeight='0'; b.style.position='absolute';
+    b.style.transformOrigin='0 0'; b.style.transform='scale('+s.toFixed(4)+')';
+    b.style.left=Math.max(0,(innerWidth-W*s)/2)+'px'; b.style.top=Math.max(0,(innerHeight-H*s)/2)+'px';
+  }
+  fit(); addEventListener('resize',fit);
+})();
 </script>
 </body>
 </html>
