@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en-AU" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix Show Match | Hossain Alvi</title>
+<meta name="description" content="Case study: correlation analysis of 2,000 subscribers across 9 shows, grouping shows by taste and recommending what to watch next, by Hossain Alvi.">
+<link rel="canonical" href="https://hossainalvi.github.io/projects/netflix-show-match.html">
+<link rel="icon" type="image/png" href="../images/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<style>
+  /* Live project embed (this page only) */
+  .live-win { margin-top: 8px; }
+  .live-win .win-bar { justify-content: space-between; }
+  .live-open { font: 500 0.8rem "JetBrains Mono", monospace; color: var(--accent); white-space: nowrap; }
+  .live-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .live-frame { display: block; width: 100%; height: 1000px; border: 0; background: #141414; }
+</style>
+
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<!-- PostHog: visitor analytics (pages viewed, clicks, scroll). Project token is public by design. -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only' });
+</script></head>
+<body>
+
+<header class="cs-bar" id="bar">
+  <div class="wrap">
+    <a class="pill-link" href="../projects.html"><span aria-hidden="true">&larr;</span> All projects</a>
+    <span class="cs-bar-title" aria-hidden="true">Netflix Show Match</span>
+    <span class="cs-bar-space" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="cs-hero" id="top">
+    <div>
+      <p class="cs-kicker"><b>05</b>Case study · Correlation</p>
+      <h1>Netflix Show <span>Match</span></h1>
+      <p class="cs-lead">A correlation analysis of how 2,000 subscribers split their viewing across 9 shows, which groups the shows into 4 taste groups and recommends what to watch next.</p>
+      <p class="cs-role">Practice dataset · <strong>Not real Netflix data, and no connection to Netflix</strong></p>
+      <div class="chips"><span class="chip">Excel</span><span class="chip">Pivot tables</span><span class="chip">Pearson correlation</span><span class="chip">HTML &amp; JavaScript</span></div>
+      <div class="cs-actions">
+        <a class="btn btn-primary" href="../dashboards/netflix-show-match/index.html" target="_blank" rel="noopener">Open project <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#findings">Key findings</a>
+      </div>
+    </div>
+    <div class="cs-feature">
+      <span class="badge badge--top">0.96<small>strongest pair</small></span>
+      <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">netflix-correlation.html</span></div><button class="shot" type="button" data-lb data-title="Correlation matrix" data-cap="Minutes watched per subscriber, Pearson r, ordered by taste group" aria-label="View larger: Correlation matrix"><img src="../images/projects/netflix-show-match/matrix.webp" width="2161" height="2179" alt="9 by 9 correlation matrix of minutes watched per subscriber, with four red blocks for the taste groups and values near zero between groups" fetchpriority="high"></button></div>
+      <span class="badge badge--bottom">4<small>taste groups</small></span>
+    </div>
+  </section>
+
+  <!-- 01 SHORT VERSION -->
+  <section class="cs-section reveal" id="overview">
+    <p class="cs-label">01 · In 30 seconds</p>
+    <h2>The short version</h2>
+    <div class="story">
+      <div class="card"><h3>The question</h3><p>Which shows are watched together, and what should a viewer watch next?</p></div>
+      <div class="card"><h3>What was built</h3><p>A pivot of minutes watched per subscriber, a Pearson correlation matrix in Excel, and two interactive pages: one for the correlations, one for recommendations.</p></div>
+      <div class="card"><h3>What it shows</h3><p>The 9 shows fall into 4 taste groups. Shows inside a group correlate at 0.82 to 0.96, while links between groups stay below 0.05.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat card"><b>2,000</b><span>Subscribers, 18,000 viewing records</span></div>
+      <div class="stat card"><b>0.96</b><span>Dark and Umbrella Academy, the strongest pair</span></div>
+      <div class="stat card"><b>42.5%</b><span>Of all minutes go to the crime shows</span></div>
+      <div class="stat card"><b>&lt; 0.05</b><span>Every link between groups</span></div>
+    </div>
+  </section>
+
+  <!-- 02 LIVE PROJECT -->
+  <section class="cs-section reveal" id="live">
+    <p class="cs-label">02 · Live project</p>
+    <h2>Try the project</h2>
+    <p class="cs-intro">Start on the overview, then open Correlation to hover the matrix or Recommendations to pick shows and look up a subscriber. The data is a practice dataset.</p>
+    <div class="win live-win">
+      <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">netflix-show-match</span><a class="live-open" href="../dashboards/netflix-show-match/index.html" target="_blank" rel="noopener">Open full screen &#8599;</a></div>
+      <iframe class="live-frame" id="live-frame" src="../dashboards/netflix-show-match/index.html" title="Netflix Show Match, interactive, practice dataset" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- 03 VISUALS -->
+  <section class="cs-section reveal" id="visuals">
+    <p class="cs-label">03 · Visual analysis</p>
+    <h2>Project charts</h2>
+    <p class="cs-intro">Click any chart to see it full size.</p>
+    <div class="figs figs--2">
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Taste groups</span></div><button class="shot" type="button" data-lb data-title="Taste groups" data-cap="Correlation within each group" aria-label="View larger: Taste groups"><img src="../images/projects/netflix-show-match/groups.webp" width="2241" height="1260" alt="Four taste group cards: Sci-fi and supernatural 0.84 to 0.96, Crime and thriller 0.82 to 0.95, Korean drama 0.87, Sitcom with no link" loading="lazy"></button></div>
+        <figcaption><strong>Four taste groups</strong><span>Sci-fi correlates at 0.84 to 0.96, crime at 0.82 to 0.95 and Korean drama at 0.87. Big Bang Theory stands alone.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Average minutes</span></div><button class="shot" type="button" data-lb data-title="Average minutes per show" data-cap="Mean minutes per subscriber across 2,000 subscribers" aria-label="View larger: Average minutes per show"><img src="../images/projects/netflix-show-match/minutes.webp" width="2241" height="1260" alt="Bar chart of average minutes watched per show, from Big Bang Theory at 3,025 down to Queen Of Tears at 1,539" loading="lazy"></button></div>
+        <figcaption><strong>Average minutes per show</strong><span>Big Bang Theory leads at 3,025 minutes, from about 132 short episodes. The Korean dramas sit lowest, near 1,540.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 METHOD -->
+  <section class="cs-section reveal" id="process">
+    <p class="cs-label">04 · Method</p>
+    <h2>How it was done</h2>
+    <p class="cs-intro">Three steps in Excel, then two recommendation rules. Select one to see the detail.</p>
+    <div class="steps" role="tablist" aria-label="Method steps" style="--n: 5"><button class="step-tab" type="button" role="tab" id="tab-01" aria-controls="step-01" aria-selected="true" tabindex="0"><i>01</i>Calculate</button><button class="step-tab" type="button" role="tab" id="tab-02" aria-controls="step-02" aria-selected="false" tabindex="-1"><i>02</i>Pivot</button><button class="step-tab" type="button" role="tab" id="tab-03" aria-controls="step-03" aria-selected="false" tabindex="-1"><i>03</i>Correlate</button><button class="step-tab" type="button" role="tab" id="tab-04" aria-controls="step-04" aria-selected="false" tabindex="-1"><i>04</i>Recommend</button><button class="step-tab" type="button" role="tab" id="tab-05" aria-controls="step-05" aria-selected="false" tabindex="-1"><i>05</i>Subscriber</button></div>
+      <div class="step-panel card" role="tabpanel" id="step-01" aria-labelledby="tab-01">
+        <span class="step-num" aria-hidden="true">01</span>
+        <div><h3>Work out minutes watched</h3><p>Added one column to the 18,000 viewing records: episodes watched times episode length.</p></div>
+        <div class="formula"><small>Excel calculated column</small><code>Total Minutes Watched = Episodes Watched × Episode Length (m)</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-02" aria-labelledby="tab-02" hidden>
+        <span class="step-num" aria-hidden="true">02</span>
+        <div><h3>Pivot by subscriber</h3><p>Built a pivot table with one row per subscriber and one column per show, summing the minutes.</p></div>
+        <div class="formula"><small>Pivot table</small><code>Rows: Subscriber ID · Columns: Show Name · Values: Sum of minutes → 2,000 × 9</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-03" aria-labelledby="tab-03" hidden>
+        <span class="step-num" aria-hidden="true">03</span>
+        <div><h3>Correlate the 9 shows</h3><p>Ran a Pearson correlation on the 9 show columns to see which shows are watched together.</p></div>
+        <div class="formula"><small>Excel Data Analysis</small><code>Correlation (Pearson) on the 9 show columns → 9 × 9 matrix</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-04" aria-labelledby="tab-04" hidden>
+        <span class="step-num" aria-hidden="true">04</span>
+        <div><h3>Recommend by correlation</h3><p>For the shows a viewer picks, average the correlation with every other show and recommend any show at 0.70 or above.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Recommendations</span></div><button class="shot" type="button" data-lb data-title="Because you watched" data-cap="Stranger Things picked: Umbrella Academy (0.85) and Dark (0.84) to watch next" aria-label="View larger: Because you watched"><img src="../images/projects/netflix-show-match/because.webp" width="1144" height="1800" alt="Because you watched panel with Stranger Things picked: Umbrella Academy 0.85 and Dark 0.84 marked Watch next" loading="lazy"></button></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-05" aria-labelledby="tab-05" hidden>
+        <span class="step-num" aria-hidden="true">05</span>
+        <div><h3>Recommend for one subscriber</h3><p>Each subscriber’s favourite is the show they watch most relative to the average viewer. Subscriber 7’s favourite is Dahmer, at 4,155 minutes against a 3,016 average.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Recommendations</span></div><button class="shot" type="button" data-lb data-title="Recommend for a subscriber" data-cap="Subscriber 7: favourite Dahmer, linked shows You and Dexter" aria-label="View larger: Recommend for a subscriber"><img src="../images/projects/netflix-show-match/subscriber.webp" width="997" height="1800" alt="Recommend for a subscriber panel for subscriber 7, whose favourite is Dahmer" loading="lazy"></button></div>
+      </div>
+  </section>
+
+  <!-- 05 FINDINGS -->
+  <section class="cs-section reveal" id="findings">
+    <p class="cs-label">05 · Key findings</p>
+    <h2>Viewers stay inside their taste group</h2>
+    <p class="cs-intro">Recommendations never cross a taste group, so a viewer of one crime show is the audience for the other two.</p>
+    <h3 class="rank-title">Strongest pairs</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Pair</span><span></span><span>r</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Dark and Umbrella Academy</strong><small>Sci-fi &amp; supernatural</small></div><div class="bar" aria-hidden="true"><span style="--w: 96%"></span></div><span class="rank-v">0.96</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Dahmer and You</strong><small>Crime &amp; thriller</small></div><div class="bar" aria-hidden="true"><span style="--w: 95%"></span></div><span class="rank-v">0.95</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>Dexter and You</strong><small>Crime &amp; thriller</small></div><div class="bar" aria-hidden="true"><span style="--w: 92%"></span></div><span class="rank-v">0.92</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>Queen Of Tears and It’s Okay To Not Be Okay</strong><small>Korean drama</small></div><div class="bar" aria-hidden="true"><span style="--w: 87%"></span></div><span class="rank-v">0.87</span></div>
+        <div class="rank-row"><span class="rank-n">05</span><div><strong>Stranger Things and Umbrella Academy</strong><small>Sci-fi &amp; supernatural</small></div><div class="bar" aria-hidden="true"><span style="--w: 85%"></span></div><span class="rank-v">0.85</span></div>
+    </div>
+    <h3 class="rank-title">Share of all minutes watched, by group</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Group</span><span></span><span>Share</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Crime &amp; thriller</strong><small>Dahmer, Dexter, You</small></div><div class="bar" aria-hidden="true"><span style="--w: 100%"></span></div><span class="rank-v">42.5%</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Sci-fi &amp; supernatural</strong><small>Dark, Stranger Things, Umbrella Academy</small></div><div class="bar" aria-hidden="true"><span style="--w: 67.5%"></span></div><span class="rank-v">28.7%</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>Korean drama</strong><small>Queen Of Tears, It’s Okay To Not Be Okay</small></div><div class="bar" aria-hidden="true"><span style="--w: 34.1%"></span></div><span class="rank-v">14.5%</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>Sitcom</strong><small>Big Bang Theory</small></div><div class="bar" aria-hidden="true"><span style="--w: 33.4%"></span></div><span class="rank-v">14.2%</span></div>
+    </div>
+    <h3 class="rank-title">Subscribers whose favourite is in each group</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Group</span><span></span><span>People</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Sci-fi &amp; supernatural</strong><small>585 of 2,000 subscribers</small></div><div class="bar" aria-hidden="true"><span style="--w: 100%"></span></div><span class="rank-v">585</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Crime &amp; thriller</strong><small>538 of 2,000 subscribers</small></div><div class="bar" aria-hidden="true"><span style="--w: 92.0%"></span></div><span class="rank-v">538</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>Korean drama</strong><small>488 of 2,000 subscribers</small></div><div class="bar" aria-hidden="true"><span style="--w: 83.4%"></span></div><span class="rank-v">488</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>Sitcom</strong><small>389 of 2,000 subscribers</small></div><div class="bar" aria-hidden="true"><span style="--w: 66.5%"></span></div><span class="rank-v">389</span></div>
+    </div>
+    <div class="note card">
+      <h3>Keep in mind</h3>
+      <ul>
+        <li>This is a practice dataset, not real Netflix data, and the project has no connection to Netflix.</li>
+        <li>Correlation shows which shows are watched together, not that one causes interest in the other.</li>
+        <li>Picking shows from two groups, such as Dahmer and Dark, gives no match at 0.70, because the rule averages the correlations.</li>
+        <li>Minutes favour long-running shows: Big Bang Theory leads on minutes from about 132 episodes of 23 minutes each.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEXT CASE STUDY: back to the first project -->
+  <a class="next card reveal" href="youtube-trending-clustering.html">
+    <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">KNIME Hub</span></div><div class="win-media"><img class="next-img next-img--fit" src="../images/projects/youtube-trending-clustering/workflow.webp" width="1390" height="825" alt="" loading="lazy"></div></div>
+    <div>
+      <p class="cs-label">Next case study</p>
+      <h2>YouTube Trending Videos Clustering</h2>
+      <span class="read-next">Read next <span class="arrow" aria-hidden="true">&rarr;</span></span>
+    </div>
+  </a>
+</main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <nav aria-label="Contact">
+      <a href="mailto:alvihossain2584@gmail.com">alvihossain2584@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hossainalvi" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p>Copyright &copy; <span id="year">2027</span> Hossain Alvi. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Larger view for screenshots -->
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-cap"><strong id="lb-title"></strong><span id="lb-count"></span></div>
+  <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot">&larr;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next screenshot">&rarr;</button>
+</dialog>
+
+<script src="case-study.js"></script>
+<script>
+/* Fit the live project's height to its content (same site, so the page can measure it) */
+(() => {
+  const f = document.getElementById('live-frame');
+  const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + 'px'; } catch (e) {} };
+  f.addEventListener('load', () => {
+    fit();
+    try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) {}
+  });
+  addEventListener('resize', fit);
+})();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix Show Match</title>
+<style>
+:root{
+  --bg:#141414; --panel:#1c1c1c; --panel2:#232323; --line:#333; --ink:#ffffff; --muted:#b3b3b3; --dim:#808080;
+  --red:#e50914; --red-hover:#f6121d;
+  --c-scifi:#4fb3e8; --c-crime:#e8b04a; --c-kdrama:#b48cf0; --c-sitcom:#6ccf86;
+  --body:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+body{background:
+  radial-gradient(ellipse 120% 60% at 50% -10%, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 70%),
+  linear-gradient(180deg,#000 0px,#0b0b0b 140px,var(--bg) 420px) no-repeat,
+  var(--bg);}
+nav.top{display:flex;align-items:center;gap:22px;padding:18px 4vw;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));flex-wrap:wrap}
+nav.top .brand .nf{color:#e50914;font-weight:800;letter-spacing:.05em;margin-right:4px}
+nav.top .brand{white-space:nowrap;font-weight:800;letter-spacing:.02em;font-size:18px;margin-right:8px}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+nav.top a:hover{color:var(--ink)}
+nav.top a[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:10px 4vw 64px;display:grid;gap:26px}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(28px,4.2vw,42px);letter-spacing:-.01em}
+h2{font-size:20px}
+h3{font-size:16px}
+p{margin:0}
+.sub{color:var(--muted);max-width:70ch;margin-top:8px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.grid1{display:grid;gap:18px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid #2a2a2a;border-radius:6px;padding:20px;display:grid;gap:14px;align-content:start;min-width:0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.hint{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid #4d4d4d;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed="true"]{background:var(--ink);color:#141414;border-color:var(--ink);font-weight:600}
+.chip:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.recs{display:grid;gap:8px}
+.rec{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--panel2);border-left:4px solid}
+.rec .n{font-size:22px;font-weight:800;color:var(--dim)}
+.rec .name{font-weight:700}
+.rec .why{font-size:13px;color:var(--muted)}
+.rec .r{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.rec .r small{display:block;color:var(--muted);font-size:11px}
+.rec.weak{opacity:.5}
+.pill{font-size:11px;font-weight:700;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:.04em;margin-left:6px;vertical-align:1px}
+.pill.go{background:var(--red);color:#fff}
+.pill.no{border:1px solid #4d4d4d;color:var(--muted)}
+.banner{background:rgba(255,255,255,.06);border-radius:4px;padding:10px 12px;font-size:14px}
+.banner b{color:var(--ink)}
+.banner b.hl{color:#ff3b45}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=number]{background:#000;color:var(--ink);border:1px solid #4d4d4d;border-radius:4px;padding:7px 10px;font:inherit;font-family:var(--mono);width:110px}
+.btn{appearance:none;background:var(--red);color:#fff;border:0;border-radius:4px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--red-hover)}
+.btn.ghost{background:rgba(109,109,110,.7);color:#fff}
+.btn.ghost:hover{background:rgba(109,109,110,.5)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:13px}
+.bar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:14px;background:#2b2b2b;border-radius:2px;position:relative}
+.bar .fill{height:100%;border-radius:2px}
+.bar .avgmark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.8}
+.bar .v{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.heatwrap{overflow-x:auto;padding:0 90px 0 0}
+table.heat{border-collapse:separate;border-spacing:4px;font-size:15px;margin:0 auto}
+table.heat th{font-weight:400;color:var(--ink);padding:2px 8px}
+table.heat th.col{height:150px;vertical-align:bottom;white-space:nowrap;padding:0}
+table.heat th.col div{transform:rotate(-40deg);transform-origin:left bottom;width:var(--cell);translate:calc(var(--cell)/2) -6px;font-size:14px}
+table.heat th.rowh{text-align:right;white-space:nowrap;font-size:14px}
+table.heat th.rowh .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+table.heat td{--cell:inherit;width:var(--cell);height:var(--cell);min-width:var(--cell);text-align:center;font-variant-numeric:tabular-nums;color:#fff;border:1px solid #0d0d0d;border-radius:3px;cursor:default;transition:transform .12s}
+table.heat td.diag{font-weight:700}
+table.heat td.on{outline:2px solid #fff;outline-offset:-1px;transform:scale(1.04)}
+table.heat{--cell:72px}
+.heatlegend{display:grid;gap:6px;max-width:460px;font-size:13px;color:var(--muted)}
+.heatlegend .ramp{height:10px;border-radius:2px;background:linear-gradient(90deg,#1f1f1f 0%,#232020 50%,#7a1712 72%,#d42a24 100%);border:1px solid #0d0d0d}
+.heatlegend .ticks{display:grid;grid-template-columns:1fr 1fr 1fr}.heatlegend .ticks span:nth-child(2){text-align:center}.heatlegend .ticks span:nth-child(3){text-align:right}
+.heatinfo{min-height:22px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.05);border-left:3px solid var(--red);padding:8px 12px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){table.heat td{transition:none}table.heat td.on{transform:none}}
+@media (max-width:700px){table.heat{--cell:46px;font-size:12px}table.heat th.col{height:120px}table.heat th.col div,table.heat th.rowh{font-size:12px}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.clusters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cl{border:1px solid #2a2a2a;border-top:4px solid;border-radius:6px;padding:12px;display:grid;gap:4px;background:var(--panel)}
+.cl p{font-size:13px;color:var(--muted)}
+.cl .r{font-family:var(--mono);font-size:13px}
+ol.method{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted);max-width:80ch}
+ol.method b{color:var(--ink);font-weight:700}
+footer.sig{margin-top:8px;border-top:1px solid #262626;background:#0e0e0e}
+footer.sig .in{max-width:1180px;margin:0 auto;padding:26px 4vw 34px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+footer.sig .mono{width:44px;height:44px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.04em;flex:none}
+footer.sig .who{display:grid;gap:2px}
+footer.sig .name{font-size:17px;font-weight:700;letter-spacing:.01em}
+footer.sig .note{font-size:12.5px;color:var(--dim)}
+footer.sig .yr{margin-left:auto;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+@media (max-width:520px){footer.sig .yr{margin-left:0;flex-basis:100%}}
+code{font-family:var(--mono);font-size:13px;color:var(--ink)}
+@media (max-width:480px){nav.top{gap:8px 20px}nav.top .brand{flex-basis:100%}}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.clusters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.clusters{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 56px}}
+
+.hero{display:grid;gap:10px;padding-top:12px}
+.eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.doors{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.door{display:grid;gap:12px;align-content:start;text-decoration:none;color:var(--ink);background:var(--panel);border:1px solid #2a2a2a;border-radius:6px;padding:22px;box-shadow:0 8px 24px rgba(0,0,0,.35);transition:border-color .2s ease,transform .2s ease}
+.door:hover{border-color:#5a5a5a;transform:translateY(-2px)}
+.door .num{font-family:var(--mono);font-size:12px;color:var(--red);letter-spacing:.1em}
+.door h2{font-size:24px}
+.door p{color:var(--muted);font-size:14px;max-width:52ch}
+.door ul{margin:0;padding-left:18px;color:var(--muted);font-size:13.5px;display:grid;gap:4px}
+.door .go{justify-self:start;margin-top:4px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.fact{background:var(--panel2);border-radius:6px;padding:14px 16px;border-left:4px solid}
+.fact b{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.fact span{color:var(--muted);font-size:13px}
+@media (max-width:900px){.doors{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Pages">
+  <span class="brand"><span class="nf">NETFLIX</span> Show Match</span>
+  <a href="index.html" aria-current="page">Overview</a>
+  <a href="netflix-correlation.html">Correlation</a>
+  <a href="netflix-recommendations.html">Recommendations</a>
+</nav>
+<main class="wrap">
+  <header class="hero">
+    <span class="eyebrow">Viewing-pattern analysis · practice dataset</span>
+    <h1>Which shows are watched together, and what should viewers watch next?</h1>
+    <p class="sub">2,000 subscribers, 9 shows and 18,000 viewing records. Correlating minutes watched per show sorts the shows into 4 taste groups, and those groups drive a simple recommendation rule.</p>
+  </header>
+  <section class="kpis" aria-label="Dataset summary">
+    <div class="kpi"><b>2,000</b><span>subscribers</span></div>
+    <div class="kpi"><b>18,000</b><span>viewing records</span></div>
+    <div class="kpi"><b>9</b><span>shows compared</span></div>
+    <div class="kpi"><b>4</b><span>taste groups found</span></div>
+  </section>
+  <section class="doors" aria-label="Pages in this project">
+    <a class="door" href="netflix-correlation.html">
+      <span class="num">01 · CORRELATION</span>
+      <h2>Which shows are watched together?</h2>
+      <p>A 9 × 9 correlation matrix of minutes watched per subscriber, the 4 taste groups it reveals, and average minutes per show.</p>
+      <ul><li>Hover any cell to read the pair</li><li>See how the groups were found</li></ul>
+      <span class="btn go">Open correlation &rarr;</span>
+    </a>
+    <a class="door" href="netflix-recommendations.html">
+      <span class="num">02 · RECOMMENDATIONS</span>
+      <h2>What should you watch next?</h2>
+      <p>Pick the shows you liked, or enter a subscriber ID from 1 to 2,000, and get the shows linked at a correlation of 0.70 or above.</p>
+      <ul><li>Combine several shows</li><li>Try a random subscriber</li></ul>
+      <span class="btn go">Open recommendations &rarr;</span>
+    </a>
+  </section>
+  <section class="facts" aria-label="Headline findings">
+    <div class="fact" style="border-left-color:var(--c-scifi)"><b>r = 0.96</b><span>Dark and Umbrella Academy, the strongest pair</span></div>
+    <div class="fact" style="border-left-color:var(--c-crime)"><b>42.5%</b><span>of all minutes go to the 3 crime shows</span></div>
+    <div class="fact" style="border-left-color:var(--c-sitcom)"><b>No partner</b><span>Big Bang Theory links to no other show (all r below 0.05)</span></div>
+  </section>
+</main>
+<footer class="sig">
+  <div class="in">
+    <span class="mono" aria-hidden="true">HA</span>
+    <div class="who">
+      <span class="name">Hossain Alvi</span>
+      <span class="note">Viewing-pattern analysis of a practice dataset. Colours inspired by streaming sites; no connection to Netflix.</span>
+    </div>
+    <span class="yr">© 2026</span>
+  </div>
+</footer>
+</body>
+</html>
