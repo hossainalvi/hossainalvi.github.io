@@ -127,15 +127,30 @@ code{font-family:var(--mono);font-size:13px;color:var(--ink)}
 @media (max-width:900px){.doors{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
 
-/* fit one desktop screen (1440 x 900) */
+
+
+/* ===== one-screen desktop layout, like the Kmart dashboard ===== */
 @media (min-width:1200px) and (min-height:760px){
-  nav.top{padding:12px 4vw}
-  .wrap{gap:15px;padding-bottom:14px}
-  .hero{padding-top:4px}
-  .door{padding:18px 20px;gap:10px}
-  footer.sig{margin-top:0}
-  footer.sig .in{padding:14px 4vw}
+  html,body{height:100%;overflow:hidden}
+  body{display:flex;flex-direction:column}
+  nav.top{flex:none;padding:10px 32px}
+  main.wrap{flex:1;min-height:0;width:100%;max-width:1400px;padding:6px 32px 12px;gap:12px}
+  footer.sig{flex:none;margin-top:0}
+  footer.sig .in{max-width:1400px;padding:10px 32px}
+  footer.sig .mono{width:36px;height:36px;font-size:13px}
+  footer.sig .name{font-size:15px}
+  h1{font-size:30px}
+  .sub{font-size:14px;margin-top:4px;max-width:none}
+  .kpi{padding:8px 12px}.kpi b{font-size:20px}.kpi span{font-size:12px}
+  .panel{padding:14px 16px;gap:10px;min-height:0}
 }
+@media (min-width:1200px) and (min-height:760px){
+  main.wrap{grid-template-rows:auto auto auto auto;align-content:center}
+  .hero{gap:6px}
+  .door{padding:16px 20px;gap:8px}.door h2{font-size:21px}
+  .fact{padding:10px 14px}.fact b{font-size:18px}
+}
+html.fit{background:#0b0b0b;overflow:hidden}
 </style>
 </head>
 <body>
@@ -189,5 +204,21 @@ code{font-family:var(--mono);font-size:13px;color:var(--ink)}
     <span class="yr">© 2026</span>
   </div>
 </footer>
+<script>
+/* one-screen desktop layout: lay the page out at 1440 x 900, then scale it to fit the window */
+(function(){
+  var mq=matchMedia('(min-width:1200px) and (min-height:760px)'), W=1440, H=900;
+  function fit(){
+    var b=document.body, h=document.documentElement;
+    if(!mq.matches){ h.classList.remove('fit'); ['width','height','minHeight','transform','transformOrigin','position','left','top'].forEach(function(k){b.style[k]='';}); return; }
+    var s=Math.min(innerWidth/W, innerHeight/H);
+    h.classList.add('fit');
+    b.style.width=W+'px'; b.style.height=H+'px'; b.style.minHeight='0'; b.style.position='absolute';
+    b.style.transformOrigin='0 0'; b.style.transform='scale('+s.toFixed(4)+')';
+    b.style.left=Math.max(0,(innerWidth-W*s)/2)+'px'; b.style.top=Math.max(0,(innerHeight-H*s)/2)+'px';
+  }
+  fit(); addEventListener('resize',fit);
+})();
+</script>
 </body>
 </html>
