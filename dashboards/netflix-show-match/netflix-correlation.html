@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Netflix Show Correlation</title>
+<style>
+:root{
+  --bg:#141414; --panel:#1c1c1c; --panel2:#232323; --line:#333; --ink:#ffffff; --muted:#b3b3b3; --dim:#808080;
+  --red:#e50914; --red-hover:#f6121d;
+  --c-scifi:#4fb3e8; --c-crime:#e8b04a; --c-kdrama:#b48cf0; --c-sitcom:#6ccf86;
+  --body:"Helvetica Neue",Helvetica,Arial,system-ui,sans-serif; --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5}
+body{background:
+  radial-gradient(ellipse 120% 60% at 50% -10%, rgba(0,0,0,.9) 0%, rgba(0,0,0,0) 70%),
+  linear-gradient(180deg,#000 0px,#0b0b0b 140px,var(--bg) 420px) no-repeat,
+  var(--bg);}
+nav.top{display:flex;align-items:center;gap:22px;padding:18px 4vw;background:linear-gradient(180deg,rgba(0,0,0,.85),rgba(0,0,0,0));flex-wrap:wrap}
+nav.top .brand .nf{color:#e50914;font-weight:800;letter-spacing:.05em;margin-right:4px}
+nav.top .brand{white-space:nowrap;font-weight:800;letter-spacing:.02em;font-size:18px;margin-right:8px}
+nav.top a{color:var(--muted);text-decoration:none;font-size:14px;padding:4px 0;border-bottom:2px solid transparent}
+nav.top a:hover{color:var(--ink)}
+nav.top a[aria-current="page"]{color:var(--ink);font-weight:700;border-bottom-color:var(--red)}
+.wrap{max-width:1180px;margin:0 auto;padding:10px 4vw 64px;display:grid;gap:26px}
+h1,h2,h3{margin:0;font-weight:700;text-wrap:balance;color:var(--ink)}
+h1{font-size:clamp(28px,4.2vw,42px);letter-spacing:-.01em}
+h2{font-size:20px}
+h3{font-size:16px}
+p{margin:0}
+.sub{color:var(--muted);max-width:70ch;margin-top:8px;font-size:16px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.kpi{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:6px;padding:12px 14px}
+.kpi b{display:block;font-size:24px;font-weight:700;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--muted);font-size:13px}
+.grid1{display:grid;gap:18px}
+.grid2{display:grid;grid-template-columns:1.15fr 1fr;gap:18px}
+.panel{background:var(--panel);border:1px solid #2a2a2a;border-radius:6px;padding:20px;display:grid;gap:14px;align-content:start;min-width:0;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.hint{color:var(--muted);font-size:13px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;border:1px solid #4d4d4d;background:rgba(255,255,255,.04);color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;border-radius:4px;cursor:pointer;display:inline-flex;align-items:center;gap:7px}
+.chip:hover{border-color:var(--ink)}
+.chip .dot{width:9px;height:9px;border-radius:50%}
+.chip[aria-pressed="true"]{background:var(--ink);color:#141414;border-color:var(--ink);font-weight:600}
+.chip:focus-visible,button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.recs{display:grid;gap:8px}
+.rec{display:grid;grid-template-columns:28px 1fr auto;gap:10px;align-items:center;padding:10px 12px;border-radius:4px;background:var(--panel2);border-left:4px solid}
+.rec .n{font-size:22px;font-weight:800;color:var(--dim)}
+.rec .name{font-weight:700}
+.rec .why{font-size:13px;color:var(--muted)}
+.rec .r{font-family:var(--mono);font-variant-numeric:tabular-nums;text-align:right}
+.rec .r small{display:block;color:var(--muted);font-size:11px}
+.rec.weak{opacity:.5}
+.pill{font-size:11px;font-weight:700;padding:2px 7px;border-radius:3px;text-transform:uppercase;letter-spacing:.04em;margin-left:6px;vertical-align:1px}
+.pill.go{background:var(--red);color:#fff}
+.pill.no{border:1px solid #4d4d4d;color:var(--muted)}
+.banner{background:rgba(255,255,255,.06);border-radius:4px;padding:10px 12px;font-size:14px}
+.banner b{color:var(--ink)}
+.banner b.hl{color:#ff3b45}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input[type=number]{background:#000;color:var(--ink);border:1px solid #4d4d4d;border-radius:4px;padding:7px 10px;font:inherit;font-family:var(--mono);width:110px}
+.btn{appearance:none;background:var(--red);color:#fff;border:0;border-radius:4px;padding:8px 16px;font:inherit;font-weight:700;cursor:pointer}
+.btn:hover{background:var(--red-hover)}
+.btn.ghost{background:rgba(109,109,110,.7);color:#fff}
+.btn.ghost:hover{background:rgba(109,109,110,.5)}
+.bars{display:grid;gap:6px}
+.bar{display:grid;grid-template-columns:150px 1fr 70px;gap:10px;align-items:center;font-size:13px}
+.bar .lbl{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar .track{height:14px;background:#2b2b2b;border-radius:2px;position:relative}
+.bar .fill{height:100%;border-radius:2px}
+.bar .avgmark{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--ink);opacity:.8}
+.bar .v{font-family:var(--mono);text-align:right;font-variant-numeric:tabular-nums}
+.heatwrap{overflow-x:auto;padding:0 90px 0 0}
+table.heat{border-collapse:separate;border-spacing:4px;font-size:15px;margin:0 auto}
+table.heat th{font-weight:400;color:var(--ink);padding:2px 8px}
+table.heat th.col{height:150px;vertical-align:bottom;white-space:nowrap;padding:0}
+table.heat th.col div{transform:rotate(-40deg);transform-origin:left bottom;width:var(--cell);translate:calc(var(--cell)/2) -6px;font-size:14px}
+table.heat th.rowh{text-align:right;white-space:nowrap;font-size:14px}
+table.heat th.rowh .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:8px;vertical-align:1px}
+table.heat td{--cell:inherit;width:var(--cell);height:var(--cell);min-width:var(--cell);text-align:center;font-variant-numeric:tabular-nums;color:#fff;border:1px solid #0d0d0d;border-radius:3px;cursor:default;transition:transform .12s}
+table.heat td.diag{font-weight:700}
+table.heat td.on{outline:2px solid #fff;outline-offset:-1px;transform:scale(1.04)}
+table.heat{--cell:72px}
+.heatlegend{display:grid;gap:6px;max-width:460px;font-size:13px;color:var(--muted)}
+.heatlegend .ramp{height:10px;border-radius:2px;background:linear-gradient(90deg,#1f1f1f 0%,#232020 50%,#7a1712 72%,#d42a24 100%);border:1px solid #0d0d0d}
+.heatlegend .ticks{display:grid;grid-template-columns:1fr 1fr 1fr}.heatlegend .ticks span:nth-child(2){text-align:center}.heatlegend .ticks span:nth-child(3){text-align:right}
+.heatinfo{min-height:22px;font-size:14px;color:var(--muted);background:rgba(255,255,255,.05);border-left:3px solid var(--red);padding:8px 12px;border-radius:2px}
+@media (prefers-reduced-motion:reduce){table.heat td{transition:none}table.heat td.on{transform:none}}
+@media (max-width:700px){table.heat{--cell:46px;font-size:12px}table.heat th.col{height:120px}table.heat th.col div,table.heat th.rowh{font-size:12px}}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--muted)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+.clusters{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.cl{border:1px solid #2a2a2a;border-top:4px solid;border-radius:6px;padding:12px;display:grid;gap:4px;background:var(--panel)}
+.cl p{font-size:13px;color:var(--muted)}
+.cl .r{font-family:var(--mono);font-size:13px}
+ol.method{margin:0;padding-left:20px;display:grid;gap:6px;color:var(--muted);max-width:80ch}
+ol.method b{color:var(--ink);font-weight:700}
+footer.sig{margin-top:8px;border-top:1px solid #262626;background:#0e0e0e}
+footer.sig .in{max-width:1180px;margin:0 auto;padding:26px 4vw 34px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+footer.sig .mono{width:44px;height:44px;border-radius:50%;border:2px solid var(--red);display:grid;place-items:center;font-weight:800;font-size:15px;letter-spacing:.04em;flex:none}
+footer.sig .who{display:grid;gap:2px}
+footer.sig .name{font-size:17px;font-weight:700;letter-spacing:.01em}
+footer.sig .note{font-size:12.5px;color:var(--dim)}
+footer.sig .yr{margin-left:auto;font-size:12.5px;color:var(--dim);font-variant-numeric:tabular-nums}
+@media (max-width:520px){footer.sig .yr{margin-left:0;flex-basis:100%}}
+code{font-family:var(--mono);font-size:13px;color:var(--ink)}
+@media (max-width:480px){nav.top{gap:8px 20px}nav.top .brand{flex-basis:100%}}
+@media (max-width:900px){.grid2{grid-template-columns:1fr}.clusters{grid-template-columns:1fr 1fr}.kpis{grid-template-columns:1fr 1fr}}
+@media (max-width:440px){.clusters{grid-template-columns:1fr}.bar{grid-template-columns:110px 1fr 56px}}
+</style>
+</head>
+<body>
+<nav class="top" aria-label="Pages">
+  <span class="brand"><span class="nf">NETFLIX</span> Show Match</span>
+  <a href="index.html">Overview</a>
+  <a href="netflix-correlation.html" aria-current="page">Correlation</a>
+  <a href="netflix-recommendations.html" >Recommendations</a>
+</nav>
+<main class="wrap">
+  <header>
+    <h1>Which shows are watched together?</h1>
+    <p class="sub">How 2,000 subscribers split their viewing time across 9 shows. If people who spend a lot of time on one show also spend a lot on another, the two are correlated.</p>
+  </header>
+  <section class="kpis" aria-label="Dataset summary">
+    <div class="kpi"><b id="k-subs"></b><span>subscribers</span></div>
+    <div class="kpi"><b id="k-rows"></b><span>viewing records</span></div>
+    <div class="kpi"><b>9</b><span>shows compared</span></div>
+    <div class="kpi"><b>4</b><span>taste groups found</span></div>
+  </section>
+  <section>
+    <h2 style="margin-bottom:12px">Taste groups</h2>
+    <div class="clusters" id="clusters"></div>
+  </section>
+  <section class="grid1">
+    <div class="panel">
+      <div>
+        <h2>Correlation matrix</h2>
+        <p class="hint">Pearson correlation of total minutes watched per subscriber. Hover a cell for the pair. Shows are ordered by taste group.</p>
+      </div>
+      <div class="heatwrap"><table class="heat" id="heat"></table></div>
+      <div class="heatlegend" aria-hidden="true"><span>Correlation of minutes watched per subscriber</span><div class="ramp"></div><div class="ticks"><span>−1.0 opposite</span><span>0 no link</span><span>+1.0 watched together</span></div></div>
+      <p class="heatinfo" id="heatInfo">Hover a cell to see how two shows relate. Values near 0 mean no relationship.</p>
+    </div>
+    <div class="panel">
+      <div>
+        <h2>Average minutes watched per show</h2>
+        <p class="hint">Mean of total minutes (episodes watched × episode length) across all 2,000 subscribers.</p>
+      </div>
+      <div class="bars" id="avgBars"></div>
+      <div class="legend" id="legend"></div>
+    </div>
+  </section>
+  <section class="panel">
+    <h2>How this was calculated</h2>
+    <ol class="method">
+      <li><b>Calculated column.</b> <code>Total Minutes Watched = Episodes Watched × Episode Length (m)</code> for each of the 18,000 rows.</li>
+      <li><b>Pivot table.</b> Subscriber ID as rows, Show Name as columns, sum of Total Minutes Watched as values. This gives one 2,000 × 9 table.</li>
+      <li><b>Correlation matrix.</b> Excel's Data Analysis → Correlation (Pearson) on the 9 show columns.</li>
+      <li><b>Recommendation rule.</b> For the shows a viewer picks, take the average correlation with every other show and recommend any show at 0.70 or above. Big Bang Theory has no partner above 0.05, so its fallback is the most-watched shows overall.</li>
+    </ol>
+    <p class="hint">Correlation shows which shows are watched together. It does not show that watching one causes interest in the other.</p>
+  </section>
+</main>
+<footer class="sig">
+  <div class="in">
+    <span class="mono" aria-hidden="true">HA</span>
+    <div class="who">
+      <span class="name">Hossain Alvi</span>
+      <span class="note">Viewing-pattern analysis of a practice dataset. Colours inspired by streaming sites; no connection to Netflix.</span>
+    </div>
+    <span class="yr">© 2026</span>
+  </div>
+</footer>
+<script>
+const D = {"shows":["Big Bang Theory","Dahmer","Dark","Dexter","It's Okay To Not Be Okay","Queen Of Tears","Stranger Things","Umbrella Academy","You"],"corr":[[1.0,-0.0095,-0.034,-0.0001,-0.0337,-0.0404,-0.0378,-0.0334,-0.0054],[-0.0095,1.0,-0.0117,0.8211,-0.0031,0.0079,-0.0012,-0.0084,0.9498],[-0.034,-0.0117,1.0,0.0011,0.001,0.0047,0.8367,0.9594,-0.007],[-0.0001,0.8211,0.0011,1.0,0.0016,0.0159,0.017,0.0042,0.9216],[-0.0337,-0.0031,0.001,0.0016,1.0,0.8656,-0.0052,0.0014,-0.0069],[-0.0404,0.0079,0.0047,0.0159,0.8656,1.0,-0.0151,0.0054,0.0055],[-0.0378,-0.0012,0.8367,0.017,-0.0052,-0.0151,1.0,0.8469,0.0047],[-0.0334,-0.0084,0.9594,0.0042,0.0014,0.0054,0.8469,1.0,-0.0039],[-0.0054,0.9498,-0.007,0.9216,-0.0069,0.0055,0.0047,-0.0039,1.0]],"avg":[3024.7,3015.8,2036.8,2999.9,1549.2,1538.6,2037.1,2035.3,3015.6],"rows":18000,"nsubs":2000,"eps":[131.51,60.32,31.34,54.54,20.12,20.52,30.86,31.31,54.83]};
+
+const GROUPS = [
+  {key:"scifi", name:"Sci-fi & supernatural", color:"var(--c-scifi)", shows:["Dark","Stranger Things","Umbrella Academy"]},
+  {key:"crime", name:"Crime & thriller", color:"var(--c-crime)", shows:["Dahmer","Dexter","You"]},
+  {key:"kdrama", name:"Korean drama", color:"var(--c-kdrama)", shows:["Queen Of Tears","It's Okay To Not Be Okay"]},
+  {key:"sitcom", name:"Sitcom", color:"var(--c-sitcom)", shows:["Big Bang Theory"]}
+];
+const THRESH = 0.70;
+const idx = Object.fromEntries(D.shows.map((s,i)=>[s,i]));
+const groupOf = s => GROUPS.find(g=>g.shows.includes(s));
+const ORDER = GROUPS.flatMap(g=>g.shows);
+const r = (a,b) => D.corr[idx[a]][idx[b]];
+const fmt = n => Math.round(n).toLocaleString("en-AU");
+const esc = s => s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+document.getElementById("k-subs").textContent = D.nsubs.toLocaleString("en-AU");
+document.getElementById("k-rows").textContent = D.rows.toLocaleString("en-AU");
+
+
+document.getElementById("clusters").innerHTML=GROUPS.map(g=>{
+  let pairs=[]; for(let a=0;a<g.shows.length;a++)for(let b=a+1;b<g.shows.length;b++)pairs.push(r(g.shows[a],g.shows[b]));
+  const txt = pairs.length? `Correlation within group: ${Math.min(...pairs).toFixed(2)}–${Math.max(...pairs).toFixed(2)}` : "No link to any other show (all r below 0.05)";
+  return `<div class="cl" style="border-top-color:${g.color}"><h3>${g.name}</h3><p>${g.shows.map(esc).join(", ")}</p><span class="r">${txt}</span></div>`;
+}).join("");
+
+const heat=document.getElementById("heat");
+function cellColor(v){ const t=Math.pow(Math.max(0,v),1.6); const a=[35,32,32], b=[212,42,36]; return `rgb(${a.map((x,i)=>Math.round(x+(b[i]-x)*t)).join(",")})`; }
+let h=`<tr><th></th>${ORDER.map(s=>`<th class="col"><div>${esc(s)}</div></th>`).join("")}</tr>`;
+ORDER.forEach(a=>{
+  h+=`<tr><th class="rowh"><span class="dot" style="background:${groupOf(a).color}"></span>${esc(a)}</th>`;
+  ORDER.forEach(b=>{ const v=r(a,b); h+=`<td class="${a===b?"diag":""}" tabindex="0" data-a="${esc(a)}" data-b="${esc(b)}" style="background:${a===b?"#d42a24":cellColor(v)}">${a===b?"1.00":v.toFixed(2).replace("-0.00","0.00")}</td>`; });
+  h+="</tr>";
+});
+heat.innerHTML=h;
+const info=document.getElementById("heatInfo");
+const showCell=e=>{ const td=e.target.closest("td"); if(!td)return; heat.querySelectorAll("td.on").forEach(x=>x.classList.remove("on")); td.classList.add("on");
+  const a=td.dataset.a,b=td.dataset.b,v=r(a,b);
+  info.innerHTML = a===b? `${esc(a)} with itself = 1.00` : `<b style="color:var(--ink)">${esc(a)}</b> and <b style="color:var(--ink)">${esc(b)}</b>: r = ${v.toFixed(3)}. ${v>=THRESH?"Strong link, recommend each to the other's viewers":v>=0.3?"Moderate link":"No meaningful link"}`; };
+heat.addEventListener("mouseover",showCell); heat.addEventListener("focusin",showCell);
+
+const amax=Math.max(...D.avg);
+document.getElementById("avgBars").innerHTML=D.shows.map((s,i)=>({s,a:D.avg[i]})).sort((x,y)=>y.a-x.a).map(x=>
+  `<div class="bar"><span class="lbl" title="${esc(x.s)}">${esc(x.s)}</span><div class="track"><div class="fill" style="width:${x.a/amax*100}%;background:${groupOf(x.s).color}"></div></div><span class="v">${fmt(x.a)}</span></div>`).join("")
+  +`<p class="hint">Minutes per subscriber. Big Bang Theory leads despite 23-minute episodes because viewers watch about ${Math.round(D.eps[idx["Big Bang Theory"]])} episodes on average.</p>`;
+document.getElementById("legend").innerHTML=GROUPS.map(g=>`<span><i style="background:${g.color}"></i>${g.name}</span>`).join("");
+
+</script>
+</body>
+</html>
