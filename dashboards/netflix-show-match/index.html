@@ -126,6 +126,16 @@ code{font-family:var(--mono);font-size:13px;color:var(--ink)}
 .fact span{color:var(--muted);font-size:13px}
 @media (max-width:900px){.doors{grid-template-columns:1fr}.facts{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){.door{transition:none}.door:hover{transform:none}}
+
+/* fit one desktop screen (1440 x 900) */
+@media (min-width:1200px) and (min-height:760px){
+  nav.top{padding:12px 4vw}
+  .wrap{gap:15px;padding-bottom:14px}
+  .hero{padding-top:4px}
+  .door{padding:18px 20px;gap:10px}
+  footer.sig{margin-top:0}
+  footer.sig .in{padding:14px 4vw}
+}
 </style>
 </head>
 <body>

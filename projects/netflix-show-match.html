@@ -17,7 +17,11 @@
   .live-win .win-bar { justify-content: space-between; }
   .live-open { font: 500 0.8rem "JetBrains Mono", monospace; color: var(--accent); white-space: nowrap; }
   .live-open:hover { text-decoration: underline; text-underline-offset: 3px; }
-  .live-frame { display: block; width: 100%; height: 1000px; border: 0; background: #141414; }
+  .live-stage { position: relative; overflow: hidden; height: 681px; background: #141414; }
+  .live-frame { display: block; width: 1440px; height: 900px; border: 0; background: #141414; transform-origin: 0 0; }
+  /* phones: real size in a fixed window that scrolls inside */
+  .live-stage.is-narrow { height: 640px; }
+  .live-stage.is-narrow .live-frame { width: 100%; height: 640px; transform: none; }
 </style>
 
 <script>document.documentElement.classList.replace('no-js', 'js');</script>
@@ -82,7 +86,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
     <p class="cs-intro">Start on the overview, then open Correlation to hover the matrix or Recommendations to pick shows and look up a subscriber. The data is a practice dataset.</p>
     <div class="win live-win">
       <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">netflix-show-match</span><a class="live-open" href="../dashboards/netflix-show-match/index.html" target="_blank" rel="noopener">Open full screen &#8599;</a></div>
-      <iframe class="live-frame" id="live-frame" src="../dashboards/netflix-show-match/index.html" title="Netflix Show Match, interactive, practice dataset" loading="lazy"></iframe>
+      <div class="live-stage" id="live-stage"><iframe class="live-frame" id="live-frame" src="../dashboards/netflix-show-match/index.html" title="Netflix Show Match, interactive, practice dataset" loading="lazy"></iframe></div>
     </div>
   </section>
 
@@ -209,15 +213,20 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
 
 <script src="case-study.js"></script>
 <script>
-/* Fit the live project's height to its content (same site, so the page can measure it) */
+/* Show the live dashboard as a standard 1440 x 900 desktop screen, scaled to fit the window */
 (() => {
-  const f = document.getElementById('live-frame');
-  const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + 'px'; } catch (e) {} };
-  f.addEventListener('load', () => {
-    fit();
-    try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) {}
-  });
-  addEventListener('resize', fit);
+  const stage = document.getElementById('live-stage'), f = document.getElementById('live-frame');
+  const W = 1440, H = 900;
+  const fit = () => {
+    const w = stage.clientWidth;
+    if (w < 900) { stage.classList.add('is-narrow'); stage.style.height = ''; f.style.transform = ''; return; }
+    stage.classList.remove('is-narrow');
+    const s = w / W;
+    f.style.transform = 'scale(' + s + ')';
+    stage.style.height = Math.round(H * s) + 'px';
+  };
+  fit();
+  new ResizeObserver(fit).observe(stage);
 })();
 </script>
 
