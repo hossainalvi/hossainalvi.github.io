@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en-AU" class="no-js">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Store Category Analysis | Hossain Alvi</title>
+<meta name="description" content="Case study: correlation analysis of 8,902 grocery order lines that groups 10 categories into 4 aisles for an online-only dark store, by Hossain Alvi.">
+<link rel="canonical" href="https://hossainalvi.github.io/projects/dark-store-category-analysis.html">
+<link rel="icon" type="image/png" href="../images/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="project.css">
+<style>
+  /* Live project embed (this page only) */
+  .live-win { margin-top: 8px; }
+  .live-win .win-bar { justify-content: space-between; }
+  .live-open { font: 500 0.8rem "JetBrains Mono", monospace; color: var(--accent); white-space: nowrap; }
+  .live-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .live-frame { display: block; width: 100%; height: 1000px; border: 0; background: #F5F4EF; }
+</style>
+
+<script>document.documentElement.classList.replace('no-js', 'js');</script>
+<!-- PostHog: visitor analytics (pages viewed, clicks, scroll). Project token is public by design. -->
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags onFeatureFlags onSessionId identify setPersonProperties group resetGroups reset get_distinct_id get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing debug".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'https://us.i.posthog.com', person_profiles: 'identified_only' });
+</script></head>
+<body>
+
+<header class="cs-bar" id="bar">
+  <div class="wrap">
+    <a class="pill-link" href="../projects.html"><span aria-hidden="true">&larr;</span> All projects</a>
+    <span class="cs-bar-title" aria-hidden="true">Dark Store Category Analysis</span>
+    <span class="cs-bar-space" aria-hidden="true"></span>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- HERO -->
+  <section class="cs-hero" id="top">
+    <div>
+      <p class="cs-kicker"><b>06</b>Case study · Correlation</p>
+      <h1>Dark Store <span>Category Analysis</span></h1>
+      <p class="cs-lead">A correlation analysis of 8,902 grocery order lines that finds which product categories the same customers buy, then groups 10 categories into 4 aisles for a store that only packs online orders.</p>
+      <p class="cs-role">Training dataset · <strong>Not real Woolworths data, and not affiliated with or endorsed by Woolworths</strong></p>
+      <div class="chips"><span class="chip">Pearson correlation</span><span class="chip">Hierarchical clustering</span><span class="chip">HTML &amp; JavaScript</span><span class="chip">Interactive tools</span></div>
+      <div class="cs-actions">
+        <a class="btn btn-primary" href="../dashboards/woolies-dark-store/index.html" target="_blank" rel="noopener">Open project <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-ghost" href="#findings">Key findings</a>
+      </div>
+    </div>
+    <div class="cs-feature">
+      <span class="badge badge--top">85<small>togetherness score</small></span>
+      <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">index.html</span></div><button class="shot" type="button" data-lb data-title="Project home" data-cap="Order facts, the two tools and the four aisles the data suggests" aria-label="View larger: Project home"><img src="../images/projects/dark-store-category-analysis/overview.webp" width="2160" height="1520" alt="Project home page with order facts, links to the correlation matrix and floor planner, and four suggested aisles" fetchpriority="high"></button></div>
+      <span class="badge badge--bottom">4<small>aisles</small></span>
+    </div>
+  </section>
+
+  <!-- 01 SHORT VERSION -->
+  <section class="cs-section reveal" id="overview">
+    <p class="cs-label">01 · In 30 seconds</p>
+    <h2>The short version</h2>
+    <div class="story">
+      <div class="card"><h3>The question</h3><p>A dark store only fulfils online orders, so its layout is for pickers. Which categories should share an aisle?</p></div>
+      <div class="card"><h3>What was built</h3><p>A correlation matrix of each customer’s spend by category, and a floor planner that scores any aisle layout and finds a product’s aisle.</p></div>
+      <div class="card"><h3>What it shows</h3><p>The data forms 4 aisles with a score of 85 out of 100. Chocolates belong with nappies and wipes, not with the snacks.</p></div>
+    </div>
+    <div class="stats">
+      <div class="stat card"><b>8,902</b><span>Order lines in 1,995 orders from 100 customers</span></div>
+      <div class="stat card"><b>0.96</b><span>Pasta and Pasta Sauce, the strongest pair</span></div>
+      <div class="stat card"><b>85 / 100</b><span>Togetherness score of the 4 suggested aisles</span></div>
+      <div class="stat card"><b>46.5%</b><span>Of all spend sits in the nappies, wipes and chocolate aisle</span></div>
+    </div>
+  </section>
+
+  <!-- 02 LIVE PROJECT -->
+  <section class="cs-section reveal" id="live">
+    <p class="cs-label">02 · Live project</p>
+    <h2>Try the project</h2>
+    <p class="cs-intro">Start on the project home, then open the matrix to read any pair, or the floor planner to drag categories between aisles and watch the score change. The data is a training dataset.</p>
+    <div class="win live-win">
+      <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">dark-store-category-analysis</span><a class="live-open" href="../dashboards/woolies-dark-store/index.html" target="_blank" rel="noopener">Open full screen &#8599;</a></div>
+      <iframe class="live-frame" id="live-frame" src="../dashboards/woolies-dark-store/index.html" title="Dark Store Category Analysis, interactive, training dataset" loading="lazy"></iframe>
+    </div>
+  </section>
+
+  <!-- 03 VISUALS -->
+  <section class="cs-section reveal" id="visuals">
+    <p class="cs-label">03 · Visual analysis</p>
+    <h2>Project tools</h2>
+    <p class="cs-intro">Click any screenshot to see it full size.</p>
+    <div class="figs figs--2">
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Correlation matrix</span></div><button class="shot" type="button" data-lb data-title="Category correlation matrix" data-cap="Pearson r of per-customer spend, Wet wipes and Chocolates selected" aria-label="View larger: Category correlation matrix"><img src="../images/projects/dark-store-category-analysis/matrix.webp" width="2080" height="1612" alt="10 by 10 correlation matrix with dark green blocks for milk, bread and eggs, pasta and sauce, and diapers, wet wipes and chocolates" loading="lazy"></button></div>
+        <figcaption><strong>Category correlation matrix</strong><span>Three green blocks stand out: breakfast items, pasta with sauce, and baby goods with chocolate. Most other pairs sit between −0.21 and 0.23.</span></figcaption>
+      </figure>
+      <figure class="fig">
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Floor planner</span></div><button class="shot" type="button" data-lb data-title="Floor planner" data-cap="The clustered starting layout scores 85 out of 100" aria-label="View larger: Floor planner"><img src="../images/projects/dark-store-category-analysis/planner.webp" width="2360" height="1992" alt="Floor planner with a product search box, a togetherness score of 85 and category cards in aisles" loading="lazy"></button></div>
+        <figcaption><strong>Floor planner</strong><span>Each card is a category with its products inside. Drag a card to another aisle and the togetherness score updates.</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 04 METHOD -->
+  <section class="cs-section reveal" id="process">
+    <p class="cs-label">04 · Method</p>
+    <h2>How it was done</h2>
+    <p class="cs-intro">Three steps turn order lines into aisles, then two tools test them. Select one to see the detail.</p>
+    <div class="steps" role="tablist" aria-label="Method steps" style="--n: 5"><button class="step-tab" type="button" role="tab" id="tab-01" aria-controls="step-01" aria-selected="true" tabindex="0"><i>01</i>Spend</button><button class="step-tab" type="button" role="tab" id="tab-02" aria-controls="step-02" aria-selected="false" tabindex="-1"><i>02</i>Correlate</button><button class="step-tab" type="button" role="tab" id="tab-03" aria-controls="step-03" aria-selected="false" tabindex="-1"><i>03</i>Cluster</button><button class="step-tab" type="button" role="tab" id="tab-04" aria-controls="step-04" aria-selected="false" tabindex="-1"><i>04</i>Score</button><button class="step-tab" type="button" role="tab" id="tab-05" aria-controls="step-05" aria-selected="false" tabindex="-1"><i>05</i>Search</button></div>
+      <div class="step-panel card" role="tabpanel" id="step-01" aria-labelledby="tab-01">
+        <span class="step-num" aria-hidden="true">01</span>
+        <div><h3>Add up spend per customer</h3><p>Each order line is quantity times unit price. Summing those by customer and category gives one row per customer and one column per category.</p></div>
+        <div class="formula"><small>Per customer, per category</small><code>Spend = Σ (Quantity × Unit price) → 100 customers × 10 categories</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-02" aria-labelledby="tab-02" hidden>
+        <span class="step-num" aria-hidden="true">02</span>
+        <div><h3>Correlate every pair</h3><p>A Pearson correlation across the 100 customers measures how closely spend on two categories rises and falls together, for all 45 pairs.</p></div>
+        <div class="formula"><small>Pearson correlation</small><code>r(A, B) across 100 customers → 10 × 10 matrix, from −1 to +1</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-03" aria-labelledby="tab-03" hidden>
+        <span class="step-num" aria-hidden="true">03</span>
+        <div><h3>Group categories into aisles</h3><p>Average-linkage clustering merges the two groups with the highest average r, again and again, and stops when no two groups average 0.4 or more. That leaves 4 aisles.</p></div>
+        <div class="formula"><small>Average-linkage clustering</small><code>Merge the closest groups while their average r ≥ 0.4 → 4 aisles</code></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-04" aria-labelledby="tab-04" hidden>
+        <span class="step-num" aria-hidden="true">04</span>
+        <div><h3>Score a layout</h3><p>The togetherness score is the average r of every pair of categories sharing an aisle, rescaled to 0 to 100. Moving Chocolates into the snack aisle drops it from 85 to 77.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Floor planner</span></div><button class="shot" type="button" data-lb data-title="Chocolates moved to the snack aisle" data-cap="Aisle 3 now holds Nachos, Salsa and Chocolates, and the score falls to 77" aria-label="View larger: Chocolates moved to the snack aisle"><img src="../images/projects/dark-store-category-analysis/moved.webp" width="2360" height="1369" alt="Floor planner aisles 3 and 4 after Chocolates is moved next to Nachos and Salsa" loading="lazy"></button></div>
+      </div>
+      <div class="step-panel card" role="tabpanel" id="step-05" aria-labelledby="tab-05" hidden>
+        <span class="step-num" aria-hidden="true">05</span>
+        <div><h3>Find any product</h3><p>The search box highlights a product and names its aisle, so a picker can find Barilla Spaghetti and Barilla sauce side by side in Aisle 2.</p></div>
+        <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Floor planner</span></div><button class="shot" type="button" data-lb data-title="Product search" data-cap="Barilla finds 2 products, both in Aisle 2" aria-label="View larger: Product search"><img src="../images/projects/dark-store-category-analysis/search.webp" width="2360" height="1992" alt="Floor planner search for Barilla, highlighting Barilla Spaghetti and Barilla Basilico sauce in Aisle 2" loading="lazy"></button></div>
+      </div>
+  </section>
+
+  <!-- 05 FINDINGS -->
+  <section class="cs-section reveal" id="findings">
+    <p class="cs-label">05 · Key findings</p>
+    <h2>Chocolate belongs in the baby aisle</h2>
+    <p class="cs-intro">Customers who spend on wet wipes also spend on chocolate (r = 0.78), while chocolate barely moves with nachos (0.17) or salsa (−0.19). A snack aisle would split them.</p>
+    <h3 class="rank-title">Strongest pairs</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Pair</span><span></span><span>r</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Pasta and Pasta Sauce</strong><small>Aisle 2</small></div><div class="bar" aria-hidden="true"><span style="--w: 96%"></span></div><span class="rank-v">0.96</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Milk and Eggs</strong><small>Aisle 1</small></div><div class="bar" aria-hidden="true"><span style="--w: 79%"></span></div><span class="rank-v">0.79</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>Wet wipes and Chocolates</strong><small>Aisle 4</small></div><div class="bar" aria-hidden="true"><span style="--w: 78%"></span></div><span class="rank-v">0.78</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>Milk and Bread</strong><small>Aisle 1</small></div><div class="bar" aria-hidden="true"><span style="--w: 76%"></span></div><span class="rank-v">0.76</span></div>
+        <div class="rank-row"><span class="rank-n">05</span><div><strong>Diapers and Wet wipes</strong><small>Aisle 4</small></div><div class="bar" aria-hidden="true"><span style="--w: 70%"></span></div><span class="rank-v">0.70</span></div>
+    </div>
+    <h3 class="rank-title">Togetherness score by layout</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Layout</span><span></span><span>Score</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Data-suggested aisles</strong><small>Chocolates with Diapers and Wet wipes</small></div><div class="bar" aria-hidden="true"><span style="--w: 85%"></span></div><span class="rank-v">85</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Chocolates moved to the snack aisle</strong><small>Next to Nachos and Salsa</small></div><div class="bar" aria-hidden="true"><span style="--w: 77%"></span></div><span class="rank-v">77</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>All 10 categories in one aisle</strong><small>No grouping at all</small></div><div class="bar" aria-hidden="true"><span style="--w: 56%"></span></div><span class="rank-v">56</span></div>
+    </div>
+    <h3 class="rank-title">Share of total spend, by aisle</h3>
+    <div class="rank card">
+      <div class="rank-head"><span>#</span><span>Aisle</span><span></span><span>Share</span></div>
+        <div class="rank-row"><span class="rank-n">01</span><div><strong>Aisle 4 · Diapers, Wet wipes, Chocolates</strong><small>$54,457 of $117,124</small></div><div class="bar" aria-hidden="true"><span style="--w: 100.0%"></span></div><span class="rank-v">46.5%</span></div>
+        <div class="rank-row"><span class="rank-n">02</span><div><strong>Aisle 1 · Milk, Bread, Eggs</strong><small>$38,581</small></div><div class="bar" aria-hidden="true"><span style="--w: 70.8%"></span></div><span class="rank-v">32.9%</span></div>
+        <div class="rank-row"><span class="rank-n">03</span><div><strong>Aisle 2 · Pasta, Pasta Sauce</strong><small>$14,124</small></div><div class="bar" aria-hidden="true"><span style="--w: 26.0%"></span></div><span class="rank-v">12.1%</span></div>
+        <div class="rank-row"><span class="rank-n">04</span><div><strong>Aisle 3 · Nachos, Salsa</strong><small>$9,963</small></div><div class="bar" aria-hidden="true"><span style="--w: 18.3%"></span></div><span class="rank-v">8.5%</span></div>
+    </div>
+    <div class="note card">
+      <h3>Keep in mind</h3>
+      <ul>
+        <li>This is a training dataset, not real Woolworths data, and the project is not affiliated with or endorsed by Woolworths.</li>
+        <li>Correlation is measured on each customer’s total spend, so it shows the same customers buy both categories, not that they sit in the same order.</li>
+        <li>The sample is small: 100 customers, 10 categories and 25 products. The source sheet has 496 rows that repeat another row exactly, and they are counted.</li>
+        <li>Nachos and Salsa form the loosest aisle, at r = 0.48.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- NEXT CASE STUDY: back to the first project -->
+  <a class="next card reveal" href="youtube-trending-clustering.html">
+    <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">KNIME Hub</span></div><div class="win-media"><img class="next-img next-img--fit" src="../images/projects/youtube-trending-clustering/workflow.webp" width="1390" height="825" alt="" loading="lazy"></div></div>
+    <div>
+      <p class="cs-label">Next case study</p>
+      <h2>YouTube Trending Videos Clustering</h2>
+      <span class="read-next">Read next <span class="arrow" aria-hidden="true">&rarr;</span></span>
+    </div>
+  </a>
+</main>
+
+<footer class="cs-foot">
+  <div class="wrap">
+    <nav aria-label="Contact">
+      <a href="mailto:alvihossain2584@gmail.com">alvihossain2584@gmail.com</a>
+      <a href="https://www.linkedin.com/in/hossainalvi" target="_blank" rel="noopener">LinkedIn</a>
+    </nav>
+    <p>Copyright &copy; <span id="year">2027</span> Hossain Alvi. All rights reserved.</p>
+  </div>
+</footer>
+
+<!-- Larger view for screenshots -->
+<dialog class="lb" id="lb" aria-label="Screenshot viewer">
+  <div class="lb-stage"><img id="lb-img" alt=""></div>
+  <div class="lb-cap"><strong id="lb-title"></strong><span id="lb-count"></span></div>
+  <button class="lb-btn lb-close" type="button" aria-label="Close">&times;</button>
+  <button class="lb-btn lb-prev" type="button" aria-label="Previous screenshot">&larr;</button>
+  <button class="lb-btn lb-next" type="button" aria-label="Next screenshot">&rarr;</button>
+</dialog>
+
+<script src="case-study.js"></script>
+<script>
+/* Fit the live project's height to its content (same site, so the page can measure it) */
+(() => {
+  const f = document.getElementById('live-frame');
+  const fit = () => { try { const d = f.contentDocument; if (d && d.body) f.style.height = Math.ceil(d.body.getBoundingClientRect().height) + 'px'; } catch (e) {} };
+  f.addEventListener('load', () => {
+    /* the project's pages use min-height: 100vh, which would stop the frame from shrinking again */
+    try { const s = f.contentDocument.createElement('style'); s.textContent = 'html,body{min-height:0 !important}'; f.contentDocument.head.appendChild(s); } catch (e) {}
+    fit();
+    try { new ResizeObserver(fit).observe(f.contentDocument.body); } catch (e) {}
+  });
+  addEventListener('resize', fit);
+})();
+</script>
+
+</body>
+</html>
