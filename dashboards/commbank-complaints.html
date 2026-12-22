@@ -71,7 +71,7 @@ const PC={'Bank services':'#6B7280','Checking / savings':'#8A6D00','Credit card'
 const rows=ex=>D.filter(r=>Object.keys(F).every(k=>k===ex||!F[k]||String(r[k])===F[k]));
 const pct=(a,b)=>b?(100*a/b).toFixed(1)+'%':'–';
 const $=id=>document.getElementById(id);
-$('sub').textContent=`Commonwealth Bank customer complaints, ${years[0]}–${years[years.length-1]} · ${D.length} records`;
+$('sub').textContent=`Commonwealth Bank customer complaints, ${years[0]}–${years[years.length-1]} · ${D.length} records · synthetic practice data, not real bank records`;
 function fill(id,k,label){const s=$(id);s.innerHTML=`<option value="">All</option>`+uniq(k).map(v=>`<option>${v}</option>`).join('');s.setAttribute('aria-label',label);s.onchange=()=>{F[k]=s.value;render()}}
 fill('fp','product','Product');fill('fi','issue','Issue');fill('fr','resp','Company response');
 function tog(k,v){v=String(v);F[k]=F[k]===v?'':v;if(k==='year')F.q='';if(k==='q')F.year='';render()}

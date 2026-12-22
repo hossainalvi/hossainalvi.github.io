@@ -337,6 +337,20 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
         </div>
       </a>
 
+      <!-- PROJECT 4 -->
+      <a class="project glass-card reveal" href="projects/commbank-complaints-dashboard.html" data-cat="dashboard">
+        <div class="win">
+          <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">commbank-complaints.html</span></div>
+          <div class="win-media"><span class="cover-text" aria-hidden="true">467</span><img class="win-img" src="images/projects/commbank-complaints/card.webp" width="1264" height="800" alt="" loading="lazy"></div>
+        </div>
+        <div class="project-body">
+          <p class="proj-label">HTML &middot; Dashboard</p>
+          <h3>CommBank Complaints Dashboard</h3>
+          <p class="proj-short">An interactive dashboard showing which bank complaints run late and which get disputed, built on synthetic data.</p>
+          <div class="project-links"><span class="text-link">View case study <span class="arrow" aria-hidden="true">&rarr;</span></span></div>
+        </div>
+      </a>
+
       <p class="proj-empty" hidden>No projects in this category yet.</p>
     </div>
 
@@ -945,6 +959,13 @@ const projectCards = document.querySelectorAll('.project');
 const featuredCard = document.querySelector('.featured');
 const emptyMsg = document.querySelector('.proj-empty');
 let filterRun = 0;
+const HOME_LIMIT = 6;                              // the home page shows up to 6 cards; Explore More shows them all
+const shownFor = f => {                            // the cards a filter shows on the home page, first 6 only
+  const set = new Set();
+  [...projectCards].filter(p => f === 'all' || p.dataset.cat === f).slice(0, HOME_LIMIT).forEach(p => set.add(p));
+  return set;
+};
+{ const first = shownFor('all'); projectCards.forEach(p => { if (!first.has(p)) p.classList.add('hide'); }); }
 
 filterBtns.forEach(btn => {
   btn.addEventListener('click', () => {
@@ -959,8 +980,9 @@ filterBtns.forEach(btn => {
     const matches = [...projectCards].filter(p => f === 'all' || p.dataset.cat === f).length;
     emptyMsg.hidden = matches > 0;
     const leaving = [], entering = [];
+    const shown = shownFor(f);
     projectCards.forEach(p => {
-      const show = f === 'all' || p.dataset.cat === f;
+      const show = shown.has(p);
       const hidden = p.classList.contains('hide');
       if (show && hidden) entering.push(p);
       else if (!show && !hidden) leaving.push(p);
