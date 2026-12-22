@@ -3,7 +3,7 @@
 {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const year = document.getElementById('year');
-  if (year) year.textContent = Math.max(2027, new Date().getFullYear());   /* shows 2027 now, then follows the calendar */
+  if (year) year.textContent = Math.max(2026, new Date().getFullYear());   /* shows 2026 now, then follows the calendar */
 
   /* Top bar: hairline once scrolled, title once the hero is out of view */
   const bar = document.getElementById('bar');
