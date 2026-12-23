@@ -355,7 +355,7 @@ function readHash(){
   state.years=new Set(((new URLSearchParams(q||'')).get('y')||'').split(',').filter(Boolean).map(Number));
 }
 function yq(){return state.years.size?'?y='+[...state.years].sort().join(','):'';}
-function go(page,arg){location.hash=page+(arg?'/'+encodeURIComponent(arg):'')+yq();}
+function go(page,arg){const h='#'+page+(arg?'/'+encodeURIComponent(arg):'')+yq();if(window.self!==window.top)location.replace(h);else location.hash=h;}
 
 /* ---------- chart defaults ---------- */
 let charts={};
@@ -601,9 +601,18 @@ document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const y=+c.dataset.
   const arg=state.page==='store'?state.store:state.page==='customer'?state.name:'';go(state.page,arg);});
 $('sel-store').onchange=e=>go('store',e.target.value);
 $('in-cust').onchange=e=>{const v=e.target.value.trim();const hit=D.names.find(n=>n.toLowerCase()===v.toLowerCase());if(hit)go('customer',hit);else e.target.value=state.name;};
-addEventListener('hashchange',render);
+addEventListener('hashchange',()=>{if(D&&started)render();});
 
-fetch('data.json').then(r=>r.json()).then(d=>{D=d;prep();if(window.Chart)chartDefaults();render();})
+/* inside the case study page: play the intro when the dashboard scrolls into view,
+   and keep page switches out of the browser's Back history */
+const embedded=window.self!==window.top;let started=false;
+function whenSeen(fn){const run=()=>{started=true;fn();};
+  if(!embedded||!('IntersectionObserver' in window)){run();return;}
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=.35||e.intersectionRect.height>=260)){io.disconnect();run();}},{threshold:[...Array(41)].map((_,i)=>i/40)});io.observe(stage);}
+if(embedded)document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();location.replace(a.getAttribute('href'));}});
+
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;prep();if(window.Chart)chartDefaults();whenSeen(render);})
   .catch(()=>{document.querySelector('main').innerHTML='<p style="padding:40px;color:#fff">The data could not load. Please refresh the page.</p>';});
 })();
 </script>
