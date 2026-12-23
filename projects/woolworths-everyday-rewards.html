@@ -11,6 +11,19 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="project.css">
+<style>
+  /* Live project embed (this page only) */
+  #live { min-width: 0; }
+  .live-win { margin-top: 0; }
+  .live-win .win-bar { justify-content: space-between; }
+  .live-open { font: 500 0.8rem "JetBrains Mono", monospace; color: var(--accent); white-space: nowrap; }
+  .live-open:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .live-stage { position: relative; overflow: hidden; height: 681px; background: #0b1d12; }
+  .live-frame { display: block; width: 1440px; height: 900px; border: 0; background: #0b1d12; transform-origin: 0 0; }
+  /* phones: real size in a fixed window that scrolls inside */
+  .live-stage.is-narrow { height: 640px; }
+  .live-stage.is-narrow .live-frame { width: 100%; height: 640px; transform: none; }
+</style>
 <script>document.documentElement.classList.replace('no-js', 'js');</script>
 <!-- PostHog: visitor analytics (pages viewed, clicks, scroll). Project token is public by design. -->
 <script>
@@ -39,7 +52,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
       <p class="cs-role">Practice dataset · <strong>Not real Woolworths data, and not affiliated with or endorsed by Woolworths</strong></p>
       <div class="chips"><span class="chip">Power BI</span><span class="chip">DAX</span><span class="chip">Power Query</span><span class="chip">Data modelling</span><span class="chip">Drill-through</span></div>
       <div class="cs-actions">
-        <a class="btn btn-primary" href="../dashboards/everyday-rewards/" target="_blank" rel="noopener">Explore live dashboard <span class="arrow" aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-primary" href="#live">Explore live dashboard <span class="arrow" aria-hidden="true">&darr;</span></a>
         <a class="btn btn-ghost" href="#findings">Key findings</a>
       </div>
     </div>
@@ -71,7 +84,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
   <section class="cs-section reveal" id="report">
     <p class="cs-label">02 · The report</p>
     <h2>Three pages in Power BI</h2>
-    <p class="cs-intro">These are screenshots of the original report in Power BI Desktop. Sharing a live Power BI report needs a work or school account, so I rebuilt all three pages as an <a style="color:var(--accent);text-decoration:underline;text-underline-offset:3px" href="../dashboards/everyday-rewards/" target="_blank" rel="noopener">interactive dashboard</a> from the same data, with the same numbers. Click any page to see it full size.</p>
+    <p class="cs-intro">These are screenshots of the original report in Power BI Desktop. Sharing a live Power BI report needs a work or school account, so I rebuilt all three pages as an <a style="color:var(--accent);text-decoration:underline;text-underline-offset:3px" href="#live">interactive dashboard</a> from the same data, with the same numbers. Click any page to see it full size.</p>
     <div class="figs">
       <figure class="fig">
         <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Page 1 · Main dashboard</span></div><button class="shot" type="button" data-lb data-title="Main dashboard" data-cap="All 11 Sydney stores, with a year slicer" aria-label="View larger: Main dashboard"><img src="../images/projects/woolworths-everyday-rewards/overview.webp" width="2400" height="1351" alt="The main loyalty dashboard" loading="lazy"></button></div>
@@ -84,6 +97,13 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
       <figure class="fig">
         <div class="win"><div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Page 3 · Customer drill-through</span></div><button class="shot" type="button" data-lb data-title="Customer drill-through" data-cap="One member: 2,940 points earned, 617 redeemed" aria-label="View larger: Customer drill-through"><img src="../images/projects/woolworths-everyday-rewards/customer.webp" width="2400" height="1353" alt="Customer drill-through page with points earned and redeemed, registration date, a written summary, redemption types, stores visited and points over time" loading="lazy"></button></div>
         <figcaption><strong>Customer drill-through</strong><span>One member at a time. This member earned 2,940 points and redeemed 20.99%, across 17 visits to 9 stores. The summary is written by DAX measures.</span></figcaption>
+      </figure>
+      <figure class="fig" id="live">
+        <div class="win live-win">
+          <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Live dashboard</span><a class="live-open" href="../dashboards/everyday-rewards/index.html" target="_blank" rel="noopener">Open full screen &#8599;</a></div>
+          <div class="live-stage" id="live-stage"><iframe class="live-frame" id="live-frame" src="../dashboards/everyday-rewards/index.html" title="Everyday Rewards Loyalty Dashboard, interactive, practice dataset" loading="lazy"></iframe></div>
+        </div>
+        <figcaption><strong>Live dashboard</strong><span>All three pages, rebuilt to click through. Switch pages with the tabs at the bottom, filter by year, or click a store or customer name to drill in.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -206,5 +226,23 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
 </dialog>
 
 <script src="case-study.js"></script>
+<script>
+/* Show the live dashboard as a standard 1440 x 900 desktop screen, scaled to fit the window */
+(() => {
+  const stage = document.getElementById('live-stage'), f = document.getElementById('live-frame');
+  const W = 1440, H = 900;
+  const fit = () => {
+    const w = stage.clientWidth;
+    if (w < 900) { stage.classList.add('is-narrow'); stage.style.height = ''; f.style.transform = ''; return; }
+    stage.classList.remove('is-narrow');
+    const s = w / W;
+    f.style.transform = 'scale(' + s + ')';
+    stage.style.height = Math.round(H * s) + 'px';
+  };
+  fit();
+  new ResizeObserver(fit).observe(stage);
+})();
+</script>
+
 </body>
 </html>
