@@ -1281,3 +1281,13 @@ a.featured:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4
 @media (hover: hover) { .page-back:hover .arrow { transform: scaleX(-1) translateX(var(--nudge)); } }
 .all-projects .section-head .h2-like { font-size: clamp(1.8rem, 3.5vw, 2.4rem); margin: 2px 0 0; }
 body:has(.all-projects) { min-height: 100vh; }   /* background glows fill the screen even when the page is short */
+
+/* Line figures in the section heads (figures.js) */
+.hl-fig { --hairline-plate: #12233f; --hairline-hi: #7cc4ff; --hairline-edge: #5f86b8; --hairline-mid: #44648f; --hairline-lo: #2f4a70; --hairline-stroke: 1.2; }
+.section-head > .hl-fig { position: absolute; right: 0; bottom: -28px; width: 380px; }
+.hl-fig--contact { width: min(440px, 100%); margin: -46px 0 -34px; }
+.hl-fig--contact .hl-read { display: none; }
+.hl-stage { aspect-ratio: 5 / 4; }
+.section-head .hl-read { margin: -26px 0 0; text-align: center; font: 500 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+@media (max-width: 900px) { .section-head > .hl-fig { width: 290px; right: -16px; } }
+@media (max-width: 760px) { .section-head > .hl-fig { position: relative; right: auto; bottom: auto; width: min(320px, 100%); margin: 4px auto -14px; } .section-head .hl-read { margin-top: -30px; } }

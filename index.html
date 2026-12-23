@@ -215,6 +215,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
       <h2>Skills &amp; Tools</h2>
       <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-skills" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 38 L40 30 L78 33 L116 22 L154 26 L192 15 L230 18 L268 9 L306 12 L338 4" stroke="url(#spark-skills)"/><circle class="halo" cx="338" cy="4" r="8"/><circle class="pt" cx="338" cy="4" r="4"/></svg>
       <p>What I use to get from raw data to an answer.</p>
+      <div class="hl-fig" data-figure="store"><div class="hl-stage"></div><p class="hl-read" aria-hidden="true">SQL, MySQL and SQL Server</p></div>
     </div>
   </div>
   <!-- Moving rows: each skill appears once; the copies used for the loop are hidden from screen readers -->
@@ -262,6 +263,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
       <h2>Projects</h2>
       <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-projects" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 34 L40 36 L78 24 L116 28 L154 17 L192 21 L230 11 L268 14 L306 6 L338 8" stroke="url(#spark-projects)"/><circle class="halo" cx="338" cy="8" r="8"/><circle class="pt" cx="338" cy="8" r="4"/></svg>
       <p>Analytics projects from my MBA at IMC and my internship at TDAI.</p>
+      <div class="hl-fig" data-figure="months"><div class="hl-stage"></div><p class="hl-read" aria-hidden="true">Website sessions, 2018 → 2019</p></div>
     </div>
 
     <div class="filters reveal" role="group" aria-label="Filter projects">
@@ -456,6 +458,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
       <h2>Education</h2>
       <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-education" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 40 L40 37 L78 35 L116 30 L154 31 L192 24 L230 20 L268 17 L306 10 L338 6" stroke="url(#spark-education)"/><circle class="halo" cx="338" cy="6" r="8"/><circle class="pt" cx="338" cy="6" r="4"/></svg>
       <p>The study behind my analysis, from IT foundations to business analytics.</p>
+      <div class="hl-fig" data-figure="degrees"><div class="hl-stage"></div><p class="hl-read" aria-hidden="true">Two degrees</p></div>
     </div>
     <div class="timeline">
       <div class="tl-item glass-card reveal">
@@ -485,6 +488,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
       <h2>Experience</h2>
       <svg class="spark" viewBox="0 0 340 44" aria-hidden="true" focusable="false"><defs><linearGradient id="spark-experience" x1="0" x2="1"><stop offset="0" stop-color="#1D4ED8"/><stop offset=".6" stop-color="#4DA3FF"/><stop offset="1" stop-color="#5EEAD4"/></linearGradient></defs><path d="M2 30 L40 34 L78 26 L116 31 L154 20 L192 24 L230 14 L268 18 L306 9 L338 5" stroke="url(#spark-experience)"/><circle class="halo" cx="338" cy="5" r="8"/><circle class="pt" cx="338" cy="5" r="4"/></svg>
       <p>Hands-on work, from client websites to data analysis.</p>
+      <div class="hl-fig" data-figure="clean"><div class="hl-stage"></div><p class="hl-read" aria-hidden="true">Raw data in, clean data out</p></div>
     </div>
     <div class="timeline">
       <div class="tl-item glass-card reveal">
@@ -549,6 +553,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
 <section id="contact" class="contact">
   <div class="container contact-box">
     <span class="grid-bg" aria-hidden="true"></span>
+    <div class="hl-fig hl-fig--contact reveal" data-figure="ripple" data-quiet><div class="hl-stage"></div><p class="hl-read" aria-hidden="true"></p></div>
     <div class="reveal"><p class="query" aria-hidden="true"><span class="q-prompt">$</span><span><span class="q-kw">git commit</span> -m <span class="q-tb">&quot;contact&quot;</span></span><span class="q-cursor"></span></p></div>
     <div class="contact-badge reveal"><span class="dot" aria-hidden="true"></span>Open to Data &amp; Business Analyst Roles</div>
     <h2 class="reveal">Let's make your numbers <span>talk.</span></h2>
@@ -1123,5 +1128,6 @@ copyBtn.addEventListener('click', async () => {
 /* ---------- Step 14: footer year ---------- */
 document.getElementById('year').textContent = Math.max(2026, new Date().getFullYear());   /* shows 2026 now, then follows the calendar */
 </script>
+<script src="figures.js" defer></script>
 </body>
 </html>
