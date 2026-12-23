@@ -932,6 +932,13 @@ section { padding: 72px 0; }
 .proj-label, .project-body .proj-label { margin: 0 0 6px; font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.74rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
 .project-body p.proj-short, .project-body .proj-full p { margin-bottom: 10px; }
 /* The whole card is a link to its project page */
+/* compact text area under the thumbnail: the link sits on the label row */
+.project .project-body { position: relative; padding: 10px 14px 11px; }
+.project .project-body .proj-label { margin-bottom: 3px; padding-right: 116px; font-size: 0.64rem; line-height: 1.5; letter-spacing: 0.08em; }
+.project .project-body h3 { font-size: 0.95rem; line-height: 1.3; margin-bottom: 3px; }
+.project .project-body p.proj-short { font-size: 0.78rem; line-height: 1.4; margin-bottom: 0; }
+.project .project-links { position: absolute; top: 9px; right: 14px; margin: 0; }
+.project .project-links .text-link { font-size: 0.75rem; line-height: 1.4; gap: 4px; }
 a.project { color: inherit; text-decoration: none; cursor: pointer; }
 a.project:focus-visible { outline: 2px solid var(--accent-2); outline-offset: 4px; }
 a.project:focus-visible .text-link .arrow { transform: translateX(var(--nudge)); }
