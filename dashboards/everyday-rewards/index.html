@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Everyday Rewards Loyalty KPI Dashboard | Hossain Alvi</title>
+<meta name="description" content="Interactive loyalty dashboard: 10,000 members and 105,508 transactions across 11 Sydney stores, built on a practice dataset by Hossain Alvi.">
+<link rel="icon" type="image/png" href="../../images/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --o:#FB670C; --o2:#FD8A4C; --o3:#FFAD8B; --sand:#E7C6B1; --hd:#CEDFD7; --ce:#A0CDB3; --mi:#72BA8E; --ja:#44A769; --pg:#159444; --hg:#2C5D38;
+  --ink:#F3F7F4; --ink2:rgba(243,247,244,.72); --ink3:rgba(243,247,244,.5);
+  --glass:linear-gradient(140deg,rgba(255,255,255,.115),rgba(255,255,255,.04));
+  --line:rgba(255,255,255,.14);
+  --r:18px;
+  --fd:"Space Grotesk",Inter,system-ui,sans-serif; --fb:Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{font:400 13px/1.4 var(--fb);color:var(--ink);background:#0b1d12;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+  radial-gradient(900px 600px at 88% -8%,rgba(251,103,12,.42),transparent 60%),
+  radial-gradient(700px 520px at 58% 112%,rgba(253,138,76,.22),transparent 62%),
+  radial-gradient(900px 700px at -6% 96%,rgba(21,148,68,.45),transparent 62%),
+  radial-gradient(700px 500px at 30% 8%,rgba(68,167,105,.25),transparent 60%),
+  linear-gradient(160deg,#10301b 0%,#0b1d12 55%,#0e2416 100%)}
+.stage{position:relative;z-index:1;display:grid;grid-template-rows:auto 1fr auto;gap:14px;padding:16px 18px 12px;min-height:100vh}
+html.fit body{overflow:hidden}
+html.fit .stage{width:1440px;height:900px;min-height:0;position:absolute;left:0;top:0;transform-origin:0 0}
+
+/* glass */
+.g{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);
+  backdrop-filter:blur(18px) saturate(140%);-webkit-backdrop-filter:blur(18px) saturate(140%);
+  box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.14);min-width:0;min-height:0}
+.card{padding:14px 16px;display:flex;flex-direction:column}
+.card h3{font:600 13px/1.2 var(--fd);letter-spacing:.01em;color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:8px}
+.card h3 small{font:500 11px var(--fb);color:var(--ink3);letter-spacing:0}
+.body{flex:1;position:relative;min-height:0;margin-top:8px}
+canvas{display:block}
+
+/* header */
+header{display:flex;align-items:center;gap:14px;min-height:64px;min-width:0}
+.er{width:92px;height:59px;flex:none;background:url(everyday-rewards-logo.webp) center/contain no-repeat;filter:drop-shadow(0 6px 14px rgba(251,103,12,.35))}
+.ttl{min-width:0;flex:0 1 auto;overflow:hidden}
+.ttl p{font:500 12px var(--fb);color:var(--ink2);letter-spacing:.02em}
+.ttl h1{font:700 24px/1.15 var(--fd);letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ttl h1 span{color:var(--o2)}
+.hsp{flex:1}
+.back{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;color:var(--ink);text-decoration:none;font-size:18px;flex:none}
+.back:hover{background:rgba(255,255,255,.18)}
+.focus{padding:8px 22px;border-radius:16px;background:linear-gradient(135deg,rgba(251,103,12,.9),rgba(253,138,76,.75));border:1px solid rgba(255,173,139,.7);
+  box-shadow:0 10px 28px rgba(251,103,12,.35),inset 0 1px 0 rgba(255,255,255,.35);font:700 23px/1.15 var(--fd);color:#fff;white-space:nowrap;max-width:330px;flex:none;overflow:hidden;text-overflow:ellipsis}
+.pick{display:flex;flex-direction:column;gap:4px}
+.pick label{font:500 10px var(--fb);color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.pick select,.pick input{font:500 13px var(--fb);color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);border-radius:10px;padding:7px 10px;width:170px;outline:none}
+.pick select option{color:#111}
+.pick select:focus,.pick input:focus{border-color:var(--o2)}
+.years{display:flex;flex-direction:column;gap:4px}
+.years>span{font:500 10px var(--fb);color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.years div{display:flex;gap:6px}
+.chip{font:500 12px var(--fd);color:var(--ink2);background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:999px;padding:6px 13px;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.chip:hover{color:var(--ink);background:rgba(255,255,255,.14)}
+.chip[aria-pressed=true]{color:#fff;background:linear-gradient(135deg,var(--o),var(--o2));border-color:rgba(255,173,139,.8)}
+.ww{flex:none;height:48px;width:150px;border-radius:14px;background:rgba(255,255,255,.9) url(woolworths-logo.webp) center/82% no-repeat;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+
+/* nav */
+nav.tabs{display:flex;align-items:center;gap:10px}
+.tabs .tl{display:flex;gap:6px;padding:5px;border-radius:999px}
+.tab{display:flex;align-items:center;gap:8px;font:500 13px var(--fd);color:var(--ink2);text-decoration:none;padding:8px 18px;border-radius:999px;transition:background .15s,color .15s}
+.tab i{font:500 10px var(--fb);font-style:normal;color:var(--ink3)}
+.tab:hover{color:var(--ink);background:rgba(255,255,255,.1)}
+.tab[aria-current=page]{color:#fff;background:linear-gradient(135deg,rgba(251,103,12,.95),rgba(253,138,76,.8));box-shadow:0 6px 18px rgba(251,103,12,.35)}
+.tab[aria-current=page] i{color:rgba(255,255,255,.8)}
+.note{margin-left:auto;font:400 11px var(--fb);color:var(--ink3);text-align:right}
+
+/* pages */
+main{display:grid;min-height:0}
+.page{display:none;min-height:0}
+.page.on{display:grid;gap:14px}
+.row{display:grid;gap:14px;min-height:0}
+
+/* KPI */
+.kpi{padding:12px 16px;display:flex;flex-direction:column;justify-content:center;text-align:center}
+.kpi h3{justify-content:center;font-size:14px}
+.kpi .sub{font:400 11.5px var(--fb);color:var(--ink3);margin-top:2px}
+.kpi b{display:block;font:700 34px/1.05 var(--fd);margin-top:8px;letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi .goal{font:500 12px var(--fb);color:var(--ink2);margin-top:6px}
+.kpi .goal em{font-style:normal}
+.up{color:#8fe0ad}.neg{color:var(--o3)}
+.kpi b.accent{background:linear-gradient(135deg,#fff,var(--o3));-webkit-background-clip:text;background-clip:text;color:transparent}
+
+/* overview layout */
+#p-overview{grid-template-rows:104px 1fr 1fr}
+#p-overview .r1{grid-template-columns:repeat(5,1fr)}
+#p-overview .r2{grid-template-columns:1fr 1fr 1fr}
+#p-overview .r3{grid-template-columns:1fr 1fr 1fr 1.05fr}
+
+/* bars (html) */
+.bars{display:flex;flex-direction:column;justify-content:space-between;height:100%;gap:2px}
+.bar{display:grid;grid-template-columns:118px 1fr 46px;align-items:center;gap:8px;background:none;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;padding:1px 4px;border-radius:6px}
+.bar:hover{background:rgba(255,255,255,.07)}
+.bar span{font:500 12px var(--fb);color:var(--ink2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.bar:hover span{color:var(--ink)}
+.bar u{display:block;height:11px;border-radius:6px;background:linear-gradient(90deg,var(--o),var(--o2));box-shadow:0 0 0 1px rgba(255,173,139,.25);text-decoration:none}
+.bar.g2 u{background:linear-gradient(90deg,var(--pg),var(--mi));box-shadow:0 0 0 1px rgba(160,205,179,.25)}
+.bar em{font:600 11.5px var(--fd);font-style:normal;color:var(--ink);font-variant-numeric:tabular-nums}
+
+/* treemap */
+.tm{position:absolute;inset:0}
+.tile{position:absolute;border:2px solid rgba(11,29,18,.55);border-radius:10px;padding:8px 10px;display:flex;flex-direction:column;justify-content:space-between;cursor:pointer;color:#fff;overflow:hidden;transition:filter .15s}
+.tile:hover{filter:brightness(1.12)}
+.tile b{font:600 13px var(--fd)}
+.tile span{font:600 15px var(--fd);font-variant-numeric:tabular-nums}
+.tile small{font:400 10.5px var(--fb);opacity:.85}
+
+/* donut legend */
+.dn-wrap{display:grid;grid-template-columns:1fr 132px;gap:6px;height:100%;align-items:center}
+.dn-wrap .cv{position:relative;height:100%;min-width:0}
+.legend{display:flex;flex-direction:column;gap:10px}
+.legend div{display:grid;grid-template-columns:10px 1fr;column-gap:8px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:3px}
+.legend span{font:500 12px var(--fb);color:var(--ink2)}
+.legend b{grid-column:2;font:600 14px var(--fd);font-variant-numeric:tabular-nums}
+.center{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;text-align:center}
+.center b{font:700 22px var(--fd)}
+.center small{display:block;font:500 10.5px var(--fb);color:var(--ink3)}
+
+/* store page */
+#p-store{grid-template-columns:250px 1fr}
+#p-store .left{display:grid;grid-template-rows:repeat(4,1fr);gap:14px;min-height:0}
+#p-store .right{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+#p-store .top{grid-template-columns:1fr 1fr 1.05fr}
+#p-store .bot{grid-template-columns:1.25fr 1fr}
+.story{padding:18px 20px;display:flex;flex-direction:column;gap:12px;justify-content:center;font:400 15px/1.5 var(--fb);color:var(--ink2)}
+.story p strong{color:var(--ink);font-weight:600;border-bottom:1.5px solid var(--o2);padding-bottom:1px}
+.story h3{font:600 12px var(--fb);color:var(--o3);letter-spacing:.08em;text-transform:uppercase}
+
+/* decomposition */
+.dt{position:absolute;inset:0;display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:auto 1fr;column-gap:18px;row-gap:6px;align-items:center}
+.dt svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.dcol{display:flex;flex-direction:column;justify-content:center;gap:14px;position:relative;z-index:1}
+.dhead{align-self:start;font:500 10.5px var(--fb);color:var(--ink3);letter-spacing:.06em;text-transform:uppercase}
+.dn{background:rgba(255,255,255,.06);border:1px solid var(--line);border-radius:10px;padding:7px 10px;text-align:left;color:inherit;font:inherit;cursor:default}
+button.dn{cursor:pointer}
+button.dn:hover{background:rgba(255,255,255,.12)}
+.dn.sel{border-color:rgba(253,138,76,.8);background:rgba(251,103,12,.18)}
+.dn b{display:block;font:600 12px var(--fb)}
+.dn span{font:600 13px var(--fd);font-variant-numeric:tabular-nums;color:var(--ink2)}
+.dn i{display:block;height:5px;border-radius:3px;margin-top:5px;background:rgba(255,255,255,.1);overflow:hidden}
+.dn i u{display:block;height:100%;background:linear-gradient(90deg,var(--o),var(--o2))}
+.dn.gr i u{background:linear-gradient(90deg,var(--pg),var(--mi))}
+
+/* customer page */
+#p-customer{grid-template-rows:1fr 1.2fr}
+#p-customer .top{grid-template-columns:240px 240px 1fr 1.55fr}
+#p-customer .kc{display:grid;grid-template-rows:1fr 1fr;gap:14px;min-height:0}
+#p-customer .bot{grid-template-columns:1.05fr 1fr 1.6fr}
+.reg{justify-content:center;text-align:center}
+.reg b{display:block;font:700 30px/1.25 var(--fd);margin-top:14px}
+.reg small{display:block;margin-top:8px;color:var(--ink3);font-size:12px}
+table{width:100%;border-collapse:separate;border-spacing:0 3px;font:500 12.5px var(--fb)}
+th{font:600 11px var(--fb);color:var(--ink3);text-align:left;padding:6px 10px;letter-spacing:.04em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+th:last-child,td:last-child{text-align:right}
+td{padding:5px 10px;color:var(--ink2)}
+td:last-child{font:600 13px var(--fd);color:#fff;border-radius:0 8px 8px 0;font-variant-numeric:tabular-nums}
+td:first-child{border-radius:8px 0 0 8px}
+tfoot td{color:var(--ink);font-weight:600;border-top:1px solid var(--line)}
+.tbl{position:absolute;inset:0;overflow:auto}
+
+/* tooltip */
+.tip{position:fixed;z-index:9;pointer-events:none;background:rgba(11,29,18,.9);border:1px solid var(--line);border-radius:10px;padding:7px 10px;font:500 12px var(--fb);color:#fff;opacity:0;transition:opacity .12s;backdrop-filter:blur(10px)}
+
+/* narrow screens: stack */
+@media (max-width:1099px), (max-height:639px){
+  html:not(.fit) header{flex-wrap:wrap}
+  html:not(.fit) .ttl h1{white-space:normal;font-size:21px}
+  html:not(.fit) .hsp{display:none}
+  html:not(.fit) .page.on, html:not(.fit) .row, html:not(.fit) #p-store .left, html:not(.fit) #p-store .right, html:not(.fit) #p-customer .kc{display:grid;grid-template-columns:1fr 1fr !important;grid-template-rows:none !important}
+  html:not(.fit) .page.on{grid-template-columns:1fr !important}
+  html:not(.fit) #p-store .right, html:not(.fit) #p-store .right .row, html:not(.fit) #p-customer .row{grid-template-columns:1fr !important}
+  html:not(.fit) .card:not(.kpi):not(.story):not(.reg){min-height:320px}
+  html:not(.fit) #p-overview .r2 .card, html:not(.fit) #p-overview .r3 .card{grid-column:1/-1}
+  html:not(.fit) .kpi{min-height:110px}
+  html:not(.fit) #p-store .bot .card:last-child{min-height:430px}
+  html:not(.fit) nav.tabs{flex-wrap:wrap}
+  html:not(.fit) .note{margin-left:0;text-align:left}
+}
+@media (max-width:560px){
+  html:not(.fit) .page.on .row, html:not(.fit) #p-store .left, html:not(.fit) #p-customer .kc{grid-template-columns:1fr 1fr !important}
+  html:not(.fit) .kpi b{font-size:26px}
+  html:not(.fit) .focus{font-size:20px;max-width:100%}
+  html:not(.fit) .ww{width:130px;height:40px}
+  html:not(.fit) .tab{padding:7px 11px;font-size:12px}
+  html:not(.fit) .tab i{display:none}
+  html:not(.fit) .dt{grid-template-columns:1fr 1fr 1fr;gap:8px}
+  html:not(.fit) .bar{grid-template-columns:96px 1fr 40px}
+}
+.bar u,.dn i u{transition:width 1s cubic-bezier(.23,1,.32,1)}
+@keyframes rise{from{opacity:0;transform:translateY(12px) scale(.985)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.page.intro .g{animation:rise .6s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i,0)*55ms)}
+.page.intro .tile{animation:pop .55s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(260ms + var(--i,0)*70ms)}
+.page.intro tbody tr,.page.intro .story p,.page.intro .legend div,.page.intro .dn{animation:fadeIn .45s ease both;animation-delay:calc(300ms + var(--i,0)*45ms)}
+header.intro .focus{animation:pop .5s cubic-bezier(.23,1,.32,1) both}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<div class="stage" id="stage">
+
+  <header>
+    <a class="back g" id="back" href="#overview" aria-label="Back to overview" hidden>&larr;</a>
+    <div class="er" role="img" aria-label="Everyday Rewards"></div>
+    <div class="ttl"><p>Everyday Rewards Dashboard</p><h1 id="h1">Loyalty KPI Dashboard <span>(Sydney Stores)</span></h1></div>
+    <div class="hsp"></div>
+    <div class="focus" id="focus" hidden></div>
+    <div class="pick" id="pick-store" hidden><label for="sel-store">Store</label><select id="sel-store"></select></div>
+    <div class="pick" id="pick-cust" hidden><label for="in-cust">Customer</label><input id="in-cust" list="names" placeholder="Search a name" autocomplete="off"><datalist id="names"></datalist></div>
+    <div class="years"><span>Year</span><div><button class="chip" type="button" data-y="2024" aria-pressed="false">2024</button><button class="chip" type="button" data-y="2025" aria-pressed="false">2025</button></div></div>
+    <div class="ww" role="img" aria-label="Woolworths"></div>
+  </header>
+
+  <main>
+    <!-- PAGE 1 -->
+    <section class="page" id="p-overview" aria-label="Overview">
+      <div class="row r1">
+        <div class="g kpi"><h3>No. of Customers</h3><div class="sub">Registered in 2023</div><b id="k-cust">–</b></div>
+        <div class="g kpi"><h3>No. of Transactions</h3><div class="sub" id="k-tx-sub">2024 – 2025</div><b id="k-tx">–</b></div>
+        <div class="g kpi"><h3>Points Earned</h3><div class="sub">Everyday Rewards</div><b id="k-pe">–</b></div>
+        <div class="g kpi"><h3>Points Redeemed</h3><div class="sub">Everyday Rewards</div><b id="k-pr">–</b></div>
+        <div class="g kpi"><h3>Transaction Amount</h3><div class="sub">In AUD</div><b id="k-amt">–</b></div>
+      </div>
+      <div class="row r2">
+        <div class="g card"><h3>Customer Registration <small>by month, 2023</small></h3><div class="body"><canvas id="c-reg"></canvas></div></div>
+        <div class="g card"><h3>Points by Time <small>earned · redeemed</small></h3><div class="body"><canvas id="c-time"></canvas></div></div>
+        <div class="g card"><h3>Points Earned by Store Location (Top 5) <small>click a store</small></h3><div class="body"><div class="tm" id="tm"></div></div></div>
+      </div>
+      <div class="row r3">
+        <div class="g card"><h3>Points Redeemed by Type</h3><div class="body"><div class="dn-wrap"><div class="cv"><canvas id="c-type"></canvas><div class="center"><div><b id="type-total">–</b><small>points redeemed</small></div></div></div><div class="legend" id="lg-type"></div></div></div></div>
+        <div class="g card"><h3>Customer Membership Status</h3><div class="body"><div class="dn-wrap"><div class="cv"><canvas id="c-status"></canvas></div><div class="legend" id="lg-status"></div></div></div></div>
+        <div class="g card"><h3>Top 10 Redeemers <small>click a name</small></h3><div class="body"><div class="bars" id="b-top"></div></div></div>
+        <div class="g card"><h3>Points Earned vs Points Redeemed <small>by store</small></h3><div class="body"><canvas id="c-scatter"></canvas></div></div>
+      </div>
+    </section>
+
+    <!-- PAGE 2 -->
+    <section class="page" id="p-store" aria-label="Store insights">
+      <div class="left">
+        <div class="g kpi"><h3>% of Points Redeemed</h3><b class="accent" id="s-rate">–</b><div class="goal" id="s-goal">–</div></div>
+        <div class="g kpi"><h3>Threshold Points Redeemed</h3><div class="sub">All stores, all years</div><b id="s-thr">–</b></div>
+        <div class="g kpi"><h3>% Contribution of Points Earned</h3><div class="sub">Share of all points earned</div><b id="s-ce">–</b></div>
+        <div class="g kpi"><h3>% Contribution of Points Redeemed</h3><div class="sub">Share of all points redeemed</div><b id="s-cr">–</b></div>
+      </div>
+      <div class="right">
+        <div class="row top">
+          <div class="g card"><h3>Top 10 Points Earners <small>click a name</small></h3><div class="body"><div class="bars" id="b-earn"></div></div></div>
+          <div class="g card"><h3>Top 10 Points Redeemers <small>click a name</small></h3><div class="body"><div class="bars" id="b-red"></div></div></div>
+          <div class="g story" id="s-story"></div>
+        </div>
+        <div class="row bot">
+          <div class="g card"><h3>Points Redeemed and Earned over Time <small>monthly</small></h3><div class="body"><canvas id="c-stime"></canvas></div></div>
+          <div class="g card"><h3>Points Redeemed Breakdown <small>click a status</small></h3><div class="body"><div class="dt" id="dt"></div></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3 -->
+    <section class="page" id="p-customer" aria-label="Customer insights">
+      <div class="row top">
+        <div class="kc"><div class="g kpi"><h3>Total Points Earned</h3><b id="u-pe">–</b></div><div class="g kpi"><h3>Total Points Redeemed</h3><b id="u-pr">–</b></div></div>
+        <div class="kc"><div class="g kpi"><h3>% of Points Redeemed</h3><b class="accent" id="u-rate">–</b></div><div class="g kpi"><h3>Threshold Points Redeemed %</h3><b id="u-thr">–</b></div></div>
+        <div class="g card reg"><h3 style="justify-content:center">Registration Date</h3><b id="u-reg">–</b><small id="u-reg-note"></small></div>
+        <div class="g story" id="u-story"></div>
+      </div>
+      <div class="row bot">
+        <div class="g card"><h3>Redemption Type <small>by redemption value</small></h3><div class="body"><div class="dn-wrap"><div class="cv"><canvas id="c-utype"></canvas></div><div class="legend" id="lg-utype"></div></div></div></div>
+        <div class="g card"><h3>Location-wise Transactions</h3><div class="body"><div class="tbl" id="u-tbl"></div></div></div>
+        <div class="g card"><h3>Points Redeemed and Points Earned over Time <small>by month</small></h3><div class="body"><canvas id="c-utime"></canvas></div></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="tabs" aria-label="Dashboard pages">
+    <div class="tl g">
+      <a class="tab" id="t-overview" href="#overview"><i>01</i>Network Overview</a>
+      <a class="tab" id="t-store" href="#store"><i>02</i>Store Drill-through</a>
+      <a class="tab" id="t-customer" href="#customer"><i>03</i>Customer Drill-through</a>
+    </div>
+    <p class="note">Practice dataset · not real Woolworths data, not affiliated with Woolworths · built by Hossain Alvi</p>
+  </nav>
+</div>
+<div class="tip" id="tip"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
+<script>
+(function(){
+'use strict';
+const C={o:'#FB670C',o2:'#FD8A4C',o3:'#FFAD8B',sand:'#E7C6B1',hd:'#CEDFD7',ce:'#A0CDB3',mi:'#72BA8E',ja:'#44A769',pg:'#159444',hg:'#2C5D38'};
+const MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const MS=MON.map(m=>m.slice(0,3));
+const $=id=>document.getElementById(id);
+const nf=new Intl.NumberFormat('en-AU');
+const pct=v=>isFinite(v)?(v*100).toFixed(2)+'%':'–';
+function axisFmt(v){const a=Math.abs(v);if(a>=1e6)return +(v/1e6).toFixed(2)+'M';if(a>=1e3)return +(v/1e3).toFixed(1)+'K';return String(v);}
+function compact(n,dp){const a=Math.abs(n);if(a>=1e6)return (n/1e6).toFixed(dp)+'M';if(a>=1e3)return (n/1e3).toFixed(dp)+'K';return String(Math.round(n));}
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- intro animation ---------- */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let intro=false,lastKey=null;
+const ease=t=>1-Math.pow(1-t,3);
+function setNum(id,v,fmt,delay=150){const el=$(id);cancelAnimationFrame(el._raf);
+  if(!intro){el.textContent=fmt(v);return;}
+  const t0=performance.now()+delay,d=1300;el.textContent=fmt(0);
+  const step=now=>{const p=Math.max(0,Math.min(1,(now-t0)/d));el.textContent=fmt(p>=1?v:v*ease(p));if(p<1)el._raf=requestAnimationFrame(step);};
+  el._raf=requestAnimationFrame(step);}
+// draws line charts from left to right on first show
+const reveal={id:'reveal',beforeDatasetsDraw(ch){const r=ch.$reveal;if(!r)return;const p=ease(Math.max(0,Math.min(1,(performance.now()-r.t0)/r.d)));
+  const a=ch.chartArea;ch.$clip=true;ch.ctx.save();ch.ctx.beginPath();ch.ctx.rect(a.left-6,0,(a.right-a.left+12)*p,ch.height);ch.ctx.clip();
+  if(p<1)requestAnimationFrame(()=>ch.draw());else ch.$reveal=null;},
+  afterDatasetsDraw(ch){if(ch.$clip){ch.$clip=false;ch.ctx.restore();}}};
+function introAnim(cfg){
+  if(!intro)return cfg;
+  cfg.options=cfg.options||{};
+  if(cfg.type==='line'){cfg.options.animation=false;(cfg.plugins=cfg.plugins||[]).push(reveal);cfg.$line=true;}
+  else if(cfg.type==='doughnut'){cfg.options.animation={duration:1300,easing:'easeOutQuart',animateRotate:true,animateScale:true,delay:200};}
+  else if(cfg.type==='scatter'){cfg.options.animation={duration:900,easing:'easeOutBack',delay:c=>c.type==='data'?300+c.dataIndex*60:0};}
+  return cfg;}
+function growBars(root){if(!intro)return;const us=[...$(root).querySelectorAll('u[data-w]')];us.forEach(u=>u.style.width='0');
+  requestAnimationFrame(()=>requestAnimationFrame(()=>us.forEach((u,i)=>setTimeout(()=>u.style.width=u.dataset.w,250+i*40))));}
+
+/* ---------- fit to screen ---------- */
+const W=1440,H=900,stage=$('stage');
+function fit(){
+  const ok=innerWidth>=1100&&innerHeight>=640;
+  document.documentElement.classList.toggle('fit',ok);
+  if(ok){const s=Math.min(innerWidth/W,innerHeight/H);stage.style.transform=`translate(${(innerWidth-W*s)/2}px,${(innerHeight-H*s)/2}px) scale(${s})`;}
+  else stage.style.transform='';
+}
+fit();addEventListener('resize',()=>{fit();Object.values(charts).forEach(c=>c&&c.resize());if(state.page==='store')drawLinks();});
+
+/* ---------- state ---------- */
+const state={page:'overview',years:new Set(),store:'Campbelltown',name:'Joseph Diaz',dstatus:0};
+function readHash(){
+  const h=decodeURIComponent(location.hash.slice(1));const [path,q]=h.split('?');const parts=(path||'overview').split('/');
+  state.page=['overview','store','customer'].includes(parts[0])?parts[0]:'overview';
+  if(state.page==='store'&&parts[1])state.store=parts.slice(1).join('/');
+  if(state.page==='customer'&&parts[1])state.name=parts.slice(1).join('/');
+  state.years=new Set(((new URLSearchParams(q||'')).get('y')||'').split(',').filter(Boolean).map(Number));
+}
+function yq(){return state.years.size?'?y='+[...state.years].sort().join(','):'';}
+function go(page,arg){location.hash=page+(arg?'/'+encodeURIComponent(arg):'')+yq();}
+
+/* ---------- chart defaults ---------- */
+let charts={};
+function chartDefaults(){
+  Chart.defaults.font.family='Inter, system-ui, sans-serif';Chart.defaults.font.size=11;
+  Chart.defaults.color='rgba(243,247,244,.62)';Chart.defaults.borderColor='rgba(255,255,255,.08)';
+  Chart.defaults.plugins.legend.display=false;
+  Object.assign(Chart.defaults.plugins.tooltip,{backgroundColor:'rgba(11,29,18,.92)',borderColor:'rgba(255,255,255,.15)',borderWidth:1,padding:9,cornerRadius:10,titleFont:{weight:600},boxPadding:4});
+  Chart.defaults.maintainAspectRatio=false;Chart.defaults.animation.duration=450;
+}
+function mk(id,cfg){if(charts[id])charts[id].destroy();introAnim(cfg);const ch=new Chart($(id),cfg);if(cfg.$line){ch.$reveal={t0:performance.now()+250,d:1500};ch.draw();}charts[id]=ch;return ch;}
+function grad(ctx,area,a,b){const g=ctx.createLinearGradient(0,area.top,0,area.bottom);g.addColorStop(0,a);g.addColorStop(1,b);return g;}
+const fillUnder=(rgba)=>c=>{const {ctx,chartArea}=c.chart;if(!chartArea)return 'transparent';return grad(ctx,chartArea,rgba,'rgba(0,0,0,0)');};
+
+/* ---------- data ---------- */
+let D,N,yr,mi,mn,custName,nameTx,TPE=0,TPR=0,THR=0;
+function prep(){
+  const T=D.T;N=T.pe.length;yr=new Uint16Array(N);mi=new Uint8Array(N);mn=new Uint8Array(N);
+  const base=Date.UTC(2024,0,1);
+  for(let i=0;i<N;i++){const dt=new Date(base+T.d[i]*864e5);yr[i]=dt.getUTCFullYear();mn[i]=dt.getUTCMonth();mi[i]=(yr[i]-2024)*12+mn[i];TPE+=T.pe[i];TPR+=T.pr[i];}
+  THR=TPR/TPE;
+  custName=Int32Array.from(D.C.name);
+  nameTx=D.names.map(()=>[]);for(let i=0;i<N;i++)nameTx[custName[T.c[i]]].push(i);
+  const dl=$('names');dl.innerHTML=D.names.map(n=>`<option value="${esc(n)}">`).join('');
+  $('sel-store').innerHTML=D.stores.map(s=>`<option>${esc(s)}</option>`).join('');
+}
+const inY=i=>state.years.size===0||state.years.has(yr[i]);
+function monthAxis(){const ys=state.years.size?[...state.years].sort():[2024,2025];const out=[];ys.forEach(y=>{for(let m=0;m<12;m++)out.push({k:(y-2024)*12+m,l:MS[m]+' '+y});});return out;}
+// TOPN(1) with ties joined, like CONCATENATEX
+function top1(arr,labels){let mx=-Infinity;arr.forEach(v=>{if(v>mx)mx=v;});return labels.filter((_,i)=>arr[i]===mx);}
+function topN(vals,n){const idx=[];for(let i=0;i<vals.length;i++)if(vals[i]>0)idx.push(i);
+  idx.sort((a,b)=>vals[b]-vals[a]||D.names[a].localeCompare(D.names[b]));return idx.slice(0,n);}
+
+/* ---------- shared widgets ---------- */
+function bars(el,idx,vals,fmt,cls){const mx=vals[idx[0]]||1;
+  $(el).innerHTML=idx.map(i=>`<button class="bar ${cls||''}" type="button" data-name="${esc(D.names[i])}" title="${esc(D.names[i])}: ${nf.format(vals[i])}"><span>${esc(D.names[i])}</span><u data-w="${(vals[i]/mx*100).toFixed(1)}%" style="width:${(vals[i]/mx*100).toFixed(1)}%"></u><em>${fmt(vals[i])}</em></button>`).join('')||'<p style="color:var(--ink3)">No data for this selection</p>';
+  $(el).querySelectorAll('.bar').forEach(b=>b.onclick=()=>go('customer',b.dataset.name));growBars(el);}
+function legend(el,labels,vals,colors,fmt){const tot=vals.reduce((a,b)=>a+b,0)||1;
+  $(el).innerHTML=labels.map((l,i)=>`<div><i style="background:${colors[i]}"></i><span>${esc(l)}</span><b>${(vals[i]/tot*100).toFixed(2)}%</b></div>`).join('');}
+function donut(id,labels,vals,colors,cut){
+  return mk(id,{type:'doughnut',data:{labels,datasets:[{data:vals,backgroundColor:colors,borderColor:'rgba(11,29,18,.6)',borderWidth:2,hoverOffset:6}]},
+    options:{cutout:cut,plugins:{tooltip:{callbacks:{label:c=>{const t=c.dataset.data.reduce((a,b)=>a+b,0);return ` ${c.label}: ${nf.format(Math.round(c.raw))} (${(c.raw/t*100).toFixed(2)}%)`;}}}}}});}
+function dualLine(id,labels,a,b,la,lb,opts={}){
+  const ds=[
+    {label:la,data:a,yAxisID:'y',borderColor:opts.ca||C.mi,backgroundColor:fillUnder('rgba(114,186,142,.22)'),fill:true,tension:.42,borderWidth:2.4,pointRadius:opts.pts?3:0,pointHoverRadius:5,pointBackgroundColor:opts.ca||C.mi},
+    {label:lb,data:b,yAxisID:'y1',borderColor:opts.cb||C.o,backgroundColor:fillUnder('rgba(251,103,12,.18)'),fill:true,tension:.42,borderWidth:2.4,pointRadius:opts.pts?3:0,pointHoverRadius:5,pointBackgroundColor:opts.cb||C.o}];
+  return mk(id,{type:'line',data:{labels,datasets:ds},plugins:opts.labels&&innerWidth>=700?[valueLabels]:[],
+    options:{interaction:{mode:'index',intersect:false},layout:{padding:{top:opts.labels?16:4,bottom:opts.labels?8:0}},
+      plugins:{legend:{display:true,position:'top',align:'start',labels:{boxWidth:8,boxHeight:8,usePointStyle:true,pointStyle:'circle',padding:12,color:'rgba(243,247,244,.75)'}},
+        tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${nf.format(c.raw)}`}}},
+      scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkip:!(opts.labels&&innerWidth>=1100),autoSkipPadding:14}},
+        y:{position:'left',grid:{color:'rgba(255,255,255,.06)'},ticks:{callback:axisFmt,maxTicksLimit:5},beginAtZero:!!opts.zero},
+        y1:{position:'right',grid:{display:false},ticks:{callback:axisFmt,maxTicksLimit:5},beginAtZero:!!opts.zero}}}});}
+const valueLabels={id:'vl',afterDatasetsDraw(ch){const {ctx}=ch;ctx.save();ctx.font='600 10.5px Inter';ctx.textAlign='center';
+  ch.data.datasets.forEach((d,di)=>{const meta=ch.getDatasetMeta(di);if(meta.hidden)return;ctx.fillStyle=di?'#BFE6CD':'#FFC7AE';
+    meta.data.forEach((p,i)=>{if(!di&&!d.data[i])return;ctx.fillText(nf.format(d.data[i]),p.x,p.y+(di?-9:16));});});ctx.restore();}};
+
+/* ---------- PAGE 1 ---------- */
+function overview(){
+  const T=D.T,ms=monthAxis(),mpe=new Array(24).fill(0),mpr=new Array(24).fill(0),spe=new Array(11).fill(0),spr=new Array(11).fill(0),tpr=[0,0,0,0],npr=new Float64Array(D.names.length);
+  let n=0,pe=0,pr=0;
+  for(let i=0;i<N;i++){if(!inY(i))continue;n++;pe+=T.pe[i];pr+=T.pr[i];mpe[mi[i]]+=T.pe[i];mpr[mi[i]]+=T.pr[i];spe[T.s[i]]+=T.pe[i];spr[T.s[i]]+=T.pr[i];if(T.ty[i]>=0)tpr[T.ty[i]]+=T.pr[i];npr[custName[T.c[i]]]+=T.pr[i];}
+  const amt=(state.years.size?[...state.years]:[2024,2025]).reduce((a,y)=>a+D.amt[y],0);
+  setNum('k-cust',D.C.name.length,v=>compact(v,0));
+  setNum('k-tx',n,v=>compact(v,0));$('k-tx').title=nf.format(n);
+  $('k-tx-sub').textContent=state.years.size?[...state.years].sort().join(' and '):'2024 – 2025';
+  setNum('k-pe',pe,v=>compact(v,0));$('k-pe').title=nf.format(pe);
+  setNum('k-pr',pr,v=>compact(v,0));$('k-pr').title=nf.format(pr);
+  setNum('k-amt',amt,v=>compact(v,2));$('k-amt').title='$'+amt.toLocaleString('en-AU',{minimumFractionDigits:2});
+
+  // registration (customers table: not filtered by the transaction year)
+  const reg=new Array(11).fill(0);D.C.reg.forEach(d=>{const m=new Date(Date.UTC(2023,0,1)+d*864e5).getUTCMonth();reg[m]++;});
+  const xs=reg.map((_,i)=>i),xm=5,ymn=reg.reduce((a,b)=>a+b,0)/11;let sxy=0,sxx=0;xs.forEach(x=>{sxy+=(x-xm)*(reg[x]-ymn);sxx+=(x-xm)**2;});const sl=sxy/sxx,ic=ymn-sl*xm;
+  mk('c-reg',{type:'line',data:{labels:MS.slice(0,11).map(m=>m+' 2023'),datasets:[
+    {label:'Customers registered',data:reg,borderColor:C.o2,backgroundColor:fillUnder('rgba(253,138,76,.25)'),fill:true,tension:.38,borderWidth:2.6,pointRadius:3,pointBackgroundColor:C.o2},
+    {label:'Trend',data:xs.map(x=>Math.round(ic+sl*x)),borderColor:'rgba(243,247,244,.55)',borderDash:[5,5],borderWidth:1.5,pointRadius:0,fill:false}]},
+    options:{interaction:{mode:'index',intersect:false},plugins:{tooltip:{callbacks:{label:c=>` ${c.dataset.label}: ${nf.format(c.raw)}`}}},
+      scales:{x:{grid:{display:false},ticks:{maxRotation:0,autoSkipPadding:10,callback:function(v){return this.getLabelForValue(v).split(' ')[0];}}},y:{min:0,grid:{color:'rgba(255,255,255,.06)'},ticks:{maxTicksLimit:5,callback:axisFmt}}}}});
+
+  dualLine('c-time',ms.map(m=>m.l),ms.map(m=>mpe[m.k]),ms.map(m=>mpr[m.k]),'Points earned','Points redeemed');
+
+  // treemap top 5 by points earned
+  const top5=spe.map((v,i)=>i).sort((a,b)=>spe[b]-spe[a]).slice(0,5);
+  treemap(top5.map(i=>({l:D.stores[i],v:spe[i]})));
+
+  // redemption type
+  const order=[0,1,2,3].sort((a,b)=>tpr[b]-tpr[a]),tcol={0:C.hg,1:C.pg,2:C.o,3:C.o3};
+  donut('c-type',order.map(i=>D.types[i]),order.map(i=>tpr[i]),order.map(i=>tcol[i]),'68%');
+  legend('lg-type',order.map(i=>D.types[i]),order.map(i=>tpr[i]),order.map(i=>tcol[i]));
+  setNum('type-total',pr,v=>compact(v,0),300);
+
+  // membership status (customers table)
+  const sc=[0,0,0];D.C.st.forEach(s=>sc[s]++);const so=[0,1,2].sort((a,b)=>sc[b]-sc[a]),scol={0:C.pg,1:C.o,2:C.hg};
+  donut('c-status',so.map(i=>D.status[i]),so.map(i=>sc[i]),so.map(i=>scol[i]),'0%');
+  legend('lg-status',so.map(i=>D.status[i]),so.map(i=>sc[i]),so.map(i=>scol[i]));
+
+  bars('b-top',topN(npr,10),npr,v=>compact(v,1));
+
+  // scatter with average lines
+  const pts=D.stores.map((s,i)=>({x:spe[i],y:spr[i],s}));
+  const ax=pts.reduce((a,p)=>a+p.x,0)/11,ay=pts.reduce((a,p)=>a+p.y,0)/11;
+  mk('c-scatter',{type:'scatter',data:{datasets:[{data:pts,backgroundColor:C.o2,borderColor:'#fff',borderWidth:1.2,pointRadius:6,pointHoverRadius:8}]},
+    plugins:[{id:'sc',afterDatasetsDraw(ch){const {ctx,chartArea:a,scales:{x,y}}=ch;ctx.save();ctx.setLineDash([5,5]);ctx.strokeStyle='rgba(160,205,179,.7)';ctx.lineWidth=1.3;
+      ctx.beginPath();ctx.moveTo(x.getPixelForValue(ax),a.top);ctx.lineTo(x.getPixelForValue(ax),a.bottom);ctx.moveTo(a.left,y.getPixelForValue(ay));ctx.lineTo(a.right,y.getPixelForValue(ay));ctx.stroke();ctx.setLineDash([]);
+      ctx.font='500 10.5px Inter';ctx.fillStyle='rgba(243,247,244,.82)';ctx.textAlign='center';
+      const boxes=[];ch.getDatasetMeta(0).data.map((p,i)=>({p,i})).sort((a,b)=>a.p.y-b.p.y).forEach(({p,i})=>{const t=pts[i].s,w=ctx.measureText(t).width;
+        let x=Math.min(Math.max(p.x,a.left+w/2),a.right-w/2),y=p.y-10;const hit=b=>Math.abs(b.x-x)<(b.w+w)/2+2&&Math.abs(b.y-y)<12;
+        if(boxes.some(hit))y=p.y+19;if(boxes.some(hit)){x=p.x+w/2+9>a.right?p.x-w/2-9:p.x+w/2+9;y=p.y+4;}
+        boxes.push({x,y,w});ctx.fillText(t,x,y);});ctx.restore();}}],
+    options:{layout:{padding:{top:14,right:14}},onClick:(e,el)=>{if(el.length)go('store',pts[el[0].index].s);},onHover:(e,el)=>{e.native.target.style.cursor=el.length?'pointer':'default';},
+      plugins:{tooltip:{callbacks:{title:c=>pts[c[0].dataIndex].s,label:c=>[` Earned: ${nf.format(c.raw.x)}`,` Redeemed: ${nf.format(c.raw.y)}`,` Rate: ${pct(c.raw.y/c.raw.x)}`]}}},
+      scales:{x:{title:{display:true,text:'Points earned'},grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:axisFmt,maxTicksLimit:5}},y:{title:{display:true,text:'Points redeemed'},grid:{color:'rgba(255,255,255,.05)'},ticks:{callback:axisFmt,maxTicksLimit:5}}}}});
+}
+function treemap(items){
+  const el=$('tm'),w=el.clientWidth,h=el.clientHeight,tot=items.reduce((a,b)=>a+b.v,0);
+  const cols=[C.ja,C.o2,C.hg,C.pg,C.o3];
+  // squarified layout
+  const rects=[];let x=0,y=0,rw=w,rh=h,rest=items.map((it,i)=>({...it,c:cols[i],a:it.v/tot*w*h}));
+  const worst=(row,len)=>{const s=row.reduce((a,b)=>a+b.a,0);let mx=0,mn=Infinity;row.forEach(r=>{mx=Math.max(mx,r.a);mn=Math.min(mn,r.a);});return Math.max(len*len*mx/(s*s),(s*s)/(len*len*mn));};
+  while(rest.length){const len=Math.min(rw,rh);let row=[rest[0]],k=1;
+    while(k<rest.length&&worst(row.concat(rest[k]),len)<=worst(row,len)){row.push(rest[k]);k++;}
+    const s=row.reduce((a,b)=>a+b.a,0);
+    if(rw>=rh){const cw=s/rh;let yy=y;row.forEach(r=>{const hh=r.a/cw;rects.push({...r,x,y:yy,w:cw,h:hh});yy+=hh;});x+=cw;rw-=cw;}
+    else{const ch=s/rw;let xx=x;row.forEach(r=>{const ww=r.a/ch;rects.push({...r,x:xx,y,w:ww,h:ch});xx+=ww;});y+=ch;rh-=ch;}
+    rest=rest.slice(k);}
+  el.innerHTML=rects.map(r=>`<div class="tile" role="button" tabindex="0" data-s="${esc(r.l)}" style="left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;background:linear-gradient(150deg,${r.c},${r.c}cc)" title="${esc(r.l)}: ${nf.format(r.v)} points earned"><b>${esc(r.l)}</b><div><span>${compact(r.v,2)}</span>${r.w>150?'<small> points earned</small>':''}</div></div>`).join('');
+  el.querySelectorAll('.tile').forEach(t=>{t.onclick=()=>go('store',t.dataset.s);t.onkeydown=e=>{if(e.key==='Enter')go('store',t.dataset.s);};});
+}
+
+/* ---------- PAGE 2 ---------- */
+function store(){
+  const T=D.T,si=D.stores.indexOf(state.store);if(si<0){state.store='Campbelltown';return store();}
+  $('sel-store').value=state.store;
+  const ms=monthAxis(),mpe=new Array(24).fill(0),mpr=new Array(24).fill(0),npe=new Float64Array(D.names.length),npr=new Float64Array(D.names.length),dec=[[0,0,0,0],[0,0,0,0],[0,0,0,0]];
+  let pe=0,pr=0,ape=0,apr=0;
+  for(let i=0;i<N;i++){if(!inY(i))continue;ape+=T.pe[i];apr+=T.pr[i];if(T.s[i]!==si)continue;
+    pe+=T.pe[i];pr+=T.pr[i];mpe[mi[i]]+=T.pe[i];mpr[mi[i]]+=T.pr[i];const nm=custName[T.c[i]];npe[nm]+=T.pe[i];npr[nm]+=T.pr[i];
+    if(T.ty[i]>=0)dec[D.C.st[T.c[i]]][T.ty[i]]+=T.pr[i];}
+  const rate=pr/pe,diff=rate/THR-1;
+  setNum('s-rate',rate,pct);
+  $('s-goal').innerHTML=`Goal: ${pct(THR)} <em class="${diff>=0?'up':'neg'}">(${diff>=0?'+':''}${(diff*100).toFixed(2)}%)</em>`;
+  setNum('s-thr',THR,pct);
+  setNum('s-ce',pe/TPE,pct);setNum('s-cr',pr/TPR,pct);
+  bars('b-earn',topN(npe,10),npe,v=>compact(v,1),'g2');
+  bars('b-red',topN(npr,10),npr,v=>nf.format(v));
+  const allRate=apr/ape,cmp=rate<allRate?'Less':rate>allRate?'Greater':'Equal';
+  const te=top1(Array.from(npe),D.names).join(', '),tr=top1(Array.from(npr),D.names).join(', ');
+  $('s-story').innerHTML=`<h3>Store summary</h3>
+    <p>For the stores located in <strong>${esc(state.store)}</strong>, the % of points redeemed is <strong>${cmp}</strong> than the average for all stores.</p>
+    <p><strong>${esc(te)}</strong> earned the most points.</p>
+    <p><strong>${esc(tr)}</strong> redeemed the most points.</p>
+    <p>Points remaining to be redeemed = <strong id="s-rem">${nf.format(pe-pr)}</strong></p>`;
+  setNum('s-rem',pe-pr,v=>nf.format(Math.round(v)),400);
+  dualLine('c-stime',ms.map(m=>m.l),ms.map(m=>mpe[m.k]),ms.map(m=>mpr[m.k]),'Points earned','Points redeemed');
+  decomp(dec,pr);
+}
+let decState=null;
+function decomp(dec,tot){
+  decState={dec,tot};
+  const st=[0,1,2].map(i=>({i,v:dec[i].reduce((a,b)=>a+b,0)})).sort((a,b)=>b.v-a.v);
+  if(!st.some(s=>s.i===state.dstatus))state.dstatus=st[0].i;
+  const sel=state.dstatus,ty=[0,1,2,3].map(i=>({i,v:dec[sel][i]})).sort((a,b)=>b.v-a.v),smx=st[0].v||1,tmx=ty[0].v||1;
+  $('dt').innerHTML=`<svg id="dt-svg"></svg>
+    <span class="dhead">Points redeemed</span><span class="dhead">Membership status</span><span class="dhead">Redemption type</span>
+    <div class="dcol"><div class="dn gr" id="dn-root"><b>All redemptions</b><span>${nf.format(tot)}</span><i><u style="width:100%"></u></i></div></div>
+    <div class="dcol">${st.map(s=>`<button type="button" class="dn ${s.i===sel?'sel':''}" data-st="${s.i}"><b>${D.status[s.i]}</b><span>${nf.format(s.v)}</span><i><u data-w="${(s.v/smx*100).toFixed(1)}%" style="width:${(s.v/smx*100).toFixed(1)}%"></u></i></button>`).join('')}</div>
+    <div class="dcol">${ty.map(t=>`<div class="dn" data-ty="${t.i}"><b>${D.types[t.i]}</b><span>${nf.format(t.v)}</span><i><u data-w="${(t.v/tmx*100).toFixed(1)}%" style="width:${(t.v/tmx*100).toFixed(1)}%"></u></i></div>`).join('')}</div>`;
+  $('dt').querySelectorAll('button[data-st]').forEach(b=>b.onclick=()=>{state.dstatus=+b.dataset.st;decomp(decState.dec,decState.tot);});
+  growBars('dt');requestAnimationFrame(drawLinks);
+}
+function drawLinks(){
+  const svg=$('dt-svg');if(!svg)return;const box=$('dt');const r0=box.getBoundingClientRect(),s=r0.width/box.offsetWidth||1;
+  const rel=el=>{const r=el.getBoundingClientRect();return {l:(r.left-r0.left)/s,r:(r.right-r0.left)/s,m:(r.top+r.height/2-r0.top)/s};};
+  const root=rel($('dn-root')),sel=box.querySelector('.dn.sel');let p='';
+  box.querySelectorAll('button[data-st]').forEach(b=>{const t=rel(b);p+=`M${root.r},${root.m} C${(root.r+t.l)/2},${root.m} ${(root.r+t.l)/2},${t.m} ${t.l},${t.m} `;});
+  if(sel){const a=rel(sel);box.querySelectorAll('[data-ty]').forEach(d=>{const t=rel(d);p+=`M${a.r},${a.m} C${(a.r+t.l)/2},${a.m} ${(a.r+t.l)/2},${t.m} ${t.l},${t.m} `;});}
+  svg.innerHTML=`<path d="${p}" fill="none" stroke="rgba(253,138,76,.55)" stroke-width="1.6"/>`;
+}
+
+/* ---------- PAGE 3 ---------- */
+function customer(){
+  const T=D.T;let ni=D.names.indexOf(state.name);if(ni<0){state.name='Joseph Diaz';ni=D.names.indexOf(state.name);}
+  $('in-cust').value=state.name;
+  const ids=[];D.C.name.forEach((n,i)=>{if(n===ni)ids.push(i);});
+  let pe=0,pr=0;const tv=[0,0,0,0],tp=[0,0,0,0],sc=new Array(11).fill(0),mpe=new Array(12).fill(0),mpr=new Array(12).fill(0),hasM=new Array(12).fill(false),my={};
+  nameTx[ni].forEach(i=>{if(!inY(i))return;pe+=T.pe[i];pr+=T.pr[i];sc[T.s[i]]++;mpe[mn[i]]+=T.pe[i];mpr[mn[i]]+=T.pr[i];hasM[mn[i]]=true;
+    const k=MON[mn[i]]+'-'+yr[i];my[k]=(my[k]||0)+T.pr[i];if(T.ty[i]>=0){tv[T.ty[i]]+=T.rv[i]/100;tp[T.ty[i]]+=T.pr[i];}});
+  setNum('u-pe',pe,v=>nf.format(Math.round(v)));setNum('u-pr',pr,v=>nf.format(Math.round(v)));
+  if(pe)setNum('u-rate',pr/pe,pct);else $('u-rate').textContent='–';setNum('u-thr',THR,pct);
+  // SELECTEDVALUE: one value only, otherwise blank
+  const regs=[...new Set(ids.map(i=>D.C.reg[i]))],sts=[...new Set(ids.map(i=>D.C.st[i]))];
+  if(regs.length===1){const d=new Date(Date.UTC(2023,0,1)+regs[0]*864e5);$('u-reg').textContent=d.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'}).replace(/^(\w+)/,'$1,');}
+  else $('u-reg').textContent='Multiple dates';
+  $('u-reg-note').textContent=ids.length>1?`${ids.length} members share this name, so their figures are added together`:'';
+  const status=sts.length===1?D.status[sts[0]]:null;
+  // Fav type: TOPN(1) then MAXX (alphabetical last on ties)
+  const favs=[0,1,2,3].filter(i=>tp[i]>0);let fav=null;if(favs.length){const mx=Math.max(...favs.map(i=>tp[i]));fav=favs.filter(i=>tp[i]===mx).map(i=>D.types[i]).sort().pop();}
+  const mk2=Object.keys(my);let peak=null;if(mk2.length){const mx=Math.max(...mk2.map(k=>my[k]));peak=mk2.filter(k=>my[k]===mx).sort().pop();}
+  const visited=sc.filter(v=>v>0).length;let most=null;if(visited){const mx=Math.max(...sc);most=D.stores.filter((s,i)=>sc[i]===mx).sort()[0];}
+  const first=state.name.split(' ')[0];
+  const art=s=>/^[AEIOU]/.test(s)?'an':'a';
+  $('u-story').innerHTML=`<h3>Customer summary</h3>
+    <p>The favourite type of redemption for <strong>${esc(state.name)}</strong> is <strong>${fav||'none yet'}</strong>.</p>
+    ${status?`<p><strong>${esc(first)}</strong> is ${art(status)} <strong>${status}</strong> customer.</p>`:`<p>Members named <strong>${esc(state.name)}</strong> have different membership statuses.</p>`}
+    <p>The highest number of points was redeemed in <strong>${peak?peak.replace('-',' '):'–'}</strong>.</p>
+    <p>The number of store locations visited is <strong>${visited}</strong>, and the most visited is <strong>${most||'–'}</strong>.</p>`;
+  // redemption type by redemption value
+  const to=[0,1,2,3].filter(i=>tv[i]>0).sort((a,b)=>tv[b]-tv[a]),tcol={0:C.hg,1:C.o2,2:C.o,3:C.o3};
+  donut('c-utype',to.map(i=>D.types[i]),to.map(i=>+tv[i].toFixed(2)),to.map(i=>tcol[i]),'58%');
+  legend('lg-utype',to.map(i=>D.types[i]),to.map(i=>tv[i]),to.map(i=>tcol[i]));
+  if(!to.length)$('lg-utype').innerHTML='<span style="color:var(--ink3)">No redemptions in this selection</span>';
+  // table
+  const rows=D.stores.map((s,i)=>({s,n:sc[i]})).filter(r=>r.n>0).sort((a,b)=>b.n-a.n||a.s.localeCompare(b.s));
+  const mx=rows.length?rows[0].n:1,mnv=rows.length?rows[rows.length-1].n:0;
+  const heat=n=>{const t=mx===mnv?1:(n-mnv)/(mx-mnv);return `rgba(251,103,12,${(.14+t*.7).toFixed(2)})`;};
+  $('u-tbl').innerHTML=`<table><thead><tr><th>Store location</th><th>Transactions</th></tr></thead><tbody>${rows.map(r=>`<tr><td>${esc(r.s)}</td><td style="background:${heat(r.n)}">${r.n}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${rows.reduce((a,r)=>a+r.n,0)}</td></tr></tfoot></table>`;
+  // month-level line (months with data only)
+  const mm=[];for(let m=0;m<12;m++)if(hasM[m])mm.push(m);
+  dualLine('c-utime',mm.map(m=>MON[m]),mm.map(m=>mpr[m]),mm.map(m=>mpe[m]),'Points redeemed','Points earned',{ca:C.o,cb:C.mi,pts:true,labels:true,zero:true});
+}
+
+/* ---------- router ---------- */
+function render(){
+  readHash();
+  const key=state.page+'|'+(state.page==='store'?state.store:state.page==='customer'?state.name:'');
+  intro=!reduce&&key!==lastKey;lastKey=key;
+  ['overview','store','customer'].forEach(p=>{$('p-'+p).classList.toggle('on',state.page===p);const t=$('t-'+p);t.toggleAttribute('aria-current',state.page===p);if(state.page===p)t.setAttribute('aria-current','page');});
+  $('t-overview').href='#overview'+yq();$('t-store').href='#store/'+encodeURIComponent(state.store)+yq();$('t-customer').href='#customer/'+encodeURIComponent(state.name)+yq();
+  $('back').href='#overview'+yq();$('back').hidden=state.page==='overview';
+  $('pick-store').hidden=state.page!=='store';$('pick-cust').hidden=state.page!=='customer';
+  const f=$('focus');f.hidden=state.page==='overview';f.textContent=state.page==='store'?state.store:state.name;
+  $('h1').innerHTML=state.page==='overview'?'Loyalty KPI Dashboard <span>(Sydney Stores)</span>':state.page==='store'?'Loyalty KPI Dashboard <span>· Store</span>':'Loyalty KPI Dashboard <span>· Customer</span>';
+  document.querySelectorAll('.chip').forEach(c=>c.setAttribute('aria-pressed',state.years.has(+c.dataset.y)));
+  document.title=(state.page==='overview'?'Overview':state.page==='store'?state.store:state.name)+' | Everyday Rewards Loyalty Dashboard';
+  ({overview,store,customer})[state.page]();
+  if(intro){const pg=$('p-'+state.page);pg.classList.remove('intro');
+    pg.querySelectorAll('.g').forEach((g,i)=>g.style.setProperty('--i',i));
+    pg.querySelectorAll('.tile,tbody tr,.story p,.legend div,.dn').forEach((e,i)=>e.style.setProperty('--i',i%12));
+    const hd=document.querySelector('header');hd.classList.remove('intro');void pg.offsetWidth;pg.classList.add('intro');hd.classList.add('intro');
+    clearTimeout(render._t);render._t=setTimeout(()=>{pg.classList.remove('intro');hd.classList.remove('intro');},2200);}
+}
+document.querySelectorAll('.chip').forEach(c=>c.onclick=()=>{const y=+c.dataset.y;state.years.has(y)?state.years.delete(y):state.years.add(y);
+  const arg=state.page==='store'?state.store:state.page==='customer'?state.name:'';go(state.page,arg);});
+$('sel-store').onchange=e=>go('store',e.target.value);
+$('in-cust').onchange=e=>{const v=e.target.value.trim();const hit=D.names.find(n=>n.toLowerCase()===v.toLowerCase());if(hit)go('customer',hit);else e.target.value=state.name;};
+addEventListener('hashchange',render);
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;prep();if(window.Chart)chartDefaults();render();})
+  .catch(()=>{document.querySelector('main').innerHTML='<p style="padding:40px;color:#fff">The data could not load. Please refresh the page.</p>';});
+})();
+</script>
+</body>
+</html>
