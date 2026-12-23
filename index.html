@@ -274,18 +274,19 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
     </div>
 
     <div class="projects-grid">
-      <!-- FEATURED SLOT: empty for now. To use it, put a project's details here
-           (file name in .win-file, a picture in .win-media, label, title, text, tags, link). -->
-      <article class="featured glass-card reveal" aria-label="Featured project">
+      <!-- FEATURED PROJECT: shown at the top under "All". Its normal card stays in the list below (PROJECT 9). -->
+      <a class="featured glass-card reveal" href="projects/woolworths-everyday-rewards.html" aria-label="Featured project: Everyday Rewards Loyalty Dashboard">
         <div class="win">
-          <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file"></span></div>
-          <div class="win-media"></div>
+          <div class="win-bar"><span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span><span class="win-file">Live dashboard</span></div>
+          <div class="win-media"><img class="win-img" src="images/projects/woolworths-everyday-rewards/featured.webp" width="1600" height="1000" alt="" loading="lazy"></div>
         </div>
         <div class="featured-body">
-          <p class="proj-label">Featured</p>
-          <h3>Coming soon</h3>
+          <p class="proj-label">Featured &middot; Power BI</p>
+          <h3>Everyday Rewards Loyalty Dashboard</h3>
+          <p class="featured-text">A three-page Power BI report on 10,000 loyalty members, showing why only 2.48% of points get redeemed, built on a practice dataset. I also rebuilt it as a live dashboard you can click through.</p>
+          <span class="text-link">View case study <span class="arrow" aria-hidden="true">&rarr;</span></span>
         </div>
-      </article>
+      </a>
 
       <!-- HOW TO ADD A PROJECT
            1. Copy one PROJECT block below (from its PROJECT comment down to the closing a tag) and paste it where you want the card.
