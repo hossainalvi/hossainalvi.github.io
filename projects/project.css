@@ -48,7 +48,8 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 @media (hover: hover) { .pill-link:hover { border-color: rgba(var(--accent-rgb), 0.55); background: rgba(var(--accent-rgb), 0.10); } }
 .cs-bar-title { flex: 1; min-width: 0; text-align: center; font-family: "Space Grotesk", sans-serif; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; opacity: 0; transform: translateY(4px); transition: opacity 220ms ease, transform 220ms var(--ease); }
 .cs-bar.show-title .cs-bar-title { opacity: 1; transform: none; }
-.cs-bar-space { width: 128px; flex-shrink: 0; }
+.cs-bar-space { width: 222px; flex-shrink: 0; }
+@media (max-width: 560px) { .cs-bar-title { visibility: hidden; } .cs-bar .wrap { gap: 10px; } }
 
 /* Hero: text on the left, featured picture on the right */
 .cs-hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: 56px; align-items: center; padding: 72px 0 96px; }

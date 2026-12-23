@@ -51,6 +51,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
 </section>
 </main>
 
+<script src="motion.js"></script>
 <script>
 {
   const grid = document.getElementById('all-projects');
@@ -66,6 +67,15 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
         grid.append(c);
       });
       if (!cards.length) grid.innerHTML = '<p class="proj-empty">No projects yet.</p>';
+      if (window.moveCards) {                      // motion.js is on: each row opens when you scroll to it
+        window.moveCards([...grid.querySelectorAll('.project')]);
+        const seen = new IntersectionObserver(es => es.forEach(e => {
+          if (e.isIntersecting) { e.target.classList.add('visible'); seen.unobserve(e.target); }
+        }), { threshold: 0.12 });
+        grid.querySelectorAll('.project').forEach((c, i) => { c.style.transitionDelay = i % 3 * 90 + 'ms'; seen.observe(c); });
+        grid.addEventListener('animationend', e => { const c = e.target.closest('.project'); if (c) c.style.transitionDelay = ''; });
+        return;
+      }
       requestAnimationFrame(() => requestAnimationFrame(() => grid.querySelectorAll('.reveal').forEach(c => c.classList.add('visible'))));
       setTimeout(() => grid.querySelectorAll('.project').forEach(c => { c.style.transitionDelay = ''; }), 1500);
     })

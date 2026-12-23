@@ -1291,3 +1291,36 @@ body:has(.all-projects) { min-height: 100vh; }   /* background glows fill the sc
 .section-head .hl-read { margin: -26px 0 0; text-align: center; font: 500 13px/1.4 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
 @media (max-width: 900px) { .section-head > .hl-fig { width: 290px; right: -16px; } }
 @media (max-width: 760px) { .section-head > .hl-fig { position: relative; right: auto; bottom: auto; width: min(320px, 100%); margin: 4px auto -14px; } .section-head .hl-read { margin-top: -30px; } }
+
+/* =====================================================================
+   PAGE MOTION (motion.js adds .mo; without it, or with reduced motion, nothing here applies)
+   ===================================================================== */
+.mo { --mo-out: cubic-bezier(0.16, 1, 0.3, 1); }
+.hero > .container { position: relative; z-index: 1; }
+.mo-points { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; opacity: 0.85; }
+.mo .hero { position: relative; }
+
+/* Headings rise into place */
+mo-word { display: inline-block; white-space: nowrap; overflow: hidden; overflow: clip; padding: 0.12em 0.05em 0.18em; margin: -0.12em -0.05em -0.18em; vertical-align: bottom; }
+mo-part { display: inline-block; translate: 0 125%; }
+.mo .visible mo-part { animation: mo-rise 0.9s var(--mo-out) calc(var(--i) * 34ms + 120ms) forwards; }
+.mo .section-head.visible mo-part { animation-delay: calc(var(--i) * 90ms + 160ms); }
+@keyframes mo-rise { to { translate: 0 0; } }
+
+/* Project cards */
+.mo .project.visible:not(.mo-open) .win-media { animation: mo-open 1s var(--mo-out) calc(var(--col) * 110ms + 80ms) backwards; }
+@keyframes mo-open { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+.mo .projects-grid { perspective: 1200px; }
+.mo .projects-grid > .reveal { transition: opacity 0.7s ease, translate 0.7s ease, scale 0.28s ease, rotate 0.25s ease-out, transform var(--dur) var(--ease-spring); }
+.mo .projects-grid > .is-leaving { transition-duration: 0.28s; }
+.mo-glare { position: absolute; inset: -50%; z-index: 3; pointer-events: none; opacity: 0; transition: opacity 260ms ease; background: radial-gradient(circle at center, rgba(190, 225, 255, 0.30), transparent 38%); }
+.mo-lean .mo-glare { opacity: 1; }
+.mo .featured .win { transform-origin: 50% 100%; will-change: transform; }
+
+/* Timelines */
+.mo-fill { position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px; border-radius: 2px; background: linear-gradient(#4da3ff, #5eead4); transform-origin: top; scale: 1 0; }
+.mo .tl-item::after { scale: 0.6; opacity: 0.55; transition: scale 0.5s var(--ease-spring), opacity 0.3s ease, transform var(--dur) var(--ease-spring), box-shadow var(--dur) ease; }
+.mo .tl-item.mo-reached::after { scale: 1; opacity: 1; box-shadow: 0 0 0 6px rgba(var(--accent-rgb), 0.14), 0 0 18px rgba(var(--accent-rgb), 0.6); }
+.mo .tl-item.visible li { animation: mo-in 0.6s var(--mo-out) calc(var(--i) * 80ms + 250ms) backwards; }
+.mo .sk-panels.visible .sk-item { animation: mo-in 0.45s var(--mo-out) calc(var(--i) * 35ms) backwards; }
+@keyframes mo-in { from { opacity: 0; translate: 0 12px; } }
