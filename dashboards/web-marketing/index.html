@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Marketing Dashboard | Hossain Alvi</title>
+<meta name="description" content="Interactive web marketing dashboard: sessions, bounces, pageviews and page load time by channel, device, page and country, built on a practice dataset by Hossain Alvi.">
+<link rel="icon" type="image/png" href="../../images/favicon/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --o:#E66C37; --od:#BF4A17; --o2:#EB895F; --o3:#EEB094; --o4:#F8D9CB; --navy:#24346D;
+  --ink:#33190D; --ink2:#6B4A3B; --ink3:#80604F;
+  --glass:linear-gradient(145deg,rgba(255,255,255,.78),rgba(255,255,255,.5));
+  --line:rgba(255,255,255,.85); --rule:rgba(107,74,59,.16); --r:18px;
+  --fd:"Space Grotesk",Inter,system-ui,sans-serif; --fb:Inter,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+[hidden]{display:none !important}
+html,body{height:100%}
+body{font:400 13px/1.4 var(--fb);color:var(--ink);background:#F4E3DA;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+.bg{position:fixed;inset:0;pointer-events:none;background:
+  radial-gradient(720px 520px at 4% 100%,rgba(230,108,55,.5),transparent 65%),
+  radial-gradient(760px 520px at 100% -6%,rgba(235,137,95,.55),transparent 65%),
+  radial-gradient(620px 460px at 62% 70%,rgba(238,176,148,.6),transparent 65%),
+  url(background.jpg) center/cover no-repeat}
+.stage{position:relative;z-index:1;display:grid;grid-template-columns:168px minmax(0,1fr);grid-template-rows:76px minmax(0,1fr) auto;gap:14px;padding:16px 18px 12px;min-height:100vh}
+html.fit body{overflow:hidden}
+html.fit .stage{width:1440px;height:900px;min-height:0;position:absolute;left:0;top:0;transform-origin:0 0}
+.g{position:relative;background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(18px) saturate(130%);-webkit-backdrop-filter:blur(18px) saturate(130%);box-shadow:0 10px 28px rgba(140,66,30,.13);min-width:0;min-height:0}
+/* header */
+header{grid-column:1/-1;display:flex;align-items:center;gap:20px;padding:0 24px;border-radius:20px;color:#fff;background:linear-gradient(100deg,#BF4A17,#D95F2B 60%,#E67A48);border:1px solid rgba(255,255,255,.45);box-shadow:0 12px 30px rgba(191,74,23,.28)}
+header h1{font:700 27px/1.1 var(--fd);letter-spacing:-.01em}
+header p{font:500 12.5px var(--fb);margin-top:3px}
+.hsp{flex:1}
+.pick{display:flex;align-items:center;gap:10px}
+.pick label{font:500 13px var(--fb)}
+.pick select{font:500 14px var(--fb);color:var(--ink);background:rgba(255,255,255,.92);border:1px solid #fff;border-radius:11px;padding:9px 12px;width:190px}
+select:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+/* sidebar */
+nav{padding:16px 12px;display:flex;flex-direction:column;gap:8px}
+.tab{display:flex;align-items:center;gap:10px;font:500 14px var(--fd);color:var(--ink2);text-decoration:none;padding:11px 13px;border-radius:12px;transition:background .15s,color .15s}
+.tab svg{width:17px;height:17px;flex:none}
+.tab:hover{background:rgba(255,255,255,.7);color:var(--ink)}
+.tab[aria-current=page]{background:var(--od);color:#fff;box-shadow:0 6px 16px rgba(191,74,23,.3)}
+.note{grid-column:1/-1;font:400 11px var(--fb);color:var(--ink2);text-align:right}
+svg.i{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* pages */
+main{display:grid;min-width:0;min-height:0}
+.page{display:none;min-width:0;min-height:0}
+.page.on{display:grid;gap:14px}
+.row{display:grid;gap:14px;min-width:0;min-height:0}
+.card{padding:14px 16px;display:flex;flex-direction:column}
+.card h2{font:600 14px/1.25 var(--fd);display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.card h2 small{font:500 11px var(--fb);color:var(--ink3);text-align:right}
+.body{flex:1;position:relative;min-height:0;margin-top:8px}
+.body canvas{position:absolute;inset:0;display:block}
+.kpi{display:flex;align-items:center;gap:16px;padding:14px 20px}
+.kpi .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none;background:var(--o4);color:var(--od)}
+.kpi .ic.n{background:#DDE2F3;color:var(--navy)}
+.kpi .ic svg{width:22px;height:22px}
+.kpi>div:last-child{min-width:0}
+.kpi b{display:block;font:700 31px/1.05 var(--fd);letter-spacing:-.01em;font-variant-numeric:tabular-nums}
+.kpi span{display:block;font:500 12.5px var(--fb);color:var(--ink2);margin-top:4px}
+.kpi small{display:block;font:400 11px var(--fb);color:var(--ink3);margin-top:1px}
+.kpi.v{flex-direction:column;justify-content:center;text-align:center;gap:12px;padding:12px}
+.kpi.v .ic{width:56px;height:56px;border-radius:17px}.kpi.v .ic svg{width:27px;height:27px}
+/* cockpit */
+#p-cockpit{grid-template-rows:108px minmax(0,1fr) minmax(0,1.22fr)}
+#p-cockpit .r1{grid-template-columns:repeat(4,minmax(0,1fr))}
+#p-cockpit .r2{grid-template-columns:200px minmax(0,1fr) 200px 200px}
+#p-cockpit .r3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.split{display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px;position:absolute;inset:0}
+.split .cv{position:relative;min-height:0}
+table{width:100%;border-collapse:collapse;font:500 12.5px var(--fb);font-variant-numeric:tabular-nums}
+th{font:600 11.5px var(--fb);color:var(--ink3);text-align:right;padding:4px 6px;border-bottom:1px solid var(--rule)}
+td{text-align:right;padding:4px 6px;color:var(--ink2)}
+th:first-child,td:first-child{text-align:left}
+tfoot td{color:var(--ink);font-weight:600;border-top:1px solid var(--rule)}
+/* detail pages */
+#p-sessions,#p-pageviews,#p-load{grid-template-rows:108px minmax(0,1fr) minmax(0,1.1fr)}
+.k4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.c2{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}
+.c2b{grid-template-columns:repeat(2,minmax(0,1fr))}
+.say{justify-content:center;gap:11px;padding:18px 22px;font:400 14.5px/1.5 var(--fb);color:var(--ink2)}
+.say strong{color:var(--ink);font-weight:600}
+/* html bars */
+.bars{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:space-around}
+.bar{display:grid;grid-template-columns:var(--lw,112px) minmax(0,1fr) 54px;align-items:center;gap:9px;width:100%;padding:2px 4px;border:0;border-radius:7px;background:none;font:inherit;color:inherit;text-align:left}
+button.bar{cursor:pointer}button.bar:hover{background:rgba(255,255,255,.75)}
+.bar span{font:500 12px var(--fb);color:var(--ink2);text-align:right;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bar u{display:block;text-decoration:none;height:var(--bh,15px);border-radius:5px;background:linear-gradient(90deg,var(--od),var(--o2));transition:width 1s cubic-bezier(.23,1,.32,1)}
+.bar.dim u{background:var(--o3)}
+.bar em{font:600 12px var(--fd);font-style:normal;font-variant-numeric:tabular-nums}
+/* intro */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.page.intro .g{animation:rise .6s cubic-bezier(.23,1,.32,1) both;animation-delay:calc(var(--i,0)*60ms)}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;animation:none !important}}
+/* narrow screens */
+html:not(.fit) .stage{grid-template-columns:minmax(0,1fr);grid-template-rows:none}
+html:not(.fit) header{flex-wrap:wrap;gap:12px;padding:16px 18px}
+html:not(.fit) nav{flex-direction:row;flex-wrap:wrap;padding:8px}
+html:not(.fit) .page.on{grid-template-rows:none !important}
+html:not(.fit) .row{grid-template-columns:repeat(2,minmax(0,1fr)) !important}
+html:not(.fit) .card:not(.say){min-height:320px;grid-column:1/-1}
+html:not(.fit) .card.tall{min-height:420px}
+html:not(.fit) .say{grid-column:1/-1}
+html:not(.fit) .kpi{min-height:104px}
+html:not(.fit) .note{text-align:left}
+@media (max-width:560px){
+  .hsp{display:none}
+  html:not(.fit) .kpi{flex-direction:column;align-items:flex-start;gap:8px;padding:14px;text-align:left}
+  html:not(.fit) .kpi b{font-size:25px}
+  html:not(.fit) .kpi .ic{width:36px;height:36px;border-radius:11px}
+  html:not(.fit) .tab{padding:9px 10px;font-size:12.5px;gap:6px}
+  header h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+<svg hidden><defs>
+<g id="i-mon"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4M6 10h3l1.5-3 3 6 1.5-3h3"/></g>
+<g id="i-exit"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></g>
+<g id="i-back"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></g>
+<g id="i-clock"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></g>
+<g id="i-cal"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M3 10h18M8 2v4M16 2v4"/></g>
+<g id="i-eye"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g>
+<g id="i-gauge"><path d="M12 14l4-4M3.5 19a10 10 0 1 1 17 0"/></g>
+<g id="i-pct"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></g>
+<g id="i-up"><path d="M3 17l6-6 4 4 8-8M15 7h6v6"/></g>
+<g id="i-doc"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6"/></g>
+<g id="i-grid"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></g>
+</defs></svg>
+<div class="stage" id="stage">
+  <header>
+    <div><h1>Web Marketing Dashboard</h1><p id="sub">17 May 2017 to 31 August 2019</p></div>
+    <div class="hsp"></div>
+    <div class="pick"><label for="sel">Channel Grouping</label><select id="sel"></select></div>
+  </header>
+  <nav class="g" aria-label="Dashboard pages">
+    <a class="tab" id="t-cockpit"><svg class="i" viewBox="0 0 24 24"><use href="#i-grid"/></svg>Cockpit</a>
+    <a class="tab" id="t-sessions"><svg class="i" viewBox="0 0 24 24"><use href="#i-mon"/></svg>Sessions</a>
+    <a class="tab" id="t-pageviews"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg>Pageviews</a>
+    <a class="tab" id="t-load"><svg class="i" viewBox="0 0 24 24"><use href="#i-gauge"/></svg>Load Time</a>
+  </nav>
+  <main>
+    <section class="page" id="p-cockpit" aria-label="Cockpit">
+      <div class="row r1" data-k="mon|k-s|Total Sessions;exit|k-e|Total Exits;back|k-b|Total Bounces;clock n|k-t|Avg Page Time"></div>
+      <div class="row r2">
+        <div class="g kpi v"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-cal"/></svg></div><div><b id="k-ly">–</b><span>Latest Year Sessions</span><small>January to August 2019</small></div></div>
+        <div class="g card"><h2>Monthly Sessions <small>2019</small></h2><div class="body"><canvas id="c-month"></canvas></div></div>
+        <div class="g kpi v"><div class="ic"><svg class="i" viewBox="0 0 24 24"><use href="#i-eye"/></svg></div><div><b id="k-u">–</b><span>Total Unique Pageviews</span></div></div>
+        <div class="g kpi v"><div class="ic n"><svg class="i" viewBox="0 0 24 24"><use href="#i-gauge"/></svg></div><div><b id="k-l">–</b><span>Avg of Page Load Time</span></div></div>
+      </div>
+      <div class="row r3">
+        <div class="g card tall"><h2>Total Sessions &amp; Bounces</h2><div class="body"><div class="split"><div id="tb"></div><div class="cv"><canvas id="c-year"></canvas></div></div></div></div>
+        <div class="g card"><h2>Top 5 Unique Pageviews by Page Title</h2><div class="body"><canvas id="c-pages"></canvas></div></div>
+        <div class="g card"><h2>Top 5 Unique Pageviews by Country</h2><div class="body"><div class="bars" id="b-country" style="--bh:22px"></div></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-sessions" aria-label="Sessions">
+      <div class="row k4" data-k="mon|s-s|Sessions;back|s-b|Bounces;pct|s-r|Bounce rate|Bounces ÷ sessions;up n|s-g|Jan–Aug growth|2019 against 2018"></div>
+      <div class="row c2">
+        <div class="g card"><h2>Sessions and Bounce Rate by Month</h2><div class="body"><canvas id="c-sm"></canvas></div></div>
+        <div class="g card"><h2>Sessions by Channel <small>click to filter</small></h2><div class="body"><div class="bars" id="b-ch"></div></div></div>
+      </div>
+      <div class="row c2">
+        <div class="g card"><h2>Bounce Rate by Channel and Device</h2><div class="body"><canvas id="c-bd"></canvas></div></div>
+        <div class="g card say" id="s-say"></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-pageviews" aria-label="Pageviews">
+      <div class="row k4" data-k="doc|v-p|Pageviews;eye|v-u|Unique Pageviews;exit|v-e|Exits;clock n|v-t|Avg Page Time"></div>
+      <div class="row c2">
+        <div class="g card"><h2>Pageviews by Month</h2><div class="body"><canvas id="c-vm"></canvas></div></div>
+        <div class="g card"><h2>Unique Pageviews by Device</h2><div class="body"><canvas id="c-vd"></canvas></div></div>
+      </div>
+      <div class="row c2b">
+        <div class="g card"><h2>Top 10 Pages <small>unique pageviews</small></h2><div class="body"><div class="bars" id="b-p10"></div></div></div>
+        <div class="g card"><h2>Top 10 Countries <small>unique pageviews</small></h2><div class="body"><div class="bars" id="b-c10"></div></div></div>
+      </div>
+    </section>
+
+    <section class="page" id="p-load" aria-label="Page load time">
+      <div class="row k4" data-k="gauge|l-a|Avg of Page Load Time|All rows, zeros included;pct|l-n|Rows with a load time|The rest are recorded as 0;gauge|l-m|Median when recorded;gauge n|l-v|Average when recorded"></div>
+      <div class="row c2">
+        <div class="g card"><h2>Recorded Load Times <small>number of rows in each range</small></h2><div class="body"><canvas id="c-lh"></canvas></div></div>
+        <div class="g card"><h2>Median Load Time by Device <small>recorded rows only</small></h2><div class="body"><canvas id="c-ld"></canvas></div></div>
+      </div>
+      <div class="row c2">
+        <div class="g card"><h2>Average Load Time by Channel <small>all rows, zeros included</small></h2><div class="body"><div class="bars" id="b-lc"></div></div></div>
+        <div class="g card say" id="l-say"></div>
+      </div>
+    </section>
+  </main>
+  <p class="note">Practice dataset · not a real company's web data · built by Hossain Alvi</p>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.js" integrity="sha384-dug+JxfBvklEQdJ4AYuBBAIScUz0bVN73xpy273gcAwHjb3qI0fXmuYNaNfdyYJG" crossorigin="anonymous"></script>
+<script>
+(function(){
+'use strict';
+const K={od:'#BF4A17',o:'#E66C37',o2:'#EB895F',o3:'#F3C1A9',navy:'#24346D',ink:'#33190D',ink2:'#6B4A3B'};
+const DC=[K.od,K.o2,K.o3],MON=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const $=id=>document.getElementById(id),nf=new Intl.NumberFormat('en-AU'),int=v=>nf.format(Math.round(v));
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const short=v=>v>=1e6?(v/1e6).toFixed(1)+'M':v>=1e5?Math.round(v/1e3)+'K':v>=1e3?(v/1e3).toFixed(1).replace(/\.0$/,'')+'K':String(Math.round(v));
+const kpi=v=>v>=1e3?Math.round(v/1e3)+'K':String(Math.round(v)),two=v=>v.toFixed(2),pc=v=>(v*100).toFixed(1)+'%';
+
+document.querySelectorAll('[data-k]').forEach(r=>{r.innerHTML=r.dataset.k.split(';').map(k=>{const [i,id,l,s]=k.split('|'),[ic,n]=i.split(' ');
+  return `<div class="g kpi"><div class="ic ${n||''}"><svg class="i" viewBox="0 0 24 24"><use href="#i-${ic}"/></svg></div><div><b id="${id}">–</b><span>${l}</span>${s?`<small>${s}</small>`:''}</div></div>`;}).join('');});
+
+/* fit to screen */
+const stage=$('stage');let charts={};
+function fit(){const ok=innerWidth>=1100&&innerHeight>=640;document.documentElement.classList.toggle('fit',ok);
+  if(ok){const s=Math.min(innerWidth/1440,innerHeight/900);stage.style.transform=`translate(${(innerWidth-1440*s)/2}px,${(innerHeight-900*s)/2}px) scale(${s})`;}else stage.style.transform='';}
+fit();addEventListener('resize',()=>{fit();Object.values(charts).forEach(c=>c.resize());});
+
+/* intro: plays when a page opens, not when the filter changes */
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;let intro=false,last=null;
+const ease=t=>1-Math.pow(1-t,3);
+function num(id,v,f){const el=$(id);cancelAnimationFrame(el._r);if(!isFinite(v)){el.textContent='–';return;}
+  if(!intro){el.textContent=f(v);return;}
+  const t0=performance.now()+150;el.textContent=f(0);
+  const st=now=>{const p=Math.max(0,Math.min(1,(now-t0)/1300));el.textContent=f(p>=1?v:v*ease(p));if(p<1)el._r=requestAnimationFrame(st);};el._r=requestAnimationFrame(st);}
+const reveal={id:'reveal',beforeDatasetsDraw(ch){const r=ch.$rv;if(!r)return;const p=ease(Math.max(0,Math.min(1,(performance.now()-r)/1500))),a=ch.chartArea;
+  ch.$cl=true;ch.ctx.save();ch.ctx.beginPath();ch.ctx.rect(a.left-6,0,(a.right-a.left+12)*p,ch.height);ch.ctx.clip();
+  if(p<1)requestAnimationFrame(()=>{if(ch.ctx)ch.draw();});else ch.$rv=null;},afterDatasetsDraw(ch){if(ch.$cl){ch.$cl=false;ch.ctx.restore();}}};
+
+/* charts */
+const labels={id:'labels',afterDatasetsDraw(ch,_,o){if(!o.f)return;const {ctx}=ch;ctx.save();ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='600 11px Inter, sans-serif';
+  ch.data.datasets.forEach((d,di)=>{if(d.type==='line')return;ch.getDatasetMeta(di).data.forEach((b,i)=>{const v=d.data[i];if(!v)return;
+    if(o.inside){const h=Math.abs(b.base-b.y);if(h<17)return;ctx.fillStyle=di===0?'#fff':K.ink;ctx.fillText(o.f(v),b.x,(b.y+b.base)/2);}
+    else{ctx.fillStyle=K.ink2;ctx.fillText(o.f(v),b.x,b.y-9);}});});ctx.restore();}};
+function mk(id,cfg){if(charts[id])charts[id].destroy();
+  const line=cfg.type==='line';cfg.options=cfg.options||{};cfg.plugins=[labels];
+  if(line)cfg.plugins.push(reveal);
+  cfg.options.animation=line?false:{duration:intro?1000:350,easing:'easeOutQuart',delay:c=>intro&&c.type==='data'?200+c.dataIndex*45:0};
+  const ch=new Chart($(id),cfg);charts[id]=ch;if(line&&intro){ch.$rv=performance.now()+250;ch.draw();}return ch;}
+const yAx=(f,x={})=>({beginAtZero:true,border:{display:false},grid:{color:'rgba(107,74,59,.12)'},ticks:{maxTicksLimit:5,callback:f},...x});
+const xAx={grid:{display:false},border:{color:'rgba(107,74,59,.25)'},ticks:{maxRotation:0,autoSkipPadding:12}};
+const leg={display:true,position:'top',align:'start',labels:{usePointStyle:true,pointStyle:'circle',boxWidth:7,boxHeight:7,padding:12,color:K.ink2}};
+const tipN={callbacks:{label:c=>` ${c.dataset.label}: ${c.dataset.pct?c.raw.toFixed(1)+'%':int(c.raw)}`}};
+function bars(el,items,f,opt={}){const mx=Math.max(...items.map(i=>i.v),1e-9),tag=opt.click?'button type="button"':'div',end=opt.click?'button':'div';
+  $(el).innerHTML=items.map(i=>{const w=(i.v/mx*100).toFixed(1)+'%';return `<${tag} class="bar ${i.dim?'dim':''}" data-n="${esc(i.l)}" title="${esc(i.l)}: ${opt.t?opt.t(i.v):int(i.v)}"><span>${esc(i.l)}</span><u data-w="${w}" style="width:${w}"></u><em>${f(i.v)}</em></${end}>`;}).join('')||'<p>No data for this channel</p>';
+  if(opt.click)$(el).querySelectorAll('.bar').forEach(b=>b.onclick=()=>go(state.page,b.dataset.n===state.ch?'':b.dataset.n));
+  if(intro){const u=[...$(el).querySelectorAll('u')];u.forEach(x=>x.style.width='0');requestAnimationFrame(()=>requestAnimationFrame(()=>u.forEach((x,i)=>setTimeout(()=>x.style.width=x.dataset.w,250+i*50))));}}
+
+/* data. A row: channel, device, month index from Jan 2017, sessions, bounces, exits, pageviews, unique, time, load, rows */
+let D;const state={page:'cockpit',ch:''};
+const zero=()=>({s:0,b:0,e:0,p:0,u:0,t:0,l:0,n:0});
+function add(o,r){o.s+=r[3];o.b+=r[4];o.e+=r[5];o.p+=r[6];o.u+=r[7];o.t+=r[8];o.l+=r[9];o.n+=r[10];return o;}
+const ci=()=>state.ch?D.channels.indexOf(state.ch):-1,hit=r=>{const c=ci();return c<0||r[0]===c;};
+const sum=(f=()=>true,all)=>D.A.filter(r=>(all||hit(r))&&f(r)).reduce(add,zero());
+function top(rows,k,n){const m=new Map();rows.filter(hit).forEach(r=>m.set(r[k.i],(m.get(r[k.i])||0)+r[k.v]));return [...m].filter(x=>x[1]>0).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,n);}
+const months=()=>{const o=[];for(let m=4;m<=31;m++)o.push(m);return o;},ml=m=>MON[m%12].slice(0,3)+' '+(2017+Math.floor(m/12));
+const med=a=>{if(!a.length)return NaN;a=[...a].sort((x,y)=>x-y);const h=a.length>>1;return a.length%2?a[h]:(a[h-1]+a[h])/2;};
+
+function cockpit(){
+  const t=sum();num('k-s',t.s,kpi);num('k-e',t.e,kpi);num('k-b',t.b,kpi);num('k-t',t.t/t.n,two);num('k-u',t.u,kpi);num('k-l',t.l/t.n,two);
+  const y19=sum(r=>r[2]>=24);num('k-ly',y19.s,kpi);
+  const m=[...Array(8).keys()].map(i=>({l:MON[i],v:sum(r=>r[2]===24+i).s})).filter(x=>x.v>0);
+  mk('c-month',{type:'bar',data:{labels:m.map(x=>x.l),datasets:[{label:'Sessions',data:m.map(x=>x.v),backgroundColor:K.o,hoverBackgroundColor:K.od,borderRadius:6,maxBarThickness:46}]},
+    options:{layout:{padding:{top:18}},plugins:{labels:{f:short},tooltip:tipN},scales:{x:xAx,y:{display:false,beginAtZero:true}}}});
+  $('tb').innerHTML=`<table><thead><tr><th>Device Category</th><th>Sessions</th><th>Bounces</th></tr></thead><tbody>${D.devices.map((d,i)=>({d,x:sum(r=>r[1]===i)})).sort((a,b)=>b.x.s-a.x.s).filter(o=>o.x.n).map(o=>`<tr><td>${o.d}</td><td>${int(o.x.s)}</td><td>${int(o.x.b)}</td></tr>`).join('')}</tbody><tfoot><tr><td>Total</td><td>${int(t.s)}</td><td>${int(t.b)}</td></tr></tfoot></table>`;
+  const ys=[0,1,2].map(y=>sum(r=>Math.floor(r[2]/12)===y));
+  mk('c-year',{type:'line',data:{labels:['2017','2018','2019'],datasets:[{label:'Sessions',data:ys.map(x=>x.s),borderColor:K.o,backgroundColor:K.o,borderWidth:2.6,pointRadius:4},{label:'Bounces',data:ys.map(x=>x.b),borderColor:K.navy,backgroundColor:K.navy,borderWidth:2.6,pointRadius:4}]},
+    options:{interaction:{mode:'index',intersect:false},plugins:{legend:leg,tooltip:tipN},scales:{x:xAx,y:yAx(short,{ticks:{maxTicksLimit:4,callback:short}})}}});
+  const p5=top(D.P,{i:2,v:3},5).map(x=>x[0]);
+  mk('c-pages',{type:'bar',data:{labels:p5.map(x=>['Page','Title '+x]),datasets:D.devices.map((d,i)=>({label:d,data:p5.map(t=>D.P.filter(r=>hit(r)&&r[1]===i&&r[2]===t).reduce((a,r)=>a+r[3],0)),backgroundColor:DC[i],stack:'a',maxBarThickness:46,borderRadius:3}))},
+    options:{plugins:{legend:leg,labels:{f:short,inside:true},tooltip:tipN},scales:{x:{...xAx,stacked:true},y:{display:false,stacked:true,beginAtZero:true}}}});
+  bars('b-country',top(D.C,{i:1,v:2},5).map(x=>({l:D.countries[x[0]],v:x[1]})),short);
+}
+function sessions(){
+  const t=sum(),a=sum(r=>r[2]>=24),b=sum(r=>r[2]>=12&&r[2]<20);
+  num('s-s',t.s,kpi);num('s-b',t.b,kpi);num('s-r',t.b/t.s,pc);num('s-g',b.s?a.s/b.s-1:NaN,v=>(v>0?'+':'')+Math.round(v*100)+'%');
+  const ms=months(),x=ms.map(m=>sum(r=>r[2]===m));
+  mk('c-sm',{type:'bar',data:{labels:ms.map(ml),datasets:[{type:'line',label:'Bounce rate',pct:true,data:x.map(o=>o.s?o.b/o.s*100:null),yAxisID:'y1',borderColor:K.navy,backgroundColor:K.navy,borderWidth:2.2,pointRadius:2,tension:.3,spanGaps:true},{label:'Sessions',data:x.map(o=>o.s),backgroundColor:K.o2,hoverBackgroundColor:K.od,borderRadius:4}]},
+    options:{interaction:{mode:'index',intersect:false},plugins:{legend:leg,tooltip:tipN},scales:{x:xAx,y:yAx(short),y1:{position:'right',beginAtZero:true,suggestedMax:40,border:{display:false},grid:{display:false},ticks:{maxTicksLimit:5,callback:v=>v+'%'}}}}});
+  const chs=D.channels.map((c,i)=>({l:c,v:sum(r=>r[0]===i,true).s,dim:state.ch&&state.ch!==c})).filter(c=>c.l!=='(Other)').sort((p,q)=>q.v-p.v);
+  bars('b-ch',chs,short,{click:true});
+  const list=state.ch?[state.ch]:chs.map(c=>c.l),rate=(c,d)=>{const o=sum(r=>r[0]===D.channels.indexOf(c)&&r[1]===d,true);return o.s?o.b/o.s*100:null;};
+  mk('c-bd',{type:'bar',data:{labels:list,datasets:[0,1].map(d=>({label:D.devices[d],pct:true,data:list.map(c=>rate(c,d)),backgroundColor:d?K.o3:K.od,borderRadius:5,maxBarThickness:40}))},
+    options:{layout:{padding:{top:6}},plugins:{legend:leg,labels:{f:v=>v.toFixed(0)+'%'},tooltip:tipN},scales:{x:xAx,y:yAx(v=>v+'%',{suggestedMax:34})}}});
+  const dk=sum(r=>r[1]===0),mb=sum(r=>r[1]===1),who=state.ch||'all channels';
+  $('s-say').innerHTML=`<h2>What this shows</h2>`+(mb.s&&dk.s?`<p>For ${esc(who)}, mobile visitors bounce on <strong>${pc(mb.b/mb.s)}</strong> of sessions, against <strong>${pc(dk.b/dk.s)}</strong> on desktop.</p><p>Mobile brings <strong>${pc(mb.s/t.s)}</strong> of sessions and <strong>${pc(mb.b/t.b)}</strong> of bounces.</p>`:'<p>This channel has no mobile sessions to compare.</p>')+(b.s?`<p>January to August sessions went from <strong>${int(b.s)}</strong> in 2018 to <strong>${int(a.s)}</strong> in 2019.</p>`:'');
+}
+function pageviews(){
+  const t=sum();num('v-p',t.p,kpi);num('v-u',t.u,kpi);num('v-e',t.e,kpi);num('v-t',t.t/t.n,two);
+  const ms=months(),x=ms.map(m=>sum(r=>r[2]===m));
+  mk('c-vm',{type:'line',data:{labels:ms.map(ml),datasets:[{label:'Pageviews',data:x.map(o=>o.p),borderColor:K.navy,backgroundColor:K.navy,borderWidth:2.2,pointRadius:0,tension:.3},{label:'Unique pageviews',data:x.map(o=>o.u),borderColor:K.o,backgroundColor:K.o,borderWidth:2.6,pointRadius:0,tension:.3}]},
+    options:{interaction:{mode:'index',intersect:false},plugins:{legend:leg,tooltip:tipN},scales:{x:xAx,y:yAx(short)}}});
+  const dv=D.devices.map((_,i)=>sum(r=>r[1]===i).u);
+  mk('c-vd',{type:'bar',data:{labels:D.devices,datasets:[{label:'Unique pageviews',data:dv,backgroundColor:DC,borderRadius:7,maxBarThickness:80}]},options:{layout:{padding:{top:18}},plugins:{labels:{f:v=>short(v)+' · '+pc(v/t.u)},tooltip:tipN},scales:{x:xAx,y:{display:false,beginAtZero:true}}}});
+  bars('b-p10',top(D.P,{i:2,v:3},10).map(x=>({l:'Page Title '+x[0],v:x[1]})),short);
+  bars('b-c10',top(D.C,{i:1,v:2},10).map(x=>({l:D.countries[x[0]],v:x[1]})),short);
+}
+function load(){
+  const t=sum(),L=D.L.filter(hit),v=L.map(r=>r[2]);
+  num('l-a',t.l/t.n,two);num('l-n',v.length/t.n,v=>(v*100).toFixed(2)+'%');num('l-m',med(v),int);num('l-v',v.length?v.reduce((a,b)=>a+b,0)/v.length:NaN,int);
+  const e=[0,1000,2000,4000,8000,16000,Infinity],lb=['Under 1K','1K–2K','2K–4K','4K–8K','8K–16K','16K or more'];
+  mk('c-lh',{type:'bar',data:{labels:lb,datasets:[{label:'Rows',data:lb.map((_,i)=>v.filter(x=>x>=e[i]&&x<e[i+1]).length),backgroundColor:K.o,borderRadius:6,maxBarThickness:70}]},options:{layout:{padding:{top:18}},plugins:{labels:{f:int},tooltip:tipN},scales:{x:xAx,y:{display:false,beginAtZero:true}}}});
+  mk('c-ld',{type:'bar',data:{labels:D.devices,datasets:[{label:'Median load time',data:D.devices.map((_,i)=>med(L.filter(r=>r[1]===i).map(r=>r[2]))||0),backgroundColor:DC,borderRadius:7,maxBarThickness:80}]},options:{layout:{padding:{top:18}},plugins:{labels:{f:int},tooltip:tipN},scales:{x:xAx,y:{display:false,beginAtZero:true}}}});
+  bars('b-lc',D.channels.map((c,i)=>{const o=sum(r=>r[0]===i,true);return {l:c,v:o.l/o.n,dim:state.ch&&state.ch!==c};}).filter(c=>c.v>0).sort((a,b)=>b.v-a.v),two,{click:true,t:two});
+  $('l-say').innerHTML=`<h2>Read this with care</h2><p>Only <strong>${int(v.length)}</strong> of ${int(t.n)} rows have a load time. The rest are recorded as 0, which pulls the average down to <strong>${two(t.l/t.n)}</strong>.</p><p>When a time is recorded, the median is <strong>${isFinite(med(v))?int(med(v)):'–'}</strong>. The file doesn't say which unit it uses.</p>`;
+}
+
+/* router */
+const embedded=window.self!==window.top;let started=false;
+const url=(p,c)=>'#'+p+(c?'?c='+encodeURIComponent(c):'');
+function go(p,c){if(embedded)location.replace(url(p,c));else location.hash=url(p,c);}
+function render(){
+  const [p,q]=location.hash.slice(1).split('?'),pages={cockpit,sessions,pageviews,load};
+  state.page=pages[p]?p:'cockpit';const c=new URLSearchParams(q||'').get('c')||'';state.ch=D.channels.includes(c)?c:'';
+  intro=!reduce&&state.page!==last;last=state.page;
+  Object.keys(pages).forEach(k=>{$('p-'+k).classList.toggle('on',k===state.page);const t=$('t-'+k);t.href=url(k,state.ch);k===state.page?t.setAttribute('aria-current','page'):t.removeAttribute('aria-current');});
+  $('sel').value=state.ch;pages[state.page]();
+  if(intro){const pg=$('p-'+state.page);pg.querySelectorAll('.g').forEach((g,i)=>g.style.setProperty('--i',i));pg.classList.remove('intro');void pg.offsetWidth;pg.classList.add('intro');clearTimeout(render._t);render._t=setTimeout(()=>pg.classList.remove('intro'),2200);}
+}
+$('sel').onchange=e=>go(state.page,e.target.value);
+addEventListener('hashchange',()=>{if(started)render();});
+if(embedded)document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a){e.preventDefault();location.replace(a.getAttribute('href'));}});
+function whenSeen(fn){const run=()=>{started=true;fn();};if(!embedded||!('IntersectionObserver' in window))return run();
+  const io=new IntersectionObserver(es=>{if(es.some(e=>e.intersectionRatio>=.35||e.intersectionRect.height>=260)){io.disconnect();run();}},{threshold:[...Array(41)].map((_,i)=>i/40)});io.observe(stage);}
+
+fetch('data.json').then(r=>r.json()).then(d=>{D=d;
+  $('sel').innerHTML='<option value="">All</option>'+d.channels.map(c=>`<option>${esc(c)}</option>`).join('');
+  Chart.defaults.font.family='Inter, system-ui, sans-serif';Chart.defaults.font.size=11;Chart.defaults.color=K.ink2;Chart.defaults.maintainAspectRatio=false;Chart.defaults.plugins.legend.display=false;
+  Object.assign(Chart.defaults.plugins.tooltip,{backgroundColor:'rgba(51,25,13,.94)',padding:9,cornerRadius:9,boxPadding:4});
+  whenSeen(render);
+}).catch(()=>{document.querySelector('main').innerHTML='<p style="padding:40px">The data could not load. Please refresh the page.</p>';});
+})();
+</script>
+</body>
+</html>
