@@ -87,6 +87,7 @@
   /* ---------- Hero: loose points gather into a chart, then into bars ---------- */
   // The shapes are the real monthly sessions of the Web Marketing project, Jan-Aug 2018 then Jan-Aug 2019.
   const DATA = [11448, 11313, 15393, 13638, 12219, 12855, 16716, 17637, 20031, 21927, 21834, 24534, 21885, 22839, 25638, 30141];
+  const look = getComputedStyle(root), ink = look.getPropertyValue('--accent').trim(), inkRGB = look.getPropertyValue('--accent-rgb').trim();
   const TOP = 30141, hero = document.querySelector('.hero');
   const cv = document.createElement('canvas'), ctx = cv.getContext('2d');
   cv.className = 'mo-points'; cv.setAttribute('aria-hidden', 'true'); hero.prepend(cv);
@@ -136,12 +137,12 @@
       const w = Math.min(W * 0.012 + 7, W * 0.022);
       DATA.forEach((v, i) => {
         const h = (base - Y(v)) * barA, g = ctx.createLinearGradient(0, base - h, 0, base);
-        g.addColorStop(0, 'rgba(77,163,255,0.34)'); g.addColorStop(1, 'rgba(77,163,255,0.04)');
+        g.addColorStop(0, `rgba(${inkRGB},0.34)`); g.addColorStop(1, `rgba(${inkRGB},0.04)`);
         ctx.globalAlpha = barA; ctx.fillStyle = g; ctx.fillRect(X(i) - w, base - h, w * 2, h);
       });
     }
     const t = now / 1000;
-    ctx.fillStyle = '#7cc4ff';
+    ctx.fillStyle = ink;
     dots.forEach(p => {
       const loose = shape === 'loose';
       if ((p.wait -= dt * 1000) < 0) {
@@ -158,7 +159,7 @@
       ctx.beginPath(); ctx.arc(p.x, p.y, p.big ? 2.8 : p.r, 0, 6.3); ctx.fill();
     });
     if (lineA > 0.01) {
-      ctx.globalAlpha = lineA * 0.55; ctx.strokeStyle = '#4da3ff'; ctx.lineWidth = 1.5; ctx.beginPath();
+      ctx.globalAlpha = lineA * 0.55; ctx.strokeStyle = ink; ctx.lineWidth = 1.5; ctx.beginPath();
       dots.forEach((p, i) => i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)); ctx.stroke();
     }
     if (seen) raf = requestAnimationFrame(frame);
