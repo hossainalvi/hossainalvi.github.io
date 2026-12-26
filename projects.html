@@ -55,7 +55,7 @@ posthog.init('phc_td4rBS5hnXRP5AfpmL3E9yAJiEvpcBEoBsmF3hHpZnaS', { api_host: 'ht
 <script>
 {
   const grid = document.getElementById('all-projects');
-  fetch('index.html')
+  fetch('index.html', { cache: 'no-cache' })          // always ask for the newest order, not the browser's saved copy
     .then(r => r.text())
     .then(html => {
       const home = new DOMParser().parseFromString(html, 'text/html');
