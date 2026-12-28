@@ -1,5 +1,5 @@
 /* "What are you hiring for?" on the home page: the small bot on the right, and the popup it opens. */
-.ask-bot { position: fixed; right: 20px; top: 62%; z-index: 91; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 126px; padding: 14px 12px 13px; border: 1px solid var(--accent); border-radius: 18px; background: var(--card); color: var(--text); font: 600 0.92rem/1.3 "Space Grotesk", Inter, sans-serif; text-align: center; cursor: pointer; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32); transition: transform 180ms var(--ease-out), background-color 180ms ease; animation: ask-in 600ms 900ms var(--ease-out) backwards; }
+.ask-bot { position: fixed; right: 20px; top: 50%; translate: 0 -50%; z-index: 91; display: flex; flex-direction: column; align-items: center; gap: 8px; width: 126px; padding: 14px 12px 13px; border: 1px solid var(--accent); border-radius: 18px; background: var(--card); color: var(--text); font: 600 0.92rem/1.3 "Space Grotesk", Inter, sans-serif; text-align: center; cursor: pointer; box-shadow: 0 10px 28px rgba(0, 0, 0, 0.32); transition: transform 180ms var(--ease-out), background-color 180ms ease; animation: ask-in 600ms 900ms var(--ease-out) backwards; }
 .ask-bot svg { width: 44px; height: 44px; color: var(--accent); flex: none; }
 .ask-bot:active { transform: scale(0.97); }
 .ask-bot:focus-visible, .ask :is(button, a, input):focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
@@ -14,17 +14,18 @@
   .ask-bot span { overflow: hidden; max-height: 60px; transition: max-height 280ms var(--ease-out), opacity 160ms ease; }
   .ask-bot.is-small { width: 62px; gap: 0; } .ask-bot.is-small span { max-height: 0; opacity: 0; }
 }
-/* Tablets and phones: a pill at the bottom right, folding the same way */
-@media (max-width: 1099px) {
-  .ask-bot { top: auto; bottom: 16px; right: 16px; flex-direction: row; width: auto; gap: 0; padding: 7px; border-radius: 30px; font-size: 0.92rem; }
-  .ask-bot span { max-height: none; white-space: nowrap; max-width: 200px; padding: 0 12px 0 8px; transition: max-width 320ms var(--ease-out), padding 320ms var(--ease-out), opacity 200ms ease; }
-  .ask-bot.is-small { width: auto; bottom: 76px; } .ask-bot.is-small span { max-width: 0; padding: 0; }
+/* Phones: the same place, a little smaller */
+@media (max-width: 700px) {
+  .ask-bot { right: 8px; width: 88px; padding: 9px 6px 8px; border-radius: 16px; font-size: 0.8rem; gap: 5px; }
+  .ask-bot svg { width: 32px; height: 32px; }
+  .ask-bot:not(.is-small) { translate: 0 -68%; }   /* clear of the badge under the photo */
+  .ask-bot.is-small { width: 50px; }
 }
 @media (min-width: 1440px) { .to-top { right: 57px; } }
 
 .ask { position: fixed; inset: 0 24px 0 auto; margin: auto 0; width: 460px; max-width: calc(100vw - 24px); height: fit-content; max-height: min(720px, calc(100dvh - 40px)); padding: 0; border: 1px solid var(--ln); border-radius: 22px; background: var(--card); color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); overflow: hidden; }
-.ask[open] { display: flex; flex-direction: column; animation: ask-open 320ms var(--ease-out); transform-origin: 100% 65%; }
-.ask::backdrop { background: rgba(15, 24, 21, 0.25); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: ask-fade 260ms ease; }
+.ask[open] { display: flex; flex-direction: column; animation: ask-open 320ms var(--ease-out); transform-origin: 100% 50%; }
+.ask::backdrop { background: rgba(15, 24, 21, 0.14); -webkit-backdrop-filter: blur(1.6px) saturate(1.25); backdrop-filter: blur(1.6px) saturate(1.25); animation: ask-fade 260ms ease; }
 .ask.is-closing { animation: ask-open 170ms ease reverse forwards; } .ask.is-closing::backdrop { animation: ask-fade 170ms ease reverse forwards; }
 @keyframes ask-open { from { opacity: 0; transform: translateX(28px) scale(0.96); } }
 @keyframes ask-fade { from { opacity: 0; } }
@@ -69,7 +70,7 @@ html:has(.ask[open]) .ask-bot { visibility: hidden; }
 @keyframes ask-rise { from { opacity: 0; transform: translateY(12px); } }
 .ask-wait { display: flex; align-items: center; gap: 12px; color: var(--muted); } .ask-wait svg { width: 34px; height: 34px; color: var(--accent); }
 @media (max-width: 560px) {
-  .ask { inset: auto 12px 12px; margin: 0; width: auto; max-height: min(640px, calc(100dvh - 72px)); transform-origin: 90% 100%; }
+  .ask { inset: 0 12px; margin: auto 0; width: auto; max-height: min(640px, calc(100dvh - 72px)); }
   .ask-top { padding: 16px 16px 14px; } .ask-body { padding: 16px 16px 18px; } .ask-role { padding: 0 13px; } .ask-head h2 { font-size: 1.15rem; }
 }
 @media (prefers-reduced-motion: reduce) { .ask-bot, .ask, .ask *, .ask::backdrop, .ask-eyes { animation: none !important; transition: none !important; } }
