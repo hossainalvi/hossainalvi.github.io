@@ -25,7 +25,7 @@ const BACKGROUND = {
   mba: { degree: true, logo: 'imc.jpg', name: 'MBA (Business Analytics)', where: 'IMC, Hobart', when: 'February 2026 to November 2027', what: 'Data analytics, coding for data analysis and data storytelling, alongside finance, accounting and marketing.' },
   bit: { degree: true, logo: 'cihe.png', name: 'Bachelor of Information Technology', where: 'Crown Institute of Higher Education', when: 'February 2023 to November 2025', what: 'A face recognition attendance system as the capstone, plus databases, web and mobile applications.' }
 };
-const BOT = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 12V6.5"/><circle cx="24" cy="5" r="1.8" fill="currentColor" stroke="none"/><rect x="8" y="12" width="32" height="25" rx="9"/><path d="M4 22v6M44 22v6M19.5 30.5c2.6 2 6.4 2 9 0"/><g class="ask-eyes" fill="currentColor" stroke="none"><circle cx="18" cy="23" r="2.7"/><circle cx="30" cy="23" r="2.7"/></g><path d="M17 37v5l6-5"/></svg>';
+const BOT = '<svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 11V8M24 11V3.5M31 11V6"/><rect x="7" y="11" width="34" height="30" rx="8"/><g class="ask-eyes" fill="currentColor" stroke="none"><circle cx="17" cy="21" r="2.6"/><circle cx="31" cy="21" r="2.6"/></g><path d="M15 34.5v-2.5M21 34.5v-5M27 34.5v-3.5M33 34.5v-7"/></svg>';
 
 const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
 const add = (p, ...kids) => { p.append(...kids.filter(Boolean)); return p; };
