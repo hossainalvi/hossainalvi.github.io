@@ -59,3 +59,5 @@ const CASE = {
   'How I built it': 'Cleaned the customer and transaction tables in Power Query, joined them one-to-many on customer_id, and wrote 21 DAX measures, including filter-proof totals with CALCULATE and ALL. Drill-through pages open for any store or customer, and text measures write the summary.',
   'Limits': 'This is a practice dataset, not real Woolworths data, and the project is not affiliated with or endorsed by Woolworths. Members earn about 1 point per $1 spent, and each redeemed point is worth about $1. Members all registered in 2023.'
 };
+
+export { SITE, PROJECTS, SKILLS, EXPERIENCE, FACTS, CASE };
