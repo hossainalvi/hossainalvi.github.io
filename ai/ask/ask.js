@@ -2,7 +2,7 @@
    The questions under the box have ready-made plans, so they open at once and never use the AI.
    A typed question goes to the small Cloudflare server (ai-worker), which returns a plan. engine.js works out every number. */
 import { PROJECTS, SKILLS } from '../content.js?v=1';
-import { loadData, run, fmt, cap } from './engine.js?v=1';
+import { loadData, run, fmt, cap } from './engine.js?v=2';
 
 const SERVER = 'https://portfolio-ai.hossainalvi.workers.dev/project';
 const here = location.pathname.split('/').pop().replace(/\.html$/, ''), me = PROJECTS.find(p => p.page.replace('.html', '') === (document.documentElement.dataset.project || here));

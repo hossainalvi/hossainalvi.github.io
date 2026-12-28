@@ -83,6 +83,8 @@ function check(def, data, q) {
   }
   if (m.not && [...splits, ...Object.keys(keep), ...Object.keys(drop)].includes(m.not)) return { error: m.cannot };
   for (let i = splits.length; i--;) if (keep[splits[i]]?.length === 1) splits.splice(i, 1);   /* nothing to compare */
+  /* Two or three named things compared across a longer list: one row for each item in the list, so every pair is visible */
+  if (splits.length === 2 && keep[splits[0]]?.length <= 3 && !keep[splits[1]] && def.dims[splits[1]].values.length > 3) splits.reverse();
   const needs = [...splits, ...Object.keys(keep), ...Object.keys(drop)];
   const table = m.tables.find(t => data[t] && needs.every(k => has(data[t], def, k)));
   if (!table) return { error: m.cannot || 'This data can’t split ' + m.label + ' that way.' };
