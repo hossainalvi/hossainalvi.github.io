@@ -50,8 +50,26 @@ function close() {
 box.addEventListener('cancel', e => { e.preventDefault(); close(); });
 box.querySelector('.ask-x').addEventListener('click', close);
 box.addEventListener('mousedown', e => { if (e.target === box) { const r = box.getBoundingClientRect(); if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) close(); } });
-const fold = () => bot.classList.toggle('is-small', scrollY > 160);
+const fold = () => bot.classList.toggle('is-small', scrollY > 60);
 addEventListener('scroll', fold, { passive: true }); fold();
+
+/* Sits a little below the middle. If the spinning icons or the badge under the photo are in the way, it moves down until it is clear of them. */
+function place() {
+  const orbit = document.querySelector('.orbit-system'), badge = document.querySelector('.hero-badge');
+  const small = bot.classList.contains('is-small'); bot.style.transition = 'none'; bot.classList.remove('is-small');
+  const w = bot.offsetWidth, h = bot.offsetHeight, left = bot.offsetLeft, right = left + w; if (small) bot.classList.add('is-small');
+  let y = innerHeight * 0.58 - h / 2;
+  if (orbit) {
+    const o = orbit.getBoundingClientRect(), top = o.top + scrollY, reach = o.width / 2 + 30, cx = o.left + o.width / 2, cy = top + o.height / 2;
+    const dx = Math.max(left - cx, cx - right, 0);
+    if (dx < reach) y = Math.max(y, cy + Math.sqrt(reach * reach - dx * dx));
+  }
+  if (badge) { const g = badge.getBoundingClientRect(), t = g.top + scrollY; if (left < g.right + 10 && right > g.left - 10 && y + h > t - 10 && y < t + g.height + 12) y = t + g.height + 12; }
+  bot.style.setProperty('--ask-y', Math.round(Math.min(y, innerHeight - h - 12) + h / 2) + 'px');
+  bot.style.setProperty('--ask-small-y', Math.round(Math.min(y + h / 2, innerHeight - 116)) + 'px');   /* folded: also clear of the back to top arrow */
+  requestAnimationFrame(() => { bot.style.transition = ''; });
+}
+place(); addEventListener('resize', place); addEventListener('load', place); document.fonts?.ready.then(place); setTimeout(place, 1200);
 
 /* ---------- what the popup shows ---------- */
 function show(...kids) { body.classList.remove('ask-show'); body.replaceChildren(...kids.filter(Boolean)); body.scrollTop = 0; void body.offsetWidth; body.classList.add('ask-show'); }
