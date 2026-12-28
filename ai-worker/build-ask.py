@@ -27,7 +27,7 @@ def time_dims(ms, fy=False):
 def sec(title, lead, *points): return dict(title=title, lead=lead, points=list(points))
 def case(**k): return {a: b for a, b in k.items()}
 def plan(q, measure, split='none', **k): return dict(q=q, plan=dict(measure=measure, split=split, **k))
-GENERAL = [dict(q='What is the problem?', section='problem'), dict(q='What is happening?', section='happening'), dict(q='What is the recommendation?', section='recommend')]
+GENERAL = [dict(q='What is the business problem?', section='problem'), dict(q='What are the key insights?', section='happening'), dict(q='What actions are recommended?', section='recommend')]
 def save(id, title, about, c, hints, tables={}, dims={}, measures={}, data=None, rows=None, tips='', **k):
     for m in measures.values():
         if 'not_' in m: m['not'] = m.pop('not_')
