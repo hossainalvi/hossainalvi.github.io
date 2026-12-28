@@ -44,7 +44,7 @@ const app = {
     if (request.method !== 'POST') return json({ error: 'not_found' }, 404, origin);
 
     const path = new URL(request.url).pathname;
-    if (path !== '/match' && path !== '/ask') return json({ error: 'not_found' }, 404, origin);
+    if (path !== '/match' && path !== '/project') return json({ error: 'not_found' }, 404, origin);
     if (await limited(env, request)) return json({ error: 'rate_limited' }, 429, origin);
 
     let body;
@@ -55,9 +55,15 @@ const app = {
     } catch { return json({ error: 'bad_request' }, 400, origin); }
     const text = clean(body?.text);
     if (!text) return json({ error: 'bad_request' }, 400, origin);
-    if (path === '/ask' && body.project !== 'everyday-rewards') return json({ error: 'bad_request' }, 400, origin);
-
-    const p = path === '/match' ? matchPrompt(text) : askPrompt(text);
+    let def, p;
+    if (path === '/match') p = matchPrompt(text);
+    else {
+      if (!PROJECTS.some(x => x.id === body.project)) return json({ error: 'bad_request' }, 400, origin);
+      /* What the bot knows about a project is a file on the site itself, so updating the site updates the bot. */
+      try { const f = await fetch(`${SITES[0]}/ai/ask/${body.project}.json`, { cf: { cacheTtl: 300, cacheEverything: true } }); if (!f.ok) throw new Error('status ' + f.status); def = await f.json(); }
+      catch (e) { console.error(JSON.stringify({ step: 'project', message: String(e?.message).slice(0, 100) })); return json({ error: 'unavailable' }, 503, origin); }
+      p = { system: askRules(def, PROJECTS, SKILLS), user: text };
+    }
     let out;
     try {
       out = await env.AI.run(MODEL, { messages: [{ role: 'system', content: p.system }, { role: 'user', content: p.user }], max_tokens: 700, temperature: 0.1,
@@ -67,7 +73,7 @@ const app = {
       /* The free daily allowance is used up, or the AI is busy. Never send the raw error out. */
       return json({ error: /neuron|allocation|limit|429|capacity/i.test(String(e?.message)) ? 'rate_limited' : 'unavailable' }, 503, origin);
     }
-    try { return json(path === '/match' ? checkMatch(parse(out)) : checkAnswer(parse(out)), 200, origin); }
+    try { return json(path === '/match' ? checkMatch(parse(out)) : checkAsk(def, parse(out), PROJECTS, SKILLS), 200, origin); }
     catch { return json({ error: 'bad_reply' }, 502, origin); }
   }
 };

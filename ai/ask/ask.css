@@ -1,0 +1,29 @@
+/* "Ask my project": the parts the home page popup does not have. Loaded after ai/hire.css. */
+:root { --ln: #414e49; --soft: #32433e; --ease-out: cubic-bezier(0.22, 1, 0.36, 1); }
+.ask-hints { display: grid; gap: 8px; }
+.ask-hint { min-height: 44px; padding: 10px 15px; border: 1px solid var(--ln); border-radius: 12px; background: var(--soft); color: var(--text); font: 500 0.95rem/1.35 Inter, sans-serif; text-align: left; cursor: pointer; transition: border-color 160ms ease, transform 140ms var(--ease-out); }
+.ask-hint:active { transform: scale(0.98); }
+.ask-body .ask-answer { margin-top: 12px; font-size: 1.06rem; line-height: 1.5; color: var(--text); overflow-wrap: anywhere; }
+.ask-body .ask-answer + .ask-note, .ask-body .ask-points + .ask-note { margin-top: 12px; }
+.ask-body .ask-steps + .ask-note { margin-top: 14px; }
+.ask-answer + .ask-points { margin-top: 14px; }
+.ask-points, .ask-steps { display: grid; gap: 8px; margin: 0; padding: 0 0 0 20px; font-size: 0.95rem; line-height: 1.5; }
+.ask-points li::marker { color: var(--accent); }
+.ask-steps { padding: 0; list-style: none; counter-reset: s; }
+.ask-steps li { position: relative; padding-left: 36px; min-height: 26px; counter-increment: s; color: var(--muted); }
+.ask-steps li::before { content: counter(s); position: absolute; left: 0; top: -1px; display: grid; place-items: center; width: 25px; height: 25px; border: 1px solid var(--ln); border-radius: 50%; background: var(--soft); color: var(--accent); font: 600 0.8rem Inter, sans-serif; }
+.ask-bars { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.ask-bars li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 5px 14px; font-size: 0.93rem; line-height: 1.35; }
+.ask-bars b { font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; } .ask-bars small { display: inline-block; min-width: 46px; margin-left: 6px; color: var(--muted); font-size: 0.84rem; font-weight: 400; text-align: right; }
+.ask-bars u { grid-column: 1 / -1; display: block; height: 7px; border-radius: 4px; background: var(--soft); text-decoration: none; overflow: hidden; }
+.ask-bars i { display: block; height: 100%; border-radius: 4px; background: #8d755c; } .ask-bars .is-top i { background: var(--accent); } .ask-bars i.is-minus { background: #69604e; }
+.ask-cols { display: flex; align-items: flex-end; gap: 3px; height: 120px; } .ask-cols i { flex: 1; min-width: 0; border-radius: 3px 3px 0 0; background: #8d755c; } .ask-cols i.is-top { background: var(--accent); }
+.ask-body .ask-ends { display: flex; justify-content: space-between; margin: 6px 0 4px; padding-top: 6px; border-top: 1px solid var(--ln); color: var(--muted); font-size: 0.84rem; }
+.ask-more { min-height: 44px; padding: 0; border: 0; background: none; color: var(--accent); font: 600 0.92rem Inter, sans-serif; cursor: pointer; }
+.ask-scroll { overflow-x: auto; } .ask-table { width: 100%; border-collapse: collapse; font-size: 0.92rem; line-height: 1.35; font-variant-numeric: tabular-nums; }
+.ask-table :is(th, td) { padding: 9px 10px 9px 0; border-bottom: 1px solid var(--ln); text-align: left; vertical-align: top; } .ask-table :is(th, td):last-child { padding-right: 0; }
+.ask-table th { color: var(--muted); font-weight: 500; font-size: 0.86rem; } .ask-table td.is-top { color: var(--accent); font-weight: 600; }
+.ask-links { display: flex; flex-wrap: wrap; gap: 9px; } .ask-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 15px; border: 1px solid var(--ln); border-radius: 12px; background: var(--soft); }
+.ask .ask-fit { align-items: flex-start; } .ask .ask-fit p { padding-top: 9px; font-size: 1.08rem; }
+@media (hover: hover) and (pointer: fine) { .ask-hint:hover, .ask-link:hover { border-color: var(--accent); } }
+.ask-body .ask-note + .ask-hints { margin-top: 14px; }
