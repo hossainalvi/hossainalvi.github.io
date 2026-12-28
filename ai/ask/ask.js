@@ -28,7 +28,7 @@ async function start() {
   const prepare = () => ready ||= fetch(new URL(me.id + '.json?v=1', import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { def = d; loadData(d, import.meta.url).catch(() => {}); return d; }).catch(e => { ready = null; throw e; });
 
   async function open() {
-    if (atHome) home();
+    if (def && (atHome || !body.childElementCount)) home();   /* already loaded, for example while the mouse was over the bot */
     box.showModal(); if (matchMedia('(pointer: fine)').matches) input.focus(); else body.focus({ preventScroll: true });
     if (!def) { waiting('Getting the project ready'); try { await prepare(); home(); } catch { show(el('p', 'ask-note', 'The project details didn’t load. Please close this and try again.')); } }
   }
