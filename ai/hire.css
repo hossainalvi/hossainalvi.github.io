@@ -24,7 +24,7 @@
 
 .ask { position: fixed; inset: 0 24px 0 auto; margin: auto 0; width: 460px; max-width: calc(100vw - 24px); height: fit-content; max-height: min(720px, calc(100dvh - 40px)); padding: 0; border: 1px solid var(--ln); border-radius: 22px; background: var(--card); color: var(--text); box-shadow: 0 30px 80px rgba(0, 0, 0, 0.5); overflow: hidden; }
 .ask[open] { display: flex; flex-direction: column; animation: ask-open 320ms var(--ease-out); transform-origin: 100% 65%; }
-.ask::backdrop { background: rgba(15, 24, 21, 0.45); -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px); animation: ask-fade 260ms ease; }
+.ask::backdrop { background: rgba(15, 24, 21, 0.25); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); animation: ask-fade 260ms ease; }
 .ask.is-closing { animation: ask-open 170ms ease reverse forwards; } .ask.is-closing::backdrop { animation: ask-fade 170ms ease reverse forwards; }
 @keyframes ask-open { from { opacity: 0; transform: translateX(28px) scale(0.96); } }
 @keyframes ask-fade { from { opacity: 0; } }
