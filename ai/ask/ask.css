@@ -27,3 +27,6 @@
 .ask .ask-fit { align-items: flex-start; } .ask .ask-fit p { padding-top: 9px; font-size: 1.08rem; }
 @media (hover: hover) and (pointer: fine) { .ask-hint:hover, .ask-link:hover { border-color: var(--accent); } }
 .ask-body .ask-note + .ask-hints { margin-top: 14px; }
+.ask-pop { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 48px; margin-top: 14px; padding: 0 2px; border: 0; border-top: 1px solid var(--ln); background: none; color: var(--accent); font: 600 1rem "Space Grotesk", Inter, sans-serif; text-align: left; cursor: pointer; }
+.ask-pop svg { width: 20px; height: 20px; transition: transform 200ms var(--ease-out); } .ask-pop[aria-expanded="true"] svg { transform: rotate(180deg); }
+.ask-hints[hidden] { display: none; } .ask-pop + .ask-hints { padding-top: 4px; animation: ask-rise 260ms var(--ease-out); }

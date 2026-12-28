@@ -20,7 +20,7 @@ async function start() {
   bot.innerHTML = BOT; bot.setAttribute('aria-haspopup', 'dialog'); bot.title = 'Ask my project'; add(bot, el('span', '', 'Ask my project'));
   const box = el('dialog', 'ask ask--project'); box.setAttribute('aria-labelledby', 'ask-title');
   box.innerHTML = `<div class="ask-top"><div class="ask-head">${BOT}<h2 id="ask-title">Ask my project</h2><button class="ask-x" type="button" aria-label="Close">&times;</button></div>
-<form class="ask-form"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="search" placeholder="Ask about this project or its data" aria-label="Your question"><button type="submit">Ask</button></form></div>
+<form class="ask-form"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="search" placeholder="Ask about this project" aria-label="Your question"><button type="submit">Ask</button></form></div>
 <div class="ask-body" tabindex="-1" aria-live="polite"></div>`;
   document.body.append(bot, box);
   const body = box.querySelector('.ask-body'), input = box.querySelector('input'), go = box.querySelector('form button');
@@ -28,6 +28,7 @@ async function start() {
   const prepare = () => ready ||= fetch(new URL(me.id + '.json?v=1', import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { def = d; loadData(d, import.meta.url).catch(() => {}); return d; }).catch(e => { ready = null; throw e; });
 
   async function open() {
+    if (atHome) home();
     box.showModal(); if (matchMedia('(pointer: fine)').matches) input.focus(); else body.focus({ preventScroll: true });
     if (!def) { waiting('Getting the project ready'); try { await prepare(); home(); } catch { show(el('p', 'ask-note', 'The project details didn’t load. Please close this and try again.')); } }
   }
@@ -63,12 +64,19 @@ async function start() {
   place(); addEventListener('resize', place); addEventListener('load', place); document.fonts?.ready.then(place);
 
   /* ---------- what the popup shows ---------- */
-  let call = 0;
-  function show(...kids) { body.classList.remove('ask-show'); body.replaceChildren(...kids.filter(Boolean)); body.scrollTop = 0; void body.offsetWidth; body.classList.add('ask-show'); }
+  let call = 0, atHome = false;
+  function show(...kids) { atHome = false; body.classList.remove('ask-show'); body.replaceChildren(...kids.filter(Boolean)); body.scrollTop = 0; void body.offsetWidth; body.classList.add('ask-show'); }
   function waiting(t) { const w = el('p', 'ask-wait'); w.innerHTML = BOT; show(add(w, el('span', '', t))); }
   const hintButtons = hs => listOf('div', 'ask-hints', hs.map(h => button('ask-hint', h.q, () => { input.value = h.q; ask(h.q); })));
   const about = () => def.hints.slice(0, 3), data = () => def.hints.slice(3);
-  function home() { call++; go.disabled = false; input.value = ''; show(el('h3', '', 'About the project'), hintButtons(about()), el('h3', '', 'Popular questions'), hintButtons(data())); }
+  /* Closed until it is clicked */
+  function popular() {
+    const list = hintButtons(data()), b = button('ask-pop', 'Popular questions', () => { const on = list.hidden; list.hidden = !on; b.setAttribute('aria-expanded', on); if (on) list.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); });
+    list.hidden = true; list.id = 'ask-popular'; b.setAttribute('aria-expanded', 'false'); b.setAttribute('aria-controls', list.id);
+    b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 7.5l5 5 5-5"/></svg>');
+    return add(el('div'), b, list);
+  }
+  function home() { call++; go.disabled = false; input.value = ''; show(el('h3', '', 'About the project'), hintButtons(about()), popular()); atHome = true; }
   const top = q => add(el('div', 'ask-fit'), el('p', '', q), button('ask-back', 'All questions', () => { home(); body.focus({ preventScroll: true }); }));
 
   function sectionView(q, id, answer, points) {
