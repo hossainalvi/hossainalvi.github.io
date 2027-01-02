@@ -1,0 +1,201 @@
+title_id,year,title,genre,country,made_in,imdb,minutes,format,release_date,creator,lead_actors,viewership
+1,2016,Orange Is the New Black,Comedy Drama,USA,USA,8.0,730,S4,2016-06-17,Jenji Kohan,"Taylor Schilling, Uzo Aduba",23.0M Streams
+2,2016,Stranger Things,Sci-Fi / Horror,USA,USA,8.7,400,S1,2016-07-15,The Duffer Brothers,"Winona Ryder, Millie Bobby Brown",21.7M Streams
+3,2016,Fuller House,Sitcom / Comedy,USA,USA,6.7,390,S1,2016-02-25,Jeff Franklin,"Candace Cameron Bure, Jodie Sweetin",21.5M Streams
+4,2016,Marvel's Luke Cage,Action / Superhero,USA,USA,7.3,715,S1,2016-09-30,Cheo Hodari Coker,"Mike Colter, Alfre Woodard",12.1M Streams
+5,2016,Marvel's Daredevil,Superhero,USA,USA,8.6,650,S2,2016-03-18,Drew Goddard,"Charlie Cox, Deborah Ann Woll",11.6M Streams
+6,2016,The Crown,Biography / History,UK/USA,Other countries,8.6,600,S1,2016-11-04,Peter Morgan,"Claire Foy, Matt Smith",7.0M Streams
+7,2016,Gilmore Girls: AYITL,Family Drama,USA,USA,7.6,360,4 Eps,2016-11-25,Amy Sherman-Palladino,"Lauren Graham, Alexis Bledel",6.3M Streams
+8,2016,The Ranch,Comedy / Sitcom,USA,USA,7.5,300,P1,2016-04-01,Don Reo,"Ashton Kutcher, Sam Elliott",5.8M Streams
+9,2016,11.22.63,Sci-Fi,USA,USA,8.1,440,8 Eps,2016-02-15,Bridget Carpenter,"James Franco, Sarah Gadon",5.3M Streams
+10,2016,3%,Sci-Fi / Drama,Brazil,Other countries,7.3,380,S1,2016-11-25,Pedro Aguilera,Bianca Comparato,4.5M Streams
+11,2016,Love,Romance / Comedy,USA,USA,7.7,300,S1,2016-02-19,Judd Apatow,"Gillian Jacobs, Paul Rust",4.0M Streams
+12,2016,Narcos,Crime Drama,USA/Colombia,Other countries,8.8,500,S2,2016-09-02,Chris Brancato,"Wagner Moura, Pedro Pascal",3.8M Streams
+13,2016,Black Mirror,Sci-Fi / Anthology,UK,Other countries,8.7,360,S3,2016-10-21,Charlie Brooker,"Gugu Mbatha-Raw, Bryce Dallas Howard",3.7M Streams
+14,2016,Bloodline,Thriller / Drama,USA,USA,7.9,600,S2,2016-05-27,Todd A. Kessler,"Kyle Chandler, Ben Mendelsohn",3.3M Streams
+15,2016,Longmire,Crime Drama,USA,USA,8.3,600,S5,2016-09-23,John Coveny,"Robert Taylor, Katee Sackhoff",3.2M Streams
+16,2016,Chelsea Does,Documentary,USA,USA,7.2,240,4 Eps,2016-01-23,Eddie Schmidt,Chelsea Handler,2.7M Streams
+17,2016,Flaked,Comedy / Drama,USA,USA,7.2,240,S1,2016-03-11,Will Arnett,"Will Arnett, David Sullivan",2.04M Streams
+18,2016,BoJack Horseman,Adult Animation,USA,USA,8.8,300,S3,2016-07-22,R. Bob-Waksberg,"Will Arnett, Aaron Paul",2.0M Streams
+19,2016,Marco Polo,Historical Drama,USA,USA,8.0,600,S2,2016-07-01,John Fusco,"Lorenzo Richelmy, Benedict Wong",1.9M Streams
+20,2016,Lady Dynamite,Comedy,USA,USA,7.4,360,S1,2016-05-20,Maria Bamford,"Maria Bamford, Fred Melamed",1.8M Streams
+21,2017,13 Reasons Why,Teen Drama / Mystery,USA,USA,7.5,780,S1,2017-03-31,Brian Yorkey,"Dylan Minnette, Katherine Langford",475M Hours (S1)
+22,2017,Money Heist,Heist / Crime,Spain,Other countries,8.2,600,P1,2017-05-02,Álex Pina,"Álvaro Morte, Úrsula Corberó",426M Hours (P3)
+23,2017,American Vandal,Satirical True Crime,USA,USA,8.2,240,S1,2017-09-15,Tony Yacenda,"Tyler Alvarez, Griffin Gluck",12.4M Views
+24,2017,Ozark,Crime Drama,USA,USA,8.5,600,S1,2017-07-21,Bill Dubuque,"Jason Bateman, Laura Linney",491M Hours (S4)
+25,2017,Mindhunter,Crime Drama,USA,USA,8.6,500,S1,2017-10-13,Joe Penhall,"Jonathan Groff, Holt McCallany",15.5M Views
+26,2017,Anne with an E,Family Drama,Canada,Other countries,8.7,330,S1,2017-03-19,Moira Walley-Beckett,Amybeth McNulty,7.4M Views
+27,2017,3%,Sci-Fi / Thriller,Brazil,Other countries,7.3,380,S1,2016-11-25,Pedro Aguilera,Bianca Comparato,4.5M Views (S1)
+28,2017,Travelers,Sci-Fi / Mystery,Canada/USA,Other countries,8.0,540,S1,2016-12-23,Brad Wright,Eric McCormack,7.1M Views
+29,2017,The OA,Sci-Fi / Mystery,USA,USA,7.8,480,P1,2016-12-16,Brit Marling,"Brit Marling, Jason Isaacs",4.9M Views
+30,2017,Ingobernable,Political Drama,Mexico,Other countries,6.9,450,S1,2017-03-24,Epigmenio Ibarra,Kate del Castillo,5.3M Views
+31,2017,The Keepers,True Crime Doc,USA,USA,8.1,420,7 Eps,2017-05-19,Ryan White,Documentary,6.8M Views
+32,2017,The Confession Tapes,True Crime Doc,USA,USA,7.5,300,S1,2017-09-07,Kelly Loudenberg,Documentary,5.1M Views
+33,2017,The Crown,Biography / History,UK,Other countries,8.6,600,S2,2017-12-08,Peter Morgan,"Claire Foy, Matt Smith",16B Minutes
+34,2017,Big Mouth,Adult Animation,USA,USA,7.9,300,S1,2017-09-29,Nick Kroll,"Nick Kroll, John Mulaney",10.1M Views
+35,2017,Neo Yokio,Adult Animation,USA/Japan,Other countries,5.8,140,S1,2017-09-22,Ezra Koenig,"Jaden Smith, Jude Law",3.2M Views
+36,2017,A Series of Unfortunate Events,Black Comedy,USA,USA,7.8,400,S1,2017-01-13,Barry Sonnenfeld,Neil Patrick Harris,10.5M Views
+37,2017,GLOW,Comedy / Drama,USA,USA,8.0,300,S1,2017-06-23,Liz Flahive,"Alison Brie, Marc Maron",8.5M Views
+38,2017,Friends from College,Comedy,USA,USA,6.9,240,S1,2017-07-14,Nicholas Stoller,Keegan-Michael Key,4.8M Views
+39,2017,Atypical,Coming-of-age,USA,USA,8.2,240,S1,2017-08-11,Robia Rashid,"Keir Gilchrist, Jennifer Jason Leigh",8.1M Views
+40,2017,Dear White People,Satire / Drama,USA,USA,6.4,300,V1,2017-04-28,Justin Simien,"Logan Browning, Brandon P. Bell",5.2M Views
+41,2018,On My Block,Coming-of-age,USA,USA,7.9,300,S1,2018-03-16,Lauren Iungerich,"Sierra Capri, Jason Genao",High Rewatch Rate
+42,2018,Making a Murderer,True Crime Doc,USA,USA,8.6,600,P2,2018-10-19,Laura Ricciardi,Steven Avery,13.4M (S1)
+43,2018,13 Reasons Why,Teen Drama,USA,USA,7.5,780,S2,2018-05-18,Brian Yorkey,Dylan Minnette,496M Hours (S2)
+44,2018,Last Chance U: Indy,Sports Doc,USA,USA,8.4,480,S3,2018-07-20,Greg Whiteley,Documentary,8.1M Views
+45,2018,Bodyguard,Political Thriller,UK,Other countries,8.1,360,S1,2018-10-24,Jed Mercurio,Richard Madden,14.2M Views
+46,2018,Fastest Car,Reality / Auto,USA,USA,7.1,400,S1,2018-04-06,Scott Weintrob,Reality,6.5M Views
+47,2018,The Haunting of Hill House,Horror,USA,USA,8.5,570,10 Eps,2018-10-12,Mike Flanagan,"Michiel Huisman, Carla Gugino",15.7M Views
+48,2018,Anne with an E,Family Drama,Canada,Other countries,8.7,450,S2,2018-07-06,M. Walley-Beckett,Amybeth McNulty,7.4M Views
+49,2018,Insatiable,Dark Comedy,USA,USA,6.5,540,S1,2018-08-10,Lauren Gussis,Debby Ryan,10.4M Views
+50,2018,Orange Is the New Black,Comedy Drama,USA,USA,8.0,780,S6,2018-07-27,Jenji Kohan,Taylor Schilling,50M Views (S6)
+51,2018,Elite,Teen Thriller,Spain,Other countries,7.2,400,S1,2018-10-05,Carlos Montero,Itzan Escamilla,30M Views (S1)
+52,2018,Chilling Adventures of Sabrina,Supernatural Horror,USA,USA,7.4,500,P1,2018-10-26,R. Aguirre-Sacasa,Kiernan Shipka,11.5M Views
+53,2018,Narcos: Mexico,Crime Drama,USA/Mexico,Other countries,8.4,550,S1,2018-11-16,Carlo Bernard,"Michael Peña, Diego Luna",12.8M Views
+54,2018,The Umbrella Academy,Superhero Action,USA,USA,7.9,600,S1,2019-02-15,Steve Blackman,Elliot Page,45M Views (S1)
+55,2018,You,Psych Thriller,USA,USA,7.7,450,S1,2018-12-26,Greg Berlanti,Penn Badgley,40M Views (S1)
+56,2018,Lost in Space,Sci-Fi Adventure,USA,USA,7.3,600,S1,2018-04-13,Matt Sazama,Toby Stephens,11.2M Views
+57,2018,Hilda,Animation / Adventure,UK/Canada,Other countries,8.6,300,S1,2018-09-21,Luke Pearson,Bella Ramsey,4.8M Views
+58,2018,Disenchantment,Adult Animation,USA,USA,7.2,300,P1,2018-08-17,Matt Groening,Abbi Jacobson,7.1M Views
+59,2018,Seven Seconds,Crime Drama,USA,USA,7.7,600,10 Eps,2018-02-23,Veena Sud,Clare-Hope Ashitey,5.2M Views
+60,2018,Dogs,Documentary,USA,USA,8.6,300,S1,2018-11-16,Glen Zipper,Documentary,4.8M Views
+61,2019,The Witcher,Fantasy Drama,USA/Poland,Other countries,8.0,480,S1,2019-12-20,Lauren S. Hissrich,"Henry Cavill, Anya Chalotra",541M Hours (S1)
+62,2019,Stranger Things 3,Sci-Fi / Horror,USA,USA,8.7,440,S3,2019-07-04,The Duffer Brothers,Millie Bobby Brown,582M Hours
+63,2019,The Umbrella Academy,Superhero Action,USA,USA,7.9,600,S1,2019-02-15,Steve Blackman,"Elliot Page, Tom Hopper",45M Views
+64,2019,Sex Education,Coming-of-age,UK,Other countries,8.3,400,S1,2019-01-11,Laurie Nunn,"Asa Butterfield, Gillian Anderson",40M Views (S1)
+65,2019,When They See Us,Drama / Legal,USA,USA,8.9,296,4 Eps,2019-05-31,Ava DuVernay,"Jharrel Jerome, Asante Blackk",25M Views
+66,2019,Dead to Me,Black Comedy,USA,USA,7.9,300,S1,2019-05-03,Liz Feldman,"Christina Applegate, Linda Cardellini",30M Views (S1)
+67,2019,After Life,Black Comedy,UK,Other countries,8.4,180,S1,2019-03-08,Ricky Gervais,Ricky Gervais,18M Views (S1)
+68,2019,Kingdom,Period Zombie Horror,South Korea,Other countries,8.3,300,S1,2019-01-25,Kim Seong-hun,Ju Ji-hoon,12M Views (S1)
+69,2019,Unbelievable,Crime Drama,USA,USA,8.4,400,8 Eps,2019-09-13,Susannah Grant,"Toni Collette, Merritt Wever",44M Views
+70,2019,Russian Doll,Sci-Fi / Comedy,USA,USA,7.7,200,S1,2019-02-01,Natasha Lyonne,Natasha Lyonne,12.5M Views
+71,2019,Our Planet,Nature Doc,UK,Other countries,9.3,400,8 Eps,2019-04-05,Alastair Fothergill,David Attenborough,33M Views
+72,2019,"Love, Death & Robots",Sci-Fi Anthology,USA,USA,8.4,200,V1,2019-03-15,Tim Miller,Anthology,15M Views
+73,2019,Peaky Blinders,Period Crime,UK,Other countries,8.8,360,S5,2019-10-04,Steven Knight,Cillian Murphy,30M Views (S5)
+74,2019,Criminal: UK,Police Procedural,UK,Other countries,7.6,135,S1,2019-09-20,George Kay,David Tennant,7.4M Views
+75,2019,Master of None,Comedy Drama,USA,USA,8.2,150,S3,2021-05-23,Aziz Ansari,Aziz Ansari,6.5M Views
+76,2019,13 Reasons Why,Teen Drama,USA,USA,7.5,780,S3,2019-08-23,Brian Yorkey,Dylan Minnette,35M Views (S3)
+77,2019,Queer Eye,Reality TV,USA,USA,8.5,360,S3,2019-03-15,David Collins,Antoni Porowski,10M Views (S3)
+78,2019,Altered Carbon,Sci-Fi / Cyberpunk,USA,USA,7.9,600,S1,2018-02-02,Laeta Kalogridis,Joel Kinnaman,8.3M Views (S1)
+79,2019,Lost in Space,Sci-Fi Adventure,USA,USA,7.3,550,S2,2019-12-24,Matt Sazama,Toby Stephens,11.2M Views (S2)
+80,2019,Grace and Frankie,Comedy,USA,USA,8.2,390,S5,2019-01-18,Marta Kauffman,"Jane Fonda, Lily Tomlin",9.5M Views (S5)
+81,2020,Bridgerton,Period Romance,USA,USA,7.4,492,S1,2020-12-25,Chris Van Dusen,"Phoebe Dynevor, Regé-Jean Page",113.3M Views
+82,2020,The Queen's Gambit,Period Drama,USA,USA,8.6,393,7 Eps,2020-10-23,Scott Frank,Anya Taylor-Joy,112.8M Views
+83,2020,Tiger King,True Crime Doc,USA,USA,7.5,330,S1,2020-03-20,Eric Goode,Joe Exotic,64M Views
+84,2020,Money Heist,Heist / Crime,Spain,Other countries,8.2,400,P4,2020-04-03,Álex Pina,Álvaro Morte,619M Hours (P4)
+85,2020,Emily in Paris,Rom-Com,USA/France,Other countries,6.9,300,S1,2020-10-02,Darren Star,Lily Collins,58M Views
+86,2020,Outer Banks,Teen Adventure,USA,USA,7.5,500,S1,2020-04-15,Josh Pate,"Chase Stokes, Madelyn Cline",45M Views
+87,2020,Love Is Blind,Dating Reality,USA,USA,6.2,600,S1,2020-02-13,Chris Coelen,Nick Lachey,18.8M Points
+88,2020,Never Have I Ever,Coming-of-age,USA,USA,7.8,300,S1,2020-04-27,Mindy Kaling,Maitreyi Ramakrishnan,40M Views
+89,2020,Ratched,Psych Thriller,USA,USA,7.3,480,S1,2020-09-18,Ryan Murphy,Sarah Paulson,48M Views
+90,2020,Alice in Borderland,Survival Thriller,Japan,Other countries,7.7,400,S1,2020-12-10,Shinsuke Sato,Kento Yamazaki,46.6M Views
+91,2020,The Umbrella Academy,Superhero Action,USA,USA,7.9,500,S2,2020-07-31,Steve Blackman,Elliot Page,43M Views (S2)
+92,2020,Locke & Key,Fantasy / Horror,USA,USA,7.3,500,S1,2020-02-07,Carlton Cuse,Darby Stanchfield,5.9M Points
+93,2020,Space Force,Workplace Comedy,USA,USA,6.7,300,S1,2020-05-29,Greg Daniels,Steve Carell,40M Views
+94,2020,Cocomelon,Kids / Animation,USA,USA,4.3,180,S1,2020-06-01,Jay Jeon,Animation,61.4M Points
+95,2020,The Crown,Biography / History,UK,Other countries,8.6,550,S4,2020-11-15,Peter Morgan,"Olivia Colman, Gillian Anderson",16.2B Minutes
+96,2020,Ozark,Crime Drama,USA,USA,8.5,600,S3,2020-03-27,Bill Dubuque,"Jason Bateman, Laura Linney",18B Minutes (S3)
+97,2020,Sex Education,Coming-of-age,UK,Other countries,8.3,400,S2,2020-01-17,Laurie Nunn,Asa Butterfield,35M Views (S2)
+98,2020,Sweet Magnolias,Romance / Drama,USA,USA,7.3,500,S1,2020-05-19,Sheryl J. Anderson,JoAnna Garcia Swisher,6.0M Points
+99,2020,Unorthodox,Drama,Germany,Other countries,8.0,213,4 Eps,2020-03-26,Anna Winger,Shira Haas,52M Views
+100,2020,Schitt's Creek,Sitcom,Canada,Other countries,8.5,320,S6,2020-05-14,Dan Levy,"Eugene Levy, Catherine O'Hara",15B Minutes (S6)
+101,2021,Squid Game,Survival Drama,South Korea,Other countries,8.0,485,S1,2021-09-17,Hwang Dong-hyuk,"Lee Jung-jae, Jung Ho-yeon",265.2M Views
+102,2021,Lupin,Mystery Thriller,France,Other countries,7.5,225,P1,2021-01-08,George Kay,Omar Sy,76M Views (P1)
+103,2021,Maid,Drama,USA,USA,8.3,544,10 Eps,2021-10-01,Molly Smith Metzler,Margaret Qualley,67M Views
+104,2021,Sex/Life,Drama / Romance,USA,USA,5.5,400,S1,2021-06-25,Stacy Rukeyser,"Sarah Shahi, Mike Vogel",67M Views
+105,2021,Money Heist,Heist / Crime,Spain,Other countries,8.2,450,P5,2021-09-03,Álex Pina,Álvaro Morte,792M Hours (P5)
+106,2021,Sweet Tooth,Fantasy Drama,USA,USA,7.7,400,S1,2021-06-04,Jim Mickle,Christian Convery,60M Views
+107,2021,Ginny & Georgia,Coming-of-age,USA,USA,7.5,587,S1,2021-02-24,Sarah Lampert,Brianne Howey,118.2M Views (S1)
+108,2021,Fate: The Winx Saga,Teen Fantasy,UK/Italy,Other countries,6.8,300,S1,2021-01-22,Brian Young,Abigail Cowen,57M Views
+109,2021,Shadow and Bone,Fantasy Drama,USA,USA,7.5,400,S1,2021-04-23,Eric Heisserer,"Jessie Mei Li, Ben Barnes",55M Views
+110,2021,Sex Education,Coming-of-age,UK,Other countries,8.3,450,S3,2021-09-17,Laurie Nunn,Asa Butterfield,55M Views (S3)
+111,2021,Arcane,Animation / Action,USA/France,Other countries,9.0,360,S1,2021-11-06,Christian Linke,Hailee Steinfeld,120M Hours
+112,2021,Clickbait,Mystery Thriller,Australia/USA,Other countries,7.2,353,8 Eps,2021-08-25,Tony Ayres,Adrian Grenier,52M Views
+113,2021,Midnight Mass,Supernatural Horror,USA,USA,7.7,440,7 Eps,2021-09-24,Mike Flanagan,"Zach Gilford, Hamish Linklater",12.1M Views
+114,2021,Hellbound,Supernatural Thriller,South Korea,Other countries,6.6,300,S1,2021-11-19,Yeon Sang-ho,Yoo Ah-in,142M Hours
+115,2021,My Name,Crime Thriller,South Korea,Other countries,7.8,400,1 Season,2021-10-15,Kim Jin-min,Han So-hee,3.1M Points
+116,2021,D.P.,Military Drama,South Korea,Other countries,8.2,300,S1,2021-08-27,Han Jun-hee,Jung Hae-in,3.2M Points
+117,2021,The Serpent,True Crime Drama,UK,Other countries,7.6,464,8 Eps,2021-01-01,Richard Warlow,"Tahar Rahim, Jenna Coleman",31M Views
+118,2021,Behind Her Eyes,Psych Thriller,UK,Other countries,7.2,300,6 Eps,2021-02-17,Steve Lightfoot,"Simona Brown, Eve Hewson",38M Views
+119,2021,Cowboy Bebop,Sci-Fi / Western,USA,USA,6.7,500,S1,2021-11-19,Christopher Yost,John Cho,25M Views
+120,2021,Archive 81,Horror / Mystery,USA,USA,7.3,400,S1,2022-01-14,Rebecca Sonnenshine,Mamoudou Athie,"7,967 Points"
+121,2022,Wednesday,Supernatural Mystery,USA,USA,8.1,409,S1,2022-11-23,Tim Burton,Jenna Ortega,252.1M Views
+122,2022,Stranger Things 4,Sci-Fi / Horror,USA,USA,8.7,784,9 Eps,2022-05-27,The Duffer Brothers,Millie Bobby Brown,140.7M Views
+123,2022,DAHMER,True Crime / Drama,USA,USA,7.9,535,10 Eps,2022-09-21,Ryan Murphy,Evan Peters,115.6M Views
+124,2022,All of Us Are Dead,Zombie Horror,South Korea,Other countries,7.5,709,S1,2022-01-28,Lee JQ,Park Ji-hu,679M Hours
+125,2022,Inventing Anna,True Crime Drama,USA,USA,6.8,602,9 Eps,2022-02-11,Shonda Rhimes,Julia Garner,511M Hours
+126,2022,Ozark,Crime Drama,USA,USA,8.5,600,S4,2022-01-21,Bill Dubuque,Jason Bateman,491M Hours (S4)
+127,2022,Bridgerton 2,Period Romance,USA,USA,7.4,510,8 Eps,2022-03-25,Shonda Rhimes,"Jonathan Bailey, Simone Ashley",656M Hours
+128,2022,The Sandman,Fantasy Drama,USA/UK,Other countries,7.7,574,S1,2022-08-05,Neil Gaiman,Tom Sturridge,396M Hours
+129,2022,Extraordinary Attorney Woo,Legal Drama,South Korea,Other countries,8.6,1120,S1,2022-06-29,Yoo In-shik,Park Eun-bin,402M Hours
+130,2022,Manifest,Supernatural Mystery,USA,USA,7.1,500,S4,2022-11-04,Jeff Rake,Melissa Roxburgh,"53,337 Points"
+131,2022,The Watcher,Mystery / Thriller,USA,USA,6.5,342,S1,2022-10-13,Ryan Murphy,Naomi Watts,79.6M Views
+132,2022,Heartstopper,Teen Romance,UK,Other countries,8.6,240,S1,2022-04-22,Alice Oseman,"Kit Connor, Joe Locke",5M Views
+133,2022,1899,Sci-Fi / Mystery,Germany,Other countries,7.3,400,S1,2022-11-17,Baran bo Odar,Emily Beecham,245M Hours
+134,2022,Cabinet of Curiosities,Horror Anthology,USA,USA,7.0,400,1 Season,2022-10-25,G. del Toro,Anthology,"6,322 Points"
+135,2022,The Empress,Period Drama,Germany,Other countries,7.8,360,S1,2022-09-29,Katharina Eyssen,Devrim Lingnau,"10,181 Points"
+136,2022,Shuroop (Queen's Umbrella),Historical Drama,South Korea,Other countries,8.5,960,1 Season,2022-10-15,Kim Hyung-sik,Kim Hye-soo,"6,226 Points"
+137,2022,Little Women,Mystery / Drama,South Korea,Other countries,8.1,720,1 Season,2022-09-03,Kim Hee-won,Kim Go-eun,"9,596 Points"
+138,2022,Alchemy of Souls,Fantasy Romance,South Korea,Other countries,8.7,1800,2 Parts,2022-06-18,Park Joon-hwa,Lee Jae-wook,12.4M Points
+139,2022,The Recruit,Spy Adventure,USA,USA,7.5,400,S1,2022-12-16,Alexi Hawley,Noah Centineo,"7,823 Points"
+140,2022,Devil in Ohio,Horror / Mystery,USA,USA,5.9,360,8 Eps,2022-09-02,Daria Polatin,Emily Deschanel,"7,847 Points"
+141,2023,The Night Agent,Action Thriller,USA,USA,7.5,491,S1,2023-03-23,Shawn Ryan,Gabriel Basso,99.2M Views
+142,2023,One Piece,Action Adventure,USA/Japan,Other countries,8.3,451,S1,2023-08-31,Matt Owens,Iñaki Godoy,71.6M Views
+143,2023,Queen Charlotte,Period Drama / Rom,USA,USA,7.4,389,6 Eps,2023-05-04,Shonda Rhimes,India Amarteifio,77.6M Views
+144,2023,The Glory,Revenge Thriller,South Korea,Other countries,8.1,856,P1/2,2022-12-30,Kim Eun-sook,Song Hye-kyo,43.7M Views
+145,2023,The Diplomat,Political Drama,USA,USA,8.0,400,S1,2023-04-20,Deborah Cahn,Keri Russell,52.1M Views
+146,2023,Ginny & Georgia 2,Coming-of-age,USA,USA,7.5,587,S2,2023-01-05,Sarah Lampert,Brianne Howey,68M Views
+147,2023,You 4,Psych Thriller,USA,USA,7.7,497,S4,2023-02-09,Sera Gamble,Penn Badgley,53.2M Views
+148,2023,Outer Banks 3,Teen Adventure,USA,USA,7.5,533,S3,2023-02-23,Josh Pate,Chase Stokes,45.3M Views
+149,2023,Beckham,Sports Doc,UK,Other countries,8.1,288,4 Eps,2023-10-04,Fisher Stevens,David Beckham,43.9M Views
+150,2023,Dear Child,Crime / Thriller,Germany,Other countries,7.3,288,6 Eps,2023-09-07,Isabel Kleefeld,Kim Riedle,50.9M Views
+151,2023,Berlin,Heist / Crime,Spain,Other countries,7.0,424,S1,2023-12-29,Álex Pina,Pedro Alonso,56.7M Views
+152,2023,Bodies,Sci-Fi / Crime,UK,Other countries,7.3,480,8 Eps,2023-10-19,Paul Tomalin,Stephen Graham,15.3M Views
+153,2023,Blue Eye Samurai,Animation / Action,USA,USA,8.7,360,S1,2023-11-03,Michael Green,Maya Erskine,15M Views
+154,2023,Beef,Dark Comedy / Drama,USA,USA,8.0,346,S1,2023-04-06,Lee Sung Jin,"Steven Yeun, Ali Wong",15.5M Views
+155,2023,Love Is Blind 4,Dating Reality,USA,USA,6.2,600,S4,2023-03-24,Chris Coelen,Reality,21M Views
+156,2023,Black Mirror 6,Sci-Fi Anthology,UK,Other countries,8.7,300,5 Eps,2023-06-15,Charlie Brooker,Aaron Paul,31M Views
+157,2023,Fake Profile,Mystery / Drama,Colombia,Other countries,5.6,450,S1,2023-05-31,Pablo Illanes,Carolina Miranda,20M Views
+158,2023,My Demon,Fantasy Romance,South Korea,Other countries,7.7,1055,S1,2023-11-24,Choi Ah-il,Kim Yoo-jung,17.7M Views
+159,2023,Arnold,Documentary,USA,USA,8.1,180,3 Eps,2023-06-07,Lesley Chilcott,A. Schwarzenegger,12.1M Views
+160,2023,Cunk on Earth,Mockumentary,UK,Other countries,8.1,150,5 Eps,2023-01-31,Charlie Brooker,Diane Morgan,11.2M Views
+161,2024,Fool Me Once,Crime / Mystery,UK,Other countries,6.8,385,8 Eps,2024-01-01,Danny Brocklehurst,Michelle Keegan,107.5M Views
+162,2024,Baby Reindeer,Dark Comedy / Drama,UK,Other countries,7.8,238,7 Eps,2024-04-11,Richard Gadd,Richard Gadd,87.6M Views
+163,2024,Squid Game 2,Survival Drama,South Korea,Other countries,8.0,430,S2,2024-12-26,Hwang Dong-hyuk,Lee Jung-jae,192.6M Views
+164,2024,Bridgerton 3,Period Romance,USA,USA,7.4,479,S3,2024-05-16,Jess Brownell,Nicola Coughlan,106M Views
+165,2024,The Gentlemen,Crime Comedy,UK/USA,Other countries,8.1,401,S1,2024-03-07,Guy Ritchie,Theo James,75.9M Views
+166,2024,Avatar: Airbender,Fantasy / Action,USA,USA,7.2,435,S1,2024-02-22,Albert Kim,Gordon Cormier,71.1M Views
+167,2024,Griselda,Biography / Crime,USA,USA,7.2,332,6 Eps,2024-01-25,Doug Miro,Sofía Vergara,69.2M Views
+168,2024,3 Body Problem,Science Fiction,USA/UK,Other countries,7.5,444,S1,2024-03-21,"D. Benioff, D.B. Weiss",Jovan Adepo,52.4M Views
+169,2024,The Perfect Couple,Crime / Mystery,USA,USA,6.5,306,6 Eps,2024-09-05,Susanne Bier,Nicole Kidman,75.1M Views
+170,2024,One Day,Romance / Drama,UK,Other countries,8.1,400,14 Eps,2024-02-08,Nicole Taylor,Ambika Mod,39.4M Views
+171,2024,Berlin,Heist / Crime,Spain,Other countries,7.0,424,S1,2023-12-29,Álex Pina,Pedro Alonso,48.5M Views
+172,2024,The Asunta Case,True Crime Drama,Spain,Other countries,6.9,325,6 Eps,2024-04-26,Ramón Campos,Candela Peña,30.7M Views
+173,2024,Under Paris,Action Horror,France,Other countries,5.2,104,Webfilm,2024-06-05,Xavier Gens,Bérénice Bejo,84.7M Views
+174,2024,La Palma,Disaster Drama,Norway,Other countries,6.5,184,1 Season,2024-12-12,Kasper Barfoed,Ane Dahl Torp,31.4M Views
+175,2024,Raising Voices,Teen Drama,Spain,Other countries,7.2,363,8 Eps,2024-05-31,José Manuel Lorenzo,Nicole Wallace,25.4M Views
+176,2024,Parasyte: The Grey,Sci-Fi / Horror,South Korea,Other countries,6.9,300,6 Eps,2024-04-05,Yeon Sang-ho,Jeon So-nee,25.4M Views
+177,2024,Queen of Tears,Romance Drama,South Korea,Other countries,8.2,1402,16 Eps,2024-03-09,Park Ji-eun,Kim Soo-hyun,29.2M Views
+178,2024,Vikings: Valhalla 3,Historical Drama,USA,USA,7.3,400,S3,2024-07-11,Jeb Stuart,Sam Corlett,20M Views
+179,2024,The Brothers Sun,Action / Comedy,USA,USA,7.6,440,S1,2024-01-04,Byron Wu,Michelle Yeoh,23.9M Views
+180,2024,Furies,Action / Crime,France,Other countries,6.3,360,S1,2024-03-01,Jean-Yves Arnaud,Lina El Arabi,23.3M Views
+181,2025,Adolescence,Crime Drama,UK,Other countries,8.8,230,1 Season,2025-03-13,Philip Barantini,Owen Cooper,142.6M Views
+182,2025,Squid Game 3,Survival Drama,South Korea,Other countries,8.0,368,S3,2025-06-27,Hwang Dong-hyuk,Lee Jung-jae,145.8M Views
+183,2025,Stranger Things 5,Sci-Fi / Horror,USA,USA,8.7,624,S5,2025-11-26,The Duffer Brothers,Millie B. Brown,133.8M Views
+184,2025,Wednesday 2,Supernatural Mystery,USA,USA,8.1,467,S2,2025-08-06,Tim Burton,Jenna Ortega,124M Views
+185,2025,KPop Demon Hunters,Musical Fantasy,South Korea,Other countries,7.5,400,Webseries,2025-06-20,"Maggie Kang, Chris Appelhans",Animation/Music,482M Views
+186,2025,Zero Day,Political Thriller,USA,USA,7.6,309,6 Eps,2025-01-01,Lesli Linka Glatter,Robert De Niro,61.3M Views
+187,2025,Missing You,Crime Drama,UK,Other countries,7.1,226,1 Season,2025-01-01,Carlton Cuse,Rosalind Eleazar,58M Views
+188,2025,UNTAMED,Crime Thriller,USA,USA,7.8,300,S1,2025-07-17,Mark L. Smith,Eric Bana,93M Views
+189,2025,A House of Dynamite,Drama,USA,USA,7.2,400,S1,2025-08-20,Kathryn Bigelow,Idris Elba,76M Views
+190,2025,The Great Flood,Science Fiction,South Korea,Other countries,6.8,450,1 Season,2025-01-01,Kim Byung-woo,Kim Da-mi,66M Views
+191,2025,Ms. Rachel,Kids / Family,USA,USA,8.5,300,S1/2,2025-01-01,Rachel Griffin,Rachel Griffin,73M Views
+192,2025,Gabby's Dollhouse,Kids / Family,USA,USA,7.1,1000,All Seasons,2025-07-01,Traci Paige Johnson,Laila Lockhart,108M Views
+193,2025,When Life Tangerines,Period Drama,South Korea,Other countries,8.4,995,1 Season,2025-01-01,Kim Won-seok,"IU, Park Bo-gum",34.8M Views
+194,2025,Trauma Code: Heroes,Medical Drama,South Korea,Other countries,8.0,416,S1,2025-01-01,Lee Chi-hyung,Ju Ji-hoon,34.1M Views
+195,2025,Zero Day,Political Thriller,USA,USA,7.6,300,6 Eps,2025-01-01,Lesli Linka Glatter,Robert De Niro,61M Views
+196,2025,The Åre Murders,Crime Drama,Sweden,Other countries,7.3,218,S1,2025-03-01,"Joakim Eliasson,Alain Darborg.",Carla Sehn,32.6M Views
+197,2025,Secrets We Keep,Crime Drama,Denmark,Other countries,7.5,224,1 Season,2025-02-15,Per Fly,Marie Bach Hansen,33.8M Views
+198,2025,The Gardener,Crime Drama,Spain,Other countries,7.2,280,1 Season,2025-01-01,"Mikel Rueda, Rafa Montesinos.",Álvaro Rico,33.5M Views
+199,2025,Running Point,Comedy,USA,USA,6.7,304,S1,2025-03-15,Mindy Kaling,Kate Hudson,41.3M Views
+200,2025,The Four Seasons,Comedy,USA,USA,6.9,258,S1,2025-04-01,Erika Dunton,Colman Domingo,39.4M Views

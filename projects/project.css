@@ -63,6 +63,7 @@ html { scroll-behavior: smooth; scroll-padding-top: 88px; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 32px; }
 .chip { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.13); background: rgba(255, 255, 255, 0.06); font-size: 0.82rem; font-weight: 500; color: #cb9873; }
 .cs-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 821px) { .cs-actions { gap: 8px; } .cs-actions .btn { padding: 0 15px; font-size: 0.9rem; } }
 .btn { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; border-radius: 999px; font-weight: 600; font-size: 0.93rem; border: 1px solid var(--line); transition: transform 160ms var(--ease), background-color 160ms ease, border-color 160ms ease, box-shadow 160ms ease; }
 .btn:active { transform: scale(0.97); }
 .btn .arrow { display: inline-block; transition: transform 220ms var(--ease); }

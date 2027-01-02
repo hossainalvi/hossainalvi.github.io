@@ -1,0 +1,6 @@
+The Data Lab was designed and built by Hossain Alvi. It uses these open-source tools:
+
+Pyodide 0.29 (Mozilla Public License 2.0), https://pyodide.org
+sql.js 1.13 (MIT License) with SQLite (public domain), https://sql.js.org
+pandas, NumPy, SciPy and scikit-learn (BSD 3-Clause), Matplotlib (Matplotlib License)
+Inter, Space Grotesk and JetBrains Mono fonts (SIL Open Font License 1.1)

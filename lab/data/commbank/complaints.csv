@@ -1,0 +1,468 @@
+complaint_id,date,sub_product,issue,request_type,state,postcode,response,on_time,disputed,status
+CBA-000001,2011-08-26,Owner-occupier home loan,Poor customer service,Referral,SA,5290,Closed with explanation,Yes,No,Closed
+CBA-000002,2011-12-07,Term deposit,Problem with a transaction,Phone,QLD,4551,Closed with explanation,Yes,No,Closed
+CBA-000003,2012-02-11,Platinum credit card,Poor customer service,Fax,NSW,2170,Closed with explanation,No,No,Closed
+CBA-000004,2012-02-16,Car loan,Delayed processing,Referral,VIC,3150,Closed with non-monetary relief,Yes,No,Closed
+CBA-000005,2012-02-17,Insurance,Poor customer service,Phone,WA,6210,Closed with explanation,Yes,No,Closed
+CBA-000006,2012-02-26,Personal loan,Fraud or unauthorised transaction,Web,NSW,2250,Closed without relief,No,No,Closed
+CBA-000007,2012-02-29,Foreign currency,Interest rate not as advertised,Referral,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000008,2012-03-04,International transfer,Account closed without notice,Referral,WA,6100,Closed without relief,Yes,Yes,Closed
+CBA-000009,2012-03-07,Term deposit,Problem with a transaction,Referral,QLD,4101,Closed with explanation,Yes,Yes,Closed
+CBA-000010,2012-03-08,Foreign currency,Difficulty contacting the bank,Referral,VIC,3550,Closed with explanation,Yes,No,Closed
+CBA-000011,2012-03-13,Overdraft,Difficulty contacting the bank,Referral,QLD,4101,Closed with monetary relief,Yes,No,Closed
+CBA-000012,2012-03-23,Foreign currency,Account closed without notice,Web,VIC,3350,Closed with explanation,Yes,No,Closed
+CBA-000013,2012-03-28,Debit card,Dispute not resolved,Phone,NT,0810,Closed with explanation,Yes,Yes,Closed
+CBA-000014,2012-05-05,Line of credit,Incorrect fees or charges,Postal mail,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000015,2012-05-10,Store credit card,Incorrect fees or charges,Referral,VIC,3150,Closed with explanation,Yes,No,Closed
+CBA-000016,2012-05-12,Car loan,Problem with a transaction,Web,WA,6210,In progress,Yes,No,In progress
+CBA-000017,2012-05-14,Platinum credit card,Problem with a transaction,Referral,NSW,2250,Closed without relief,Yes,No,Closed
+CBA-000018,2012-05-16,Superannuation,Incorrect fees or charges,Referral,TAS,7320,Closed with explanation,Yes,No,Closed
+CBA-000019,2012-05-19,Car loan,Interest rate not as advertised,Web,WA,6210,Closed with explanation,Yes,No,Closed
+CBA-000020,2012-05-21,Savings account,Fraud or unauthorised transaction,Phone,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000021,2012-05-22,Low rate credit card,Interest rate not as advertised,Web,SA,5290,Closed without relief,Yes,No,Closed
+CBA-000022,2012-05-31,Car loan,Difficulty contacting the bank,Web,QLD,4207,Closed with explanation,No,No,Closed
+CBA-000023,2012-06-06,Platinum credit card,Delayed processing,Referral,NSW,2170,Closed with explanation,Yes,No,Closed
+CBA-000024,2012-06-16,Line of credit,Problem with a transaction,Referral,NSW,2170,Closed with monetary relief,Yes,No,Closed
+CBA-000025,2012-07-05,Online banking,Account closed without notice,Referral,NSW,2170,Closed without relief,Yes,No,Closed
+CBA-000026,2012-07-09,Youth account,Dispute not resolved,Referral,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000027,2012-07-31,Low rate credit card,Problem with a transaction,Web,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000028,2012-08-30,Platinum credit card,Difficulty contacting the bank,Web,QLD,4551,Closed with explanation,Yes,No,Closed
+CBA-000029,2012-09-08,Platinum credit card,Incorrect fees or charges,Web,QLD,4101,Closed with explanation,No,Yes,Closed
+CBA-000030,2012-09-18,Platinum credit card,Statement error,Web,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000031,2012-09-25,Line of credit,Account closed without notice,Web,QLD,4207,Closed with explanation,Yes,No,Closed
+CBA-000032,2012-10-01,Low rate credit card,Dispute not resolved,Web,VIC,3020,Closed with non-monetary relief,Yes,No,Closed
+CBA-000033,2012-10-11,Savings account,Problem with a transaction,Referral,VIC,3150,Closed without relief,Yes,Yes,Closed
+CBA-000034,2012-10-23,Platinum credit card,Dispute not resolved,Web,NSW,2170,Closed with monetary relief,Yes,No,Closed
+CBA-000035,2012-10-27,Direct debit,Problem with a transaction,Referral,NSW,2170,In progress,Yes,No,In progress
+CBA-000036,2012-10-29,Store credit card,Account closed without notice,Referral,QLD,4870,Closed with explanation,No,No,Closed
+CBA-000037,2012-10-31,Debit card,Poor customer service,Web,VIC,3121,Closed with explanation,Yes,Yes,Closed
+CBA-000038,2012-11-08,Insurance,Problem with a transaction,Referral,NSW,2170,Closed with explanation,Yes,No,Closed
+CBA-000039,2012-11-10,Low rate credit card,Account closed without notice,Referral,NSW,2250,Closed with explanation,Yes,No,Closed
+CBA-000040,2012-11-24,Personal loan,Account closed without notice,Web,WA,6210,Closed with explanation,Yes,No,Closed
+CBA-000041,2012-12-05,Insurance,Difficulty contacting the bank,Referral,NSW,2150,Closed with explanation,Yes,No,Closed
+CBA-000042,2012-12-07,Online banking,Incorrect fees or charges,Referral,VIC,3121,Closed with non-monetary relief,Yes,No,Closed
+CBA-000043,2012-12-12,Term deposit,Dispute not resolved,Postal mail,VIC,3350,Closed with explanation,Yes,No,Closed
+CBA-000044,2012-12-14,Investment home loan,Delayed processing,Web,QLD,4350,Closed with explanation,Yes,No,Closed
+CBA-000045,2012-12-27,Overdraft,Account closed without notice,Phone,VIC,3000,In progress,Yes,No,In progress
+CBA-000046,2013-01-22,Rewards credit card,Interest rate not as advertised,Web,ACT,2600,Closed with explanation,Yes,No,Closed
+CBA-000047,2013-01-22,Everyday transaction account,Dispute not resolved,Web,NSW,2600,Closed without relief,Yes,Yes,Closed
+CBA-000048,2013-02-03,Overdraft,Dispute not resolved,Web,SA,5041,Closed with explanation,Yes,No,Closed
+CBA-000049,2013-02-13,Term deposit,Statement error,Referral,VIC,3000,Closed with monetary relief,Yes,No,Closed
+CBA-000050,2013-02-16,Platinum credit card,Interest rate not as advertised,Postal mail,NSW,2250,Closed with explanation,Yes,No,Closed
+CBA-000051,2013-02-24,Savings account,Interest rate not as advertised,Phone,WA,6017,Closed with explanation,Yes,No,Closed
+CBA-000052,2013-03-05,Youth account,Interest rate not as advertised,Fax,SA,5041,Closed with explanation,Yes,No,Closed
+CBA-000053,2013-03-12,Savings account,Interest rate not as advertised,Web,TAS,7000,Closed with monetary relief,Yes,No,Closed
+CBA-000054,2013-03-13,Personal loan,Problem with a transaction,Web,NT,0800,Closed without relief,Yes,No,Closed
+CBA-000055,2013-03-15,Fixed rate home loan,Delayed processing,Postal mail,WA,6017,Closed with explanation,Yes,Yes,Closed
+CBA-000056,2013-04-09,Investment home loan,Difficulty contacting the bank,Referral,NSW,2010,Closed with non-monetary relief,Yes,No,Closed
+CBA-000057,2013-04-15,Line of credit,Poor customer service,Web,NSW,2150,Closed with explanation,Yes,No,Closed
+CBA-000058,2013-05-07,Low rate credit card,Incorrect fees or charges,Postal mail,VIC,3000,Closed with monetary relief,Yes,No,Closed
+CBA-000059,2013-05-08,Direct debit,Interest rate not as advertised,Postal mail,QLD,4870,Closed with explanation,Yes,Yes,Closed
+CBA-000060,2013-05-12,Overdraft,Delayed processing,Referral,NSW,2170,Closed without relief,No,No,Closed
+CBA-000061,2013-05-14,Personal loan,Dispute not resolved,Web,NSW,2170,Closed with monetary relief,Yes,Yes,Closed
+CBA-000062,2013-05-17,Superannuation,Incorrect fees or charges,Referral,NSW,2600,Closed with monetary relief,No,No,Closed
+CBA-000063,2013-05-19,Youth account,Account closed without notice,Web,QLD,4350,Closed without relief,Yes,Yes,Closed
+CBA-000064,2013-05-25,Store credit card,Incorrect fees or charges,Referral,NSW,2150,Closed without relief,Yes,No,Closed
+CBA-000065,2013-05-29,Youth account,Statement error,Phone,VIC,3020,Closed with monetary relief,Yes,No,Closed
+CBA-000066,2013-06-09,Superannuation,Problem with a transaction,Referral,NSW,2170,Closed with non-monetary relief,Yes,No,Closed
+CBA-000067,2013-06-16,Line of credit,Dispute not resolved,Referral,VIC,3020,Closed with monetary relief,Yes,No,Closed
+CBA-000068,2013-07-13,Youth account,Poor customer service,Referral,NSW,2500,Closed without relief,Yes,No,Closed
+CBA-000069,2013-08-10,International transfer,Statement error,Referral,VIC,3121,In progress,Yes,Yes,In progress
+CBA-000070,2013-08-17,Savings account,Difficulty contacting the bank,Referral,QLD,4101,Closed with explanation,Yes,No,Closed
+CBA-000071,2013-08-20,Superannuation,Delayed processing,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000072,2013-08-21,Savings account,Incorrect fees or charges,Web,WA,6100,Closed with explanation,No,No,Closed
+CBA-000073,2013-09-16,Rewards credit card,Delayed processing,Referral,VIC,3550,Closed with explanation,Yes,No,Closed
+CBA-000074,2013-09-23,Rewards credit card,Dispute not resolved,Web,NT,0800,In progress,Yes,No,In progress
+CBA-000075,2013-09-25,Insurance,Problem with a transaction,Web,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000076,2013-10-13,Foreign currency,Delayed processing,Web,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000077,2013-10-13,Foreign currency,Delayed processing,Web,NSW,2150,Closed with explanation,Yes,Yes,Closed
+CBA-000078,2013-10-16,Fixed rate home loan,Account closed without notice,Web,NSW,2170,Closed with explanation,No,No,Closed
+CBA-000079,2013-10-23,Term deposit,Incorrect fees or charges,Web,QLD,4870,Closed with explanation,No,No,Closed
+CBA-000080,2013-11-16,Superannuation,Dispute not resolved,Phone,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000081,2013-11-17,Everyday transaction account,Difficulty contacting the bank,Web,VIC,3350,Closed with non-monetary relief,Yes,No,Closed
+CBA-000082,2013-11-24,Store credit card,Poor customer service,Referral,QLD,4000,Closed with explanation,Yes,No,Closed
+CBA-000083,2013-11-26,Investment home loan,Fraud or unauthorised transaction,Referral,QLD,4350,Closed with explanation,Yes,No,Closed
+CBA-000084,2013-12-12,Foreign currency,Incorrect fees or charges,Phone,NSW,2500,Closed without relief,Yes,No,Closed
+CBA-000085,2013-12-16,Online banking,Poor customer service,Web,VIC,3121,Closed with explanation,Yes,No,Closed
+CBA-000086,2013-12-18,Term deposit,Delayed processing,Phone,VIC,3000,Closed without relief,Yes,No,Closed
+CBA-000087,2013-12-25,Direct debit,Poor customer service,Web,QLD,4101,Closed with explanation,Yes,No,Closed
+CBA-000088,2013-12-28,Car loan,Poor customer service,Web,TAS,7000,Closed without relief,Yes,No,Closed
+CBA-000089,2014-01-13,Rewards credit card,Incorrect fees or charges,Postal mail,NSW,2150,Closed with explanation,Yes,No,Closed
+CBA-000090,2014-01-15,Owner-occupier home loan,Account closed without notice,Referral,WA,6430,Closed with monetary relief,Yes,No,Closed
+CBA-000091,2014-01-29,Youth account,Account closed without notice,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000092,2014-02-09,International transfer,Account closed without notice,Web,NSW,2150,Closed with non-monetary relief,Yes,No,Closed
+CBA-000093,2014-02-16,ATM access,Poor customer service,Postal mail,QLD,4000,Closed with non-monetary relief,No,No,Closed
+CBA-000094,2014-02-17,Store credit card,Incorrect fees or charges,Postal mail,NSW,2600,In progress,Yes,Yes,In progress
+CBA-000095,2014-03-03,Insurance,Dispute not resolved,Web,WA,6000,Closed with explanation,Yes,No,Closed
+CBA-000096,2014-03-11,Platinum credit card,Interest rate not as advertised,Web,ACT,2601,Closed with non-monetary relief,Yes,No,Closed
+CBA-000097,2014-03-20,Store credit card,Problem with a transaction,Referral,SA,5290,Closed with non-monetary relief,Yes,No,Closed
+CBA-000098,2014-04-06,Fixed rate home loan,Delayed processing,Web,WA,6430,Closed without relief,Yes,No,Closed
+CBA-000099,2014-04-10,Low rate credit card,Difficulty contacting the bank,Web,VIC,3350,Closed with explanation,Yes,No,Closed
+CBA-000100,2014-04-12,Store credit card,Problem with a transaction,Referral,VIC,3350,Closed with explanation,Yes,No,Closed
+CBA-000101,2014-04-14,Foreign currency,Problem with a transaction,Web,NSW,2600,Closed with explanation,Yes,No,Closed
+CBA-000102,2014-04-17,Rewards credit card,Delayed processing,Web,QLD,4551,In progress,Yes,No,In progress
+CBA-000103,2014-04-20,Foreign currency,Delayed processing,Phone,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000104,2014-04-21,Overdraft,Poor customer service,Referral,WA,6100,Closed with explanation,Yes,No,Closed
+CBA-000105,2014-04-24,Rewards credit card,Account closed without notice,Web,NSW,2010,Closed with explanation,Yes,Yes,Closed
+CBA-000106,2014-04-30,Insurance,Delayed processing,Referral,NSW,2170,Closed with explanation,Yes,No,Closed
+CBA-000107,2014-05-22,Fixed rate home loan,Interest rate not as advertised,Web,NSW,2170,Closed with explanation,Yes,No,Closed
+CBA-000108,2014-06-04,Term deposit,Account closed without notice,Web,QLD,4207,Closed with explanation,Yes,No,Closed
+CBA-000109,2014-06-05,Debit card,Difficulty contacting the bank,Web,VIC,3550,Closed with explanation,No,No,Closed
+CBA-000110,2014-06-10,Direct debit,Difficulty contacting the bank,Referral,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000111,2014-06-12,Rewards credit card,Difficulty contacting the bank,Web,VIC,3121,Closed with non-monetary relief,Yes,No,Closed
+CBA-000112,2014-06-16,Investment home loan,Poor customer service,Web,QLD,4101,Closed without relief,No,No,Closed
+CBA-000113,2014-06-24,Platinum credit card,Difficulty contacting the bank,Web,VIC,3350,Closed with monetary relief,Yes,No,Closed
+CBA-000114,2014-07-05,Online banking,Problem with a transaction,Web,NSW,2250,Closed with monetary relief,Yes,No,Closed
+CBA-000115,2014-07-17,Online banking,Incorrect fees or charges,Web,NSW,2600,Closed with non-monetary relief,Yes,No,Closed
+CBA-000116,2014-07-19,Term deposit,Statement error,Web,QLD,4101,Closed with explanation,Yes,Yes,Closed
+CBA-000117,2014-07-27,Term deposit,Problem with a transaction,Web,SA,5000,Closed with non-monetary relief,Yes,No,Closed
+CBA-000118,2014-07-31,Youth account,Dispute not resolved,Web,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000119,2014-08-03,Rewards credit card,Fraud or unauthorised transaction,Referral,NSW,2010,Closed with non-monetary relief,Yes,No,Closed
+CBA-000120,2014-08-15,Line of credit,Statement error,Web,QLD,4207,Closed with explanation,Yes,No,Closed
+CBA-000121,2014-08-18,Everyday transaction account,Poor customer service,Referral,WA,6017,Closed without relief,Yes,No,Closed
+CBA-000122,2014-08-21,Store credit card,Account closed without notice,Web,WA,6430,Closed with explanation,Yes,Yes,Closed
+CBA-000123,2014-08-26,International transfer,Poor customer service,Web,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000124,2014-08-30,Overdraft,Poor customer service,Web,VIC,3020,Closed with non-monetary relief,Yes,No,Closed
+CBA-000125,2014-09-03,Line of credit,Poor customer service,Referral,VIC,3150,Closed with explanation,Yes,No,Closed
+CBA-000126,2014-09-15,Debit card,Problem with a transaction,Web,QLD,4551,Closed with monetary relief,Yes,No,Closed
+CBA-000127,2014-09-16,Rewards credit card,Difficulty contacting the bank,Web,WA,6000,Closed with monetary relief,Yes,No,Closed
+CBA-000128,2014-09-20,Term deposit,Interest rate not as advertised,Referral,NSW,2170,Closed without relief,Yes,No,Closed
+CBA-000129,2014-09-24,Overdraft,Fraud or unauthorised transaction,Phone,VIC,3000,Closed with non-monetary relief,Yes,Yes,Closed
+CBA-000130,2014-10-01,Rewards credit card,Problem with a transaction,Web,VIC,3550,Closed with explanation,Yes,No,Closed
+CBA-000131,2014-10-10,Fixed rate home loan,Difficulty contacting the bank,Phone,NSW,2250,Closed with monetary relief,Yes,No,Closed
+CBA-000132,2014-10-27,Low rate credit card,Problem with a transaction,Web,VIC,3550,In progress,Yes,No,In progress
+CBA-000133,2014-11-09,Insurance,Problem with a transaction,Web,VIC,3550,Closed with explanation,Yes,Yes,Closed
+CBA-000134,2014-11-19,Owner-occupier home loan,Problem with a transaction,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000135,2014-12-06,Store credit card,Difficulty contacting the bank,Web,VIC,3550,Closed with explanation,Yes,Yes,Closed
+CBA-000136,2014-12-11,Rewards credit card,Interest rate not as advertised,Phone,VIC,3121,Closed with monetary relief,No,No,Closed
+CBA-000137,2014-12-17,Rewards credit card,Dispute not resolved,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000138,2014-12-20,International transfer,Fraud or unauthorised transaction,Web,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000139,2014-12-22,Low rate credit card,Interest rate not as advertised,Referral,NSW,2600,Closed with monetary relief,Yes,No,Closed
+CBA-000140,2014-12-22,Personal loan,Interest rate not as advertised,Web,NSW,2150,In progress,Yes,No,In progress
+CBA-000141,2015-01-15,Fixed rate home loan,Dispute not resolved,Web,QLD,4350,Closed without relief,Yes,No,Closed
+CBA-000142,2015-01-26,Debit card,Dispute not resolved,Web,VIC,3121,Closed with non-monetary relief,Yes,No,Closed
+CBA-000143,2015-01-26,Direct debit,Incorrect fees or charges,Phone,NSW,2170,Closed with explanation,Yes,No,Closed
+CBA-000144,2015-01-30,Line of credit,Problem with a transaction,Web,VIC,3550,Closed without relief,Yes,No,Closed
+CBA-000145,2015-02-09,Everyday transaction account,Incorrect fees or charges,Referral,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000146,2015-02-12,Everyday transaction account,Difficulty contacting the bank,Phone,QLD,4101,Closed with monetary relief,Yes,No,Closed
+CBA-000147,2015-02-19,Rewards credit card,Interest rate not as advertised,Referral,WA,6000,Closed with non-monetary relief,Yes,Yes,Closed
+CBA-000148,2015-02-23,Online banking,Statement error,Referral,NSW,2000,Closed without relief,Yes,No,Closed
+CBA-000149,2015-03-14,Term deposit,Dispute not resolved,Referral,SA,5108,Closed with explanation,Yes,No,Closed
+CBA-000150,2015-03-22,International transfer,Interest rate not as advertised,Web,ACT,2600,Closed with explanation,Yes,No,Closed
+CBA-000151,2015-04-14,Personal loan,Incorrect fees or charges,Referral,QLD,4350,In progress,Yes,Yes,In progress
+CBA-000152,2015-04-25,Youth account,Interest rate not as advertised,Referral,NSW,2010,Closed without relief,No,No,Closed
+CBA-000153,2015-05-20,Debit card,Incorrect fees or charges,Web,QLD,4350,Closed with explanation,Yes,Yes,Closed
+CBA-000154,2015-05-23,Rewards credit card,Problem with a transaction,Web,VIC,3150,Closed with explanation,Yes,Yes,Closed
+CBA-000155,2015-05-24,Debit card,Problem with a transaction,Referral,VIC,3350,Closed with non-monetary relief,Yes,No,Closed
+CBA-000156,2015-06-02,Rewards credit card,Interest rate not as advertised,Fax,WA,6210,Closed with explanation,Yes,No,Closed
+CBA-000157,2015-06-16,Everyday transaction account,Delayed processing,Web,NSW,2500,In progress,Yes,Yes,In progress
+CBA-000158,2015-06-20,International transfer,Difficulty contacting the bank,Postal mail,WA,6000,Closed with explanation,Yes,No,Closed
+CBA-000159,2015-06-24,Direct debit,Dispute not resolved,Web,WA,6100,Closed with explanation,Yes,No,Closed
+CBA-000160,2015-06-25,Car loan,Incorrect fees or charges,Referral,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000161,2015-06-26,Term deposit,Fraud or unauthorised transaction,Phone,NSW,2150,Closed with monetary relief,Yes,No,Closed
+CBA-000162,2015-06-28,Car loan,Poor customer service,Web,VIC,3121,In progress,Yes,No,In progress
+CBA-000163,2015-07-07,Rewards credit card,Difficulty contacting the bank,Web,VIC,3350,In progress,Yes,No,In progress
+CBA-000164,2015-07-13,Savings account,Interest rate not as advertised,Web,NSW,2150,Closed with explanation,Yes,Yes,Closed
+CBA-000165,2015-07-27,Rewards credit card,Poor customer service,Web,NSW,2170,Closed with explanation,Yes,Yes,Closed
+CBA-000166,2015-08-07,Everyday transaction account,Statement error,Phone,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000167,2015-08-17,Superannuation,Fraud or unauthorised transaction,Postal mail,VIC,3350,Closed without relief,Yes,No,Closed
+CBA-000168,2015-08-21,Store credit card,Interest rate not as advertised,Phone,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000169,2015-08-27,Insurance,Delayed processing,Phone,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000170,2015-09-20,Owner-occupier home loan,Incorrect fees or charges,Web,SA,5108,Closed with explanation,Yes,Yes,Closed
+CBA-000171,2015-09-30,Investment home loan,Poor customer service,Referral,VIC,3000,Closed without relief,Yes,No,Closed
+CBA-000172,2015-09-30,Overdraft,Fraud or unauthorised transaction,Referral,QLD,4551,Closed with explanation,Yes,No,Closed
+CBA-000173,2015-10-17,Foreign currency,Account closed without notice,Fax,NSW,2500,In progress,Yes,Yes,In progress
+CBA-000174,2015-10-18,Platinum credit card,Fraud or unauthorised transaction,Referral,TAS,7000,In progress,Yes,Yes,In progress
+CBA-000175,2015-10-26,Store credit card,Problem with a transaction,Web,NSW,2150,Closed with explanation,No,No,Closed
+CBA-000176,2015-11-29,Fixed rate home loan,Delayed processing,Web,NSW,2250,Closed with explanation,Yes,No,Closed
+CBA-000177,2015-12-06,Investment home loan,Interest rate not as advertised,Web,SA,5108,Closed with explanation,Yes,No,Closed
+CBA-000178,2015-12-08,Personal loan,Difficulty contacting the bank,Referral,QLD,4000,Closed with monetary relief,Yes,No,Closed
+CBA-000179,2015-12-23,Insurance,Interest rate not as advertised,Web,VIC,3350,Closed with monetary relief,Yes,No,Closed
+CBA-000180,2015-12-25,Store credit card,Dispute not resolved,Web,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000181,2015-12-29,Fixed rate home loan,Difficulty contacting the bank,Web,VIC,3150,Closed without relief,Yes,No,Closed
+CBA-000182,2016-01-06,Owner-occupier home loan,Delayed processing,Fax,VIC,3350,Closed with explanation,Yes,No,Closed
+CBA-000183,2016-01-12,Overdraft,Problem with a transaction,Referral,ACT,2612,Closed with explanation,Yes,No,Closed
+CBA-000184,2016-02-01,Store credit card,Incorrect fees or charges,Referral,VIC,3550,Closed with explanation,No,No,Closed
+CBA-000185,2016-02-05,Insurance,Dispute not resolved,Phone,NT,0800,Closed with explanation,Yes,Yes,Closed
+CBA-000186,2016-02-10,Everyday transaction account,Difficulty contacting the bank,Postal mail,VIC,3150,Closed with monetary relief,Yes,No,Closed
+CBA-000187,2016-02-11,Rewards credit card,Problem with a transaction,Web,VIC,3121,Closed with non-monetary relief,Yes,No,Closed
+CBA-000188,2016-03-02,Youth account,Delayed processing,Web,WA,6430,Closed with monetary relief,Yes,No,Closed
+CBA-000189,2016-03-13,Foreign currency,Poor customer service,Web,NSW,2600,Closed with explanation,Yes,No,Closed
+CBA-000190,2016-03-19,Investment home loan,Difficulty contacting the bank,Referral,NSW,2250,Closed with monetary relief,No,No,Closed
+CBA-000191,2016-03-22,Platinum credit card,Delayed processing,Web,VIC,3550,Closed with explanation,Yes,Yes,Closed
+CBA-000192,2016-03-27,Superannuation,Problem with a transaction,Referral,WA,6017,Closed with explanation,Yes,No,Closed
+CBA-000193,2016-03-27,Personal loan,Incorrect fees or charges,Web,QLD,4101,In progress,Yes,Yes,In progress
+CBA-000194,2016-03-28,Investment home loan,Problem with a transaction,Postal mail,TAS,7010,Closed without relief,Yes,No,Closed
+CBA-000195,2016-04-09,Everyday transaction account,Difficulty contacting the bank,Fax,WA,6000,Closed with monetary relief,Yes,No,Closed
+CBA-000196,2016-04-20,Rewards credit card,Statement error,Web,QLD,4101,Closed with explanation,Yes,No,Closed
+CBA-000197,2016-05-05,Low rate credit card,Dispute not resolved,Referral,VIC,3020,Closed without relief,Yes,No,Closed
+CBA-000198,2016-05-14,Owner-occupier home loan,Problem with a transaction,Web,QLD,4101,Closed with explanation,Yes,Yes,Closed
+CBA-000199,2016-06-20,Low rate credit card,Poor customer service,Web,SA,5041,Closed with explanation,Yes,No,Closed
+CBA-000200,2016-06-24,ATM access,Poor customer service,Referral,NSW,2170,Closed without relief,Yes,No,Closed
+CBA-000201,2016-06-29,Car loan,Difficulty contacting the bank,Web,SA,5041,Closed with explanation,Yes,No,Closed
+CBA-000202,2016-07-03,Rewards credit card,Dispute not resolved,Web,NSW,2250,Closed with explanation,Yes,Yes,Closed
+CBA-000203,2016-07-08,Platinum credit card,Dispute not resolved,Web,SA,5108,Closed with explanation,Yes,No,Closed
+CBA-000204,2016-07-14,Foreign currency,Delayed processing,Phone,WA,6430,Closed without relief,Yes,Yes,Closed
+CBA-000205,2016-07-14,Investment home loan,Interest rate not as advertised,Web,QLD,4350,Closed with non-monetary relief,Yes,No,Closed
+CBA-000206,2016-07-25,Savings account,Poor customer service,Web,VIC,3550,Closed with monetary relief,Yes,Yes,Closed
+CBA-000207,2016-07-31,Fixed rate home loan,Problem with a transaction,Phone,NSW,2150,Closed with monetary relief,Yes,Yes,Closed
+CBA-000208,2016-08-06,Youth account,Interest rate not as advertised,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000209,2016-08-13,Overdraft,Interest rate not as advertised,Referral,QLD,4551,Closed with explanation,Yes,No,Closed
+CBA-000210,2016-08-16,Line of credit,Interest rate not as advertised,Phone,QLD,4000,Closed with monetary relief,Yes,Yes,Closed
+CBA-000211,2016-09-24,Line of credit,Account closed without notice,Web,QLD,4870,Closed without relief,Yes,No,Closed
+CBA-000212,2016-09-28,Low rate credit card,Dispute not resolved,Web,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000213,2016-10-01,Direct debit,Account closed without notice,Web,VIC,3350,Closed with explanation,Yes,No,Closed
+CBA-000214,2016-10-05,Overdraft,Interest rate not as advertised,Web,VIC,3000,Closed with non-monetary relief,Yes,No,Closed
+CBA-000215,2016-10-07,Store credit card,Incorrect fees or charges,Web,QLD,4101,Closed with explanation,Yes,No,Closed
+CBA-000216,2016-10-08,Overdraft,Delayed processing,Web,NSW,2170,Closed with non-monetary relief,Yes,No,Closed
+CBA-000217,2016-10-14,Online banking,Dispute not resolved,Fax,WA,6000,Closed with explanation,Yes,No,Closed
+CBA-000218,2016-10-24,Rewards credit card,Fraud or unauthorised transaction,Referral,SA,5290,Closed with explanation,Yes,No,Closed
+CBA-000219,2016-10-31,Store credit card,Delayed processing,Phone,QLD,4551,Closed without relief,Yes,No,Closed
+CBA-000220,2016-11-01,Youth account,Fraud or unauthorised transaction,Web,VIC,3020,Closed with explanation,Yes,Yes,Closed
+CBA-000221,2016-11-14,Foreign currency,Problem with a transaction,Web,WA,6210,Closed with monetary relief,Yes,No,Closed
+CBA-000222,2016-11-25,Fixed rate home loan,Poor customer service,Web,NSW,2170,In progress,Yes,Yes,In progress
+CBA-000223,2016-11-30,Foreign currency,Delayed processing,Web,WA,6100,Closed without relief,Yes,No,Closed
+CBA-000224,2016-12-02,Store credit card,Delayed processing,Web,QLD,4551,In progress,Yes,No,In progress
+CBA-000225,2016-12-17,Personal loan,Poor customer service,Referral,QLD,4551,Closed with non-monetary relief,Yes,No,Closed
+CBA-000226,2016-12-20,Car loan,Problem with a transaction,Web,VIC,3121,Closed with monetary relief,Yes,No,Closed
+CBA-000227,2017-01-02,Everyday transaction account,Statement error,Referral,NSW,2600,Closed with explanation,Yes,No,Closed
+CBA-000228,2017-01-17,Foreign currency,Difficulty contacting the bank,Web,VIC,3150,Closed with non-monetary relief,Yes,No,Closed
+CBA-000229,2017-01-17,Youth account,Incorrect fees or charges,Phone,VIC,3350,In progress,Yes,No,In progress
+CBA-000230,2017-01-18,Owner-occupier home loan,Fraud or unauthorised transaction,Web,QLD,4000,Closed with explanation,Yes,Yes,Closed
+CBA-000231,2017-01-23,Superannuation,Incorrect fees or charges,Web,QLD,4207,Closed with non-monetary relief,Yes,No,Closed
+CBA-000232,2017-01-25,Low rate credit card,Poor customer service,Phone,QLD,4207,Closed without relief,Yes,No,Closed
+CBA-000233,2017-01-28,Everyday transaction account,Problem with a transaction,Postal mail,TAS,7000,Closed with explanation,Yes,No,Closed
+CBA-000234,2017-02-16,ATM access,Incorrect fees or charges,Referral,VIC,3121,Closed with explanation,Yes,No,Closed
+CBA-000235,2017-02-16,Investment home loan,Fraud or unauthorised transaction,Web,SA,5041,Closed with explanation,Yes,Yes,Closed
+CBA-000236,2017-02-24,Youth account,Account closed without notice,Web,WA,6100,Closed with monetary relief,Yes,No,Closed
+CBA-000237,2017-02-26,Rewards credit card,Poor customer service,Web,NSW,2150,Closed with non-monetary relief,Yes,No,Closed
+CBA-000238,2017-03-05,Direct debit,Delayed processing,Referral,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000239,2017-03-14,Personal loan,Statement error,Referral,SA,5041,Closed without relief,Yes,No,Closed
+CBA-000240,2017-03-17,Superannuation,Incorrect fees or charges,Postal mail,QLD,4551,Closed with explanation,Yes,No,Closed
+CBA-000241,2017-04-10,Rewards credit card,Fraud or unauthorised transaction,Referral,QLD,4870,Closed with non-monetary relief,Yes,No,Closed
+CBA-000242,2017-04-12,International transfer,Difficulty contacting the bank,Web,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000243,2017-04-14,Savings account,Delayed processing,Phone,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000244,2017-04-21,International transfer,Account closed without notice,Web,VIC,3020,Closed without relief,Yes,No,Closed
+CBA-000245,2017-04-26,Store credit card,Poor customer service,Web,TAS,7320,Closed with explanation,Yes,Yes,Closed
+CBA-000246,2017-04-29,Foreign currency,Dispute not resolved,Referral,NSW,2170,Closed with monetary relief,Yes,No,Closed
+CBA-000247,2017-05-07,Fixed rate home loan,Account closed without notice,Web,WA,6100,Closed with explanation,Yes,Yes,Closed
+CBA-000248,2017-05-10,Store credit card,Delayed processing,Referral,WA,6210,In progress,Yes,No,In progress
+CBA-000249,2017-05-12,International transfer,Problem with a transaction,Web,SA,5000,Closed with explanation,Yes,No,Closed
+CBA-000250,2017-05-15,Line of credit,Delayed processing,Web,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000251,2017-05-16,Owner-occupier home loan,Fraud or unauthorised transaction,Web,WA,6100,Closed with explanation,Yes,No,Closed
+CBA-000252,2017-05-16,Platinum credit card,Interest rate not as advertised,Web,NSW,2010,Closed with explanation,Yes,Yes,Closed
+CBA-000253,2017-05-25,Term deposit,Poor customer service,Web,VIC,3350,Closed with explanation,Yes,Yes,Closed
+CBA-000254,2017-06-05,Online banking,Account closed without notice,Web,QLD,4101,Closed with explanation,Yes,No,Closed
+CBA-000255,2017-06-06,Store credit card,Dispute not resolved,Phone,VIC,3020,In progress,Yes,No,In progress
+CBA-000256,2017-06-08,Personal loan,Problem with a transaction,Web,QLD,4000,In progress,Yes,Yes,In progress
+CBA-000257,2017-06-13,Savings account,Dispute not resolved,Web,WA,6100,Closed with explanation,Yes,No,Closed
+CBA-000258,2017-07-01,Insurance,Interest rate not as advertised,Postal mail,QLD,4551,Closed with non-monetary relief,Yes,Yes,Closed
+CBA-000259,2017-07-05,Owner-occupier home loan,Dispute not resolved,Web,SA,5108,Closed with monetary relief,Yes,Yes,Closed
+CBA-000260,2017-07-20,Owner-occupier home loan,Interest rate not as advertised,Web,VIC,3350,Closed with monetary relief,Yes,Yes,Closed
+CBA-000261,2017-07-29,Personal loan,Problem with a transaction,Phone,ACT,2601,Closed with explanation,Yes,Yes,Closed
+CBA-000262,2017-08-12,Fixed rate home loan,Incorrect fees or charges,Referral,NSW,2250,Closed with non-monetary relief,Yes,No,Closed
+CBA-000263,2017-08-14,Owner-occupier home loan,Interest rate not as advertised,Email,NSW,2150,Closed with monetary relief,Yes,No,Closed
+CBA-000264,2017-08-17,Investment home loan,Delayed processing,Postal mail,VIC,3550,Closed with explanation,Yes,No,Closed
+CBA-000265,2017-09-01,Rewards credit card,Dispute not resolved,Postal mail,VIC,3550,Closed with monetary relief,Yes,No,Closed
+CBA-000266,2017-09-03,ATM access,Fraud or unauthorised transaction,Referral,NSW,2150,Closed without relief,Yes,No,Closed
+CBA-000267,2017-09-15,Foreign currency,Statement error,Web,NSW,2600,Closed without relief,Yes,No,Closed
+CBA-000268,2017-09-19,Fixed rate home loan,Delayed processing,Referral,NSW,2150,Closed with explanation,Yes,No,Closed
+CBA-000269,2017-09-21,Insurance,Problem with a transaction,Referral,SA,5000,Closed without relief,Yes,No,Closed
+CBA-000270,2017-09-24,Platinum credit card,Poor customer service,Web,WA,6017,Closed with non-monetary relief,Yes,No,Closed
+CBA-000271,2017-10-09,Low rate credit card,Statement error,Web,NSW,2170,Closed with monetary relief,Yes,No,Closed
+CBA-000272,2017-10-20,Insurance,Incorrect fees or charges,Referral,NSW,2170,Closed without relief,Yes,No,Closed
+CBA-000273,2017-11-07,Overdraft,Delayed processing,Web,VIC,3121,Closed with explanation,Yes,Yes,Closed
+CBA-000274,2017-11-11,Everyday transaction account,Incorrect fees or charges,Web,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000275,2017-11-12,Investment home loan,Poor customer service,Referral,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000276,2017-11-13,Low rate credit card,Statement error,Web,WA,6100,Closed with explanation,Yes,No,Closed
+CBA-000277,2017-11-14,International transfer,Delayed processing,Web,NSW,2500,Closed without relief,Yes,No,Closed
+CBA-000278,2017-11-29,Direct debit,Statement error,Phone,QLD,4207,Closed with non-monetary relief,Yes,Yes,Closed
+CBA-000279,2017-12-10,Debit card,Delayed processing,Web,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000280,2017-12-17,Youth account,Interest rate not as advertised,Postal mail,WA,6430,Closed with explanation,Yes,No,Closed
+CBA-000281,2017-12-18,Term deposit,Interest rate not as advertised,Web,NSW,2250,Closed with explanation,Yes,No,Closed
+CBA-000282,2017-12-19,Low rate credit card,Dispute not resolved,Phone,WA,6000,Closed with monetary relief,Yes,No,Closed
+CBA-000283,2017-12-19,Term deposit,Delayed processing,Referral,VIC,3350,Closed with monetary relief,Yes,No,Closed
+CBA-000284,2017-12-27,Overdraft,Dispute not resolved,Referral,QLD,4551,In progress,Yes,No,In progress
+CBA-000285,2017-12-30,Platinum credit card,Fraud or unauthorised transaction,Postal mail,NSW,2600,Closed with monetary relief,Yes,No,Closed
+CBA-000286,2018-01-07,Debit card,Problem with a transaction,Referral,ACT,2612,Closed with explanation,Yes,Yes,Closed
+CBA-000287,2018-01-22,Platinum credit card,Problem with a transaction,Referral,QLD,4350,Closed with explanation,Yes,No,Closed
+CBA-000288,2018-01-25,Rewards credit card,Incorrect fees or charges,Phone,QLD,4350,Closed with non-monetary relief,Yes,No,Closed
+CBA-000289,2018-01-26,ATM access,Account closed without notice,Referral,VIC,3121,Closed without relief,Yes,No,Closed
+CBA-000290,2018-02-06,Insurance,Interest rate not as advertised,Web,SA,5041,Closed with explanation,Yes,No,Closed
+CBA-000291,2018-02-15,Foreign currency,Account closed without notice,Web,VIC,3020,Closed with monetary relief,No,No,Closed
+CBA-000292,2018-02-16,Everyday transaction account,Delayed processing,Referral,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000293,2018-02-20,Youth account,Difficulty contacting the bank,Web,NSW,2600,Closed with non-monetary relief,Yes,No,Closed
+CBA-000294,2018-02-24,Everyday transaction account,Incorrect fees or charges,Web,NSW,2500,Closed without relief,Yes,No,Closed
+CBA-000295,2018-02-27,Personal loan,Interest rate not as advertised,Referral,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000296,2018-02-28,Store credit card,Interest rate not as advertised,Referral,VIC,3000,Closed with non-monetary relief,Yes,No,Closed
+CBA-000297,2018-03-01,Line of credit,Interest rate not as advertised,Referral,SA,5108,Closed with monetary relief,Yes,Yes,Closed
+CBA-000298,2018-03-08,Line of credit,Dispute not resolved,Web,NSW,2500,In progress,Yes,No,In progress
+CBA-000299,2018-03-09,Store credit card,Delayed processing,Web,VIC,3550,Closed with explanation,Yes,Yes,Closed
+CBA-000300,2018-03-10,Car loan,Incorrect fees or charges,Web,VIC,3550,Closed without relief,Yes,No,Closed
+CBA-000301,2018-03-14,Investment home loan,Interest rate not as advertised,Web,SA,5041,Closed with explanation,Yes,No,Closed
+CBA-000302,2018-03-16,Debit card,Problem with a transaction,Referral,SA,5041,Closed with explanation,Yes,Yes,Closed
+CBA-000303,2018-03-20,Savings account,Difficulty contacting the bank,Web,WA,6017,Closed without relief,Yes,Yes,Closed
+CBA-000304,2018-03-21,Fixed rate home loan,Problem with a transaction,Web,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000305,2018-03-25,Owner-occupier home loan,Statement error,Web,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000306,2018-03-26,ATM access,Interest rate not as advertised,Web,NSW,2150,Closed with explanation,Yes,No,Closed
+CBA-000307,2018-03-29,Low rate credit card,Interest rate not as advertised,Web,SA,5000,Closed with monetary relief,Yes,No,Closed
+CBA-000308,2018-03-31,Investment home loan,Poor customer service,Web,WA,6100,Closed with explanation,Yes,No,Closed
+CBA-000309,2018-04-14,Low rate credit card,Delayed processing,Postal mail,NSW,2010,In progress,Yes,No,In progress
+CBA-000310,2018-04-24,Rewards credit card,Statement error,Referral,VIC,3121,Closed with explanation,Yes,No,Closed
+CBA-000311,2018-05-14,Youth account,Account closed without notice,Web,SA,5000,Closed with explanation,Yes,Yes,Closed
+CBA-000312,2018-05-23,Rewards credit card,Incorrect fees or charges,Web,NSW,2500,Closed with non-monetary relief,Yes,No,Closed
+CBA-000313,2018-06-03,Store credit card,Poor customer service,Web,VIC,3121,Closed with explanation,Yes,No,Closed
+CBA-000314,2018-06-06,Superannuation,Account closed without notice,Phone,QLD,4207,Closed with explanation,Yes,No,Closed
+CBA-000315,2018-06-08,Foreign currency,Statement error,Referral,QLD,4350,Closed with explanation,Yes,No,Closed
+CBA-000316,2018-06-10,Youth account,Delayed processing,Referral,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000317,2018-06-12,Debit card,Delayed processing,Web,VIC,3020,Closed with monetary relief,Yes,No,Closed
+CBA-000318,2018-06-18,Car loan,Poor customer service,Referral,QLD,4000,Closed with monetary relief,Yes,No,Closed
+CBA-000319,2018-06-24,Insurance,Difficulty contacting the bank,Referral,WA,6000,Closed with monetary relief,Yes,Yes,Closed
+CBA-000320,2018-06-27,Platinum credit card,Poor customer service,Phone,NSW,2250,Closed with explanation,Yes,No,Closed
+CBA-000321,2018-07-01,Platinum credit card,Difficulty contacting the bank,Web,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000322,2018-07-07,Overdraft,Dispute not resolved,Web,VIC,3550,Closed with explanation,No,No,Closed
+CBA-000323,2018-07-14,Rewards credit card,Account closed without notice,Web,WA,6000,Closed with explanation,Yes,No,Closed
+CBA-000324,2018-07-18,Fixed rate home loan,Account closed without notice,Referral,ACT,2900,Closed with explanation,Yes,No,Closed
+CBA-000325,2018-07-25,Insurance,Statement error,Postal mail,NSW,2000,Closed with non-monetary relief,Yes,No,Closed
+CBA-000326,2018-08-01,Rewards credit card,Poor customer service,Referral,QLD,4207,Closed with explanation,Yes,No,Closed
+CBA-000327,2018-08-05,Savings account,Delayed processing,Web,NSW,2600,Closed with explanation,Yes,No,Closed
+CBA-000328,2018-08-12,Fixed rate home loan,Fraud or unauthorised transaction,Web,VIC,3020,In progress,Yes,No,In progress
+CBA-000329,2018-08-14,Fixed rate home loan,Dispute not resolved,Web,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000330,2018-08-14,Investment home loan,Incorrect fees or charges,Referral,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000331,2018-08-19,Line of credit,Statement error,Phone,TAS,7010,Closed with explanation,No,Yes,Closed
+CBA-000332,2018-09-03,Rewards credit card,Statement error,Web,VIC,3550,Closed with explanation,Yes,No,Closed
+CBA-000333,2018-09-15,Personal loan,Fraud or unauthorised transaction,Web,NSW,2600,Closed with explanation,Yes,No,Closed
+CBA-000334,2018-09-16,Superannuation,Dispute not resolved,Phone,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000335,2018-09-20,Savings account,Difficulty contacting the bank,Referral,ACT,2601,Closed with explanation,Yes,Yes,Closed
+CBA-000336,2018-09-21,Insurance,Problem with a transaction,Web,WA,6210,In progress,Yes,No,In progress
+CBA-000337,2018-09-22,Foreign currency,Difficulty contacting the bank,Referral,NSW,2000,Closed with monetary relief,Yes,No,Closed
+CBA-000338,2018-10-06,Youth account,Incorrect fees or charges,Web,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000339,2018-10-06,Savings account,Account closed without notice,Phone,NSW,2500,Closed with non-monetary relief,Yes,No,Closed
+CBA-000340,2018-10-17,Low rate credit card,Poor customer service,Referral,NSW,2500,Closed with monetary relief,Yes,No,Closed
+CBA-000341,2018-10-18,Platinum credit card,Dispute not resolved,Web,TAS,7250,In progress,Yes,No,In progress
+CBA-000342,2018-10-20,Car loan,Dispute not resolved,Referral,VIC,3550,Closed without relief,Yes,Yes,Closed
+CBA-000343,2018-10-28,Low rate credit card,Fraud or unauthorised transaction,Phone,QLD,4207,Closed with monetary relief,Yes,Yes,Closed
+CBA-000344,2018-11-02,Online banking,Difficulty contacting the bank,Web,ACT,2600,Closed with explanation,Yes,No,Closed
+CBA-000345,2018-11-07,Savings account,Account closed without notice,Phone,NSW,2600,Closed with explanation,Yes,No,Closed
+CBA-000346,2018-11-12,Everyday transaction account,Problem with a transaction,Referral,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000347,2018-11-15,Overdraft,Statement error,Web,SA,5000,Closed with explanation,Yes,No,Closed
+CBA-000348,2018-11-17,Foreign currency,Delayed processing,Referral,NSW,2010,Closed without relief,Yes,No,Closed
+CBA-000349,2018-11-18,Car loan,Poor customer service,Referral,NSW,2600,Closed without relief,Yes,No,Closed
+CBA-000350,2018-11-25,Foreign currency,Statement error,Referral,SA,5290,In progress,Yes,No,In progress
+CBA-000351,2018-12-03,Overdraft,Dispute not resolved,Web,WA,6430,Closed with non-monetary relief,No,Yes,Closed
+CBA-000352,2018-12-06,Line of credit,Interest rate not as advertised,Phone,NSW,2600,Closed without relief,Yes,No,Closed
+CBA-000353,2018-12-06,Insurance,Delayed processing,Web,QLD,4000,Closed with non-monetary relief,Yes,Yes,Closed
+CBA-000354,2018-12-08,Car loan,Incorrect fees or charges,Postal mail,VIC,3121,Closed with monetary relief,Yes,No,Closed
+CBA-000355,2018-12-08,Term deposit,Delayed processing,Web,VIC,3121,Closed with explanation,Yes,No,Closed
+CBA-000356,2018-12-08,Platinum credit card,Dispute not resolved,Referral,NSW,2500,Closed without relief,Yes,No,Closed
+CBA-000357,2019-01-15,Overdraft,Interest rate not as advertised,Web,VIC,3150,Closed without relief,Yes,No,Closed
+CBA-000358,2019-01-19,Youth account,Statement error,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000359,2019-01-24,Owner-occupier home loan,Interest rate not as advertised,Web,QLD,4101,Closed with explanation,Yes,No,Closed
+CBA-000360,2019-02-04,Store credit card,Poor customer service,Web,NSW,2170,Closed without relief,No,No,Closed
+CBA-000361,2019-02-10,ATM access,Poor customer service,Phone,QLD,4870,Closed with explanation,Yes,Yes,Closed
+CBA-000362,2019-02-11,Line of credit,Interest rate not as advertised,Referral,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000363,2019-02-16,Car loan,Dispute not resolved,Web,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000364,2019-02-18,Investment home loan,Account closed without notice,Web,VIC,3121,Closed with explanation,Yes,No,Closed
+CBA-000365,2019-03-04,Investment home loan,Delayed processing,Referral,VIC,3350,Closed with explanation,Yes,No,Closed
+CBA-000366,2019-03-06,Low rate credit card,Incorrect fees or charges,Referral,NSW,2250,Closed without relief,Yes,Yes,Closed
+CBA-000367,2019-03-08,Car loan,Difficulty contacting the bank,Referral,NSW,2150,Closed with explanation,Yes,Yes,Closed
+CBA-000368,2019-03-10,Insurance,Delayed processing,Web,QLD,4101,Closed with explanation,Yes,No,Closed
+CBA-000369,2019-03-13,Insurance,Poor customer service,Web,VIC,3121,Closed with explanation,Yes,Yes,Closed
+CBA-000370,2019-03-23,Overdraft,Statement error,Web,VIC,3550,Closed without relief,Yes,No,Closed
+CBA-000371,2019-03-25,Everyday transaction account,Poor customer service,Web,NSW,2600,Closed with non-monetary relief,Yes,No,Closed
+CBA-000372,2019-03-29,Store credit card,Difficulty contacting the bank,Referral,WA,6000,Closed without relief,Yes,No,Closed
+CBA-000373,2019-04-01,Personal loan,Interest rate not as advertised,Referral,NSW,2150,Closed with explanation,Yes,No,Closed
+CBA-000374,2019-04-13,Overdraft,Problem with a transaction,Referral,QLD,4207,Closed with explanation,Yes,No,Closed
+CBA-000375,2019-04-16,ATM access,Difficulty contacting the bank,Postal mail,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000376,2019-05-12,Platinum credit card,Statement error,Web,NSW,2150,Closed with explanation,Yes,No,Closed
+CBA-000377,2019-05-13,ATM access,Account closed without notice,Phone,NSW,2000,Closed with non-monetary relief,Yes,No,Closed
+CBA-000378,2019-05-17,Platinum credit card,Delayed processing,Web,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000379,2019-05-18,Personal loan,Poor customer service,Referral,NSW,2500,Closed without relief,Yes,Yes,Closed
+CBA-000380,2019-05-22,Youth account,Fraud or unauthorised transaction,Web,ACT,2601,Closed with explanation,Yes,No,Closed
+CBA-000381,2019-05-22,ATM access,Difficulty contacting the bank,Web,NSW,2600,Closed with monetary relief,Yes,Yes,Closed
+CBA-000382,2019-05-28,Low rate credit card,Statement error,Postal mail,VIC,3121,Closed with explanation,Yes,Yes,Closed
+CBA-000383,2019-06-08,Foreign currency,Fraud or unauthorised transaction,Web,SA,5290,Closed with explanation,Yes,No,Closed
+CBA-000384,2019-06-09,Direct debit,Difficulty contacting the bank,Postal mail,QLD,4870,Closed without relief,Yes,Yes,Closed
+CBA-000385,2019-06-13,Store credit card,Dispute not resolved,Web,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000386,2019-07-01,Car loan,Dispute not resolved,Postal mail,WA,6017,Closed with explanation,Yes,No,Closed
+CBA-000387,2019-07-04,Car loan,Poor customer service,Web,TAS,7010,Closed with explanation,Yes,No,Closed
+CBA-000388,2019-07-15,Fixed rate home loan,Statement error,Phone,VIC,3121,Closed with explanation,Yes,No,Closed
+CBA-000389,2019-07-16,Store credit card,Dispute not resolved,Referral,WA,6100,Closed with monetary relief,Yes,No,Closed
+CBA-000390,2019-07-16,Everyday transaction account,Problem with a transaction,Web,QLD,4207,Closed with explanation,Yes,Yes,Closed
+CBA-000391,2019-07-18,Everyday transaction account,Dispute not resolved,Postal mail,VIC,3121,Closed with explanation,Yes,Yes,Closed
+CBA-000392,2019-07-25,International transfer,Dispute not resolved,Referral,QLD,4207,Closed with explanation,Yes,No,Closed
+CBA-000393,2019-07-31,Superannuation,Delayed processing,Phone,NSW,2500,Closed with non-monetary relief,Yes,No,Closed
+CBA-000394,2019-08-05,Online banking,Poor customer service,Referral,QLD,4000,Closed with explanation,Yes,No,Closed
+CBA-000395,2019-08-17,Everyday transaction account,Difficulty contacting the bank,Referral,VIC,3000,In progress,Yes,No,In progress
+CBA-000396,2019-08-25,Insurance,Delayed processing,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000397,2019-08-29,Youth account,Fraud or unauthorised transaction,Web,NSW,2500,Closed with explanation,Yes,No,Closed
+CBA-000398,2019-09-03,Personal loan,Interest rate not as advertised,Referral,VIC,3121,Closed with non-monetary relief,Yes,No,Closed
+CBA-000399,2019-09-13,Direct debit,Account closed without notice,Web,NSW,2150,Closed with explanation,Yes,No,Closed
+CBA-000400,2019-09-15,Online banking,Statement error,Referral,VIC,3121,Closed with explanation,Yes,No,Closed
+CBA-000401,2019-09-15,Investment home loan,Statement error,Phone,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000402,2019-09-16,Personal loan,Statement error,Referral,QLD,4000,Closed with explanation,Yes,No,Closed
+CBA-000403,2019-10-06,Investment home loan,Delayed processing,Phone,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000404,2019-10-11,Car loan,Problem with a transaction,Referral,QLD,4000,Closed with explanation,Yes,No,Closed
+CBA-000405,2019-10-16,Store credit card,Poor customer service,Web,NSW,2250,Closed with explanation,Yes,Yes,Closed
+CBA-000406,2019-10-18,Foreign currency,Dispute not resolved,Phone,VIC,3020,In progress,Yes,Yes,In progress
+CBA-000407,2019-10-20,Investment home loan,Statement error,Referral,VIC,3000,Closed with explanation,Yes,No,Closed
+CBA-000408,2019-10-20,Owner-occupier home loan,Statement error,Web,NSW,2000,Closed without relief,Yes,No,Closed
+CBA-000409,2019-10-22,Line of credit,Difficulty contacting the bank,Phone,QLD,4207,Closed with explanation,Yes,No,Closed
+CBA-000410,2019-10-24,ATM access,Poor customer service,Referral,QLD,4000,Closed without relief,Yes,No,Closed
+CBA-000411,2019-10-30,Car loan,Account closed without notice,Web,NSW,2500,Closed without relief,Yes,No,Closed
+CBA-000412,2019-11-02,Fixed rate home loan,Dispute not resolved,Web,ACT,2600,Closed with explanation,Yes,No,Closed
+CBA-000413,2019-11-11,Everyday transaction account,Fraud or unauthorised transaction,Postal mail,NSW,2170,Closed with explanation,Yes,Yes,Closed
+CBA-000414,2019-11-26,Direct debit,Dispute not resolved,Web,QLD,4350,Closed with explanation,Yes,Yes,Closed
+CBA-000415,2019-11-30,Youth account,Interest rate not as advertised,Phone,NSW,2600,In progress,Yes,No,In progress
+CBA-000416,2019-12-12,Direct debit,Statement error,Web,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000417,2019-12-23,Superannuation,Dispute not resolved,Web,NSW,2170,Closed with explanation,Yes,No,Closed
+CBA-000418,2019-12-23,Store credit card,Fraud or unauthorised transaction,Web,NSW,2600,Closed with explanation,Yes,No,Closed
+CBA-000419,2020-01-09,Online banking,Interest rate not as advertised,Web,NSW,2010,Closed with explanation,Yes,Yes,Closed
+CBA-000420,2020-01-14,Youth account,Dispute not resolved,Postal mail,QLD,4551,Closed with explanation,Yes,Yes,Closed
+CBA-000421,2020-01-24,Overdraft,Incorrect fees or charges,Referral,QLD,4551,Closed with monetary relief,Yes,No,Closed
+CBA-000422,2020-02-02,Owner-occupier home loan,Incorrect fees or charges,Postal mail,QLD,4207,Closed with explanation,Yes,Yes,Closed
+CBA-000423,2020-02-06,Line of credit,Dispute not resolved,Web,NSW,2500,In progress,Yes,Yes,In progress
+CBA-000424,2020-02-06,Term deposit,Interest rate not as advertised,Web,ACT,2900,Closed without relief,Yes,No,Closed
+CBA-000425,2020-02-12,Youth account,Statement error,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000426,2020-02-24,Store credit card,Interest rate not as advertised,Referral,NSW,2600,Closed with explanation,Yes,No,Closed
+CBA-000427,2020-02-26,Superannuation,Poor customer service,Referral,NSW,2500,Closed with monetary relief,Yes,No,Closed
+CBA-000428,2020-03-09,Owner-occupier home loan,Difficulty contacting the bank,Web,NSW,2150,Closed with monetary relief,Yes,No,Closed
+CBA-000429,2020-03-10,Personal loan,Dispute not resolved,Web,NSW,2010,Closed with explanation,Yes,Yes,Closed
+CBA-000430,2020-03-11,Everyday transaction account,Fraud or unauthorised transaction,Referral,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000431,2020-03-15,Everyday transaction account,Difficulty contacting the bank,Referral,WA,6210,Closed with explanation,Yes,Yes,Closed
+CBA-000432,2020-03-16,Term deposit,Delayed processing,Web,VIC,3150,Closed with non-monetary relief,Yes,No,Closed
+CBA-000433,2020-03-19,Low rate credit card,Interest rate not as advertised,Web,NSW,2010,Closed with explanation,Yes,No,Closed
+CBA-000434,2020-03-28,Rewards credit card,Dispute not resolved,Web,VIC,3020,Closed with explanation,Yes,No,Closed
+CBA-000435,2020-03-30,Foreign currency,Poor customer service,Web,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000436,2020-04-13,Store credit card,Problem with a transaction,Referral,QLD,4101,Closed without relief,Yes,No,Closed
+CBA-000437,2020-04-20,Overdraft,Fraud or unauthorised transaction,Web,QLD,4101,Closed with explanation,Yes,Yes,Closed
+CBA-000438,2020-04-22,Rewards credit card,Account closed without notice,Web,QLD,4350,Closed with monetary relief,Yes,No,Closed
+CBA-000439,2020-04-27,Online banking,Delayed processing,Referral,SA,5000,Closed without relief,Yes,No,Closed
+CBA-000440,2020-05-03,Platinum credit card,Problem with a transaction,Referral,SA,5041,In progress,No,No,In progress
+CBA-000441,2020-05-13,Store credit card,Account closed without notice,Postal mail,QLD,4551,Closed with explanation,Yes,No,Closed
+CBA-000442,2020-06-03,Rewards credit card,Fraud or unauthorised transaction,Web,QLD,4870,Closed with explanation,Yes,No,Closed
+CBA-000443,2020-06-07,Overdraft,Difficulty contacting the bank,Web,NSW,2000,Closed without relief,Yes,No,Closed
+CBA-000444,2020-06-08,Personal loan,Dispute not resolved,Phone,QLD,4101,Closed with monetary relief,Yes,No,Closed
+CBA-000445,2020-06-18,International transfer,Statement error,Web,NSW,2000,Closed with explanation,Yes,No,Closed
+CBA-000446,2020-06-21,Low rate credit card,Statement error,Web,QLD,4000,Closed with monetary relief,Yes,No,Closed
+CBA-000447,2020-06-22,Investment home loan,Interest rate not as advertised,Phone,VIC,3550,Closed with explanation,Yes,Yes,Closed
+CBA-000448,2020-06-28,Fixed rate home loan,Interest rate not as advertised,Web,QLD,4350,Closed without relief,Yes,Yes,Closed
+CBA-000449,2020-07-03,Low rate credit card,Statement error,Referral,WA,6017,Closed without relief,Yes,No,Closed
+CBA-000450,2020-07-07,Owner-occupier home loan,Delayed processing,Web,TAS,7000,Closed without relief,Yes,Yes,Closed
+CBA-000451,2020-07-08,Everyday transaction account,Delayed processing,Phone,NSW,2150,Closed with explanation,Yes,Yes,Closed
+CBA-000452,2020-07-09,Platinum credit card,Account closed without notice,Web,QLD,4551,Closed with non-monetary relief,Yes,No,Closed
+CBA-000453,2020-07-16,Car loan,Incorrect fees or charges,Postal mail,SA,5108,Closed with non-monetary relief,No,No,Closed
+CBA-000454,2020-07-25,Everyday transaction account,Difficulty contacting the bank,Web,VIC,3550,Closed with non-monetary relief,Yes,No,Closed
+CBA-000455,2020-07-26,Superannuation,Fraud or unauthorised transaction,Referral,NSW,2600,Closed with monetary relief,Yes,No,Closed
+CBA-000456,2020-08-06,Store credit card,Statement error,Referral,QLD,4551,Closed without relief,Yes,No,Closed
+CBA-000457,2020-08-17,Car loan,Account closed without notice,Web,SA,5000,Closed with non-monetary relief,Yes,Yes,Closed
+CBA-000458,2020-08-22,Youth account,Account closed without notice,Web,SA,5108,Closed without relief,Yes,No,Closed
+CBA-000459,2020-08-29,Superannuation,Statement error,Phone,VIC,3121,Closed with monetary relief,Yes,No,Closed
+CBA-000460,2020-09-21,Rewards credit card,Poor customer service,Web,TAS,7010,Closed with monetary relief,Yes,Yes,Closed
+CBA-000461,2020-10-04,Low rate credit card,Incorrect fees or charges,Referral,VIC,3150,Closed with explanation,Yes,No,Closed
+CBA-000462,2020-11-03,Everyday transaction account,Interest rate not as advertised,Web,VIC,3121,Closed with non-monetary relief,Yes,Yes,Closed
+CBA-000463,2020-11-06,Car loan,Problem with a transaction,Web,NSW,2000,Closed without relief,Yes,No,Closed
+CBA-000464,2020-11-18,Line of credit,Dispute not resolved,Web,QLD,4101,Closed with non-monetary relief,Yes,Yes,Closed
+CBA-000465,2020-11-22,Rewards credit card,Account closed without notice,Web,NSW,2600,Closed without relief,Yes,No,Closed
+CBA-000466,2020-11-28,Rewards credit card,Delayed processing,Referral,SA,5108,Closed without relief,No,No,Closed
+CBA-000467,2020-12-07,Store credit card,Fraud or unauthorised transaction,Referral,WA,6100,Closed with explanation,Yes,No,Closed
