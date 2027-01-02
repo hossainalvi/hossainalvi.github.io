@@ -4,7 +4,7 @@
 import { PROJECTS, SKILLS } from '../content.js?v=1';
 import { loadData, run, fmt, cap } from './engine.js?v=2';
 
-const SERVER = 'https://portfolio-ai.hossainalvi.workers.dev/project';
+const SERVER = 'https://portfolio-ai.hossainalvi.workers.dev';
 const here = location.pathname.split('/').pop().replace(/\.html$/, ''), me = PROJECTS.find(p => p.page.replace('.html', '') === (document.documentElement.dataset.project || here));
 if (me) start();
 
@@ -19,7 +19,7 @@ async function start() {
   const bot = button('ask-bot', null, open);
   bot.innerHTML = BOT; bot.setAttribute('aria-haspopup', 'dialog'); bot.title = 'Ask my project'; add(bot, el('span', '', 'Ask my project'));
   const box = el('dialog', 'ask ask--project'); box.setAttribute('aria-labelledby', 'ask-title');
-  box.innerHTML = `<div class="ask-top"><div class="ask-head">${BOT}<h2 id="ask-title">Ask my project</h2><button class="ask-x" type="button" aria-label="Close">&times;</button></div>
+  box.innerHTML = `<div class="ask-top"><div class="ask-head">${BOT}<h2 id="ask-title">Ask my project</h2><button class="ask-mic" type="button" aria-label="Talk instead of typing" title="Voice mode"></button><button class="ask-x" type="button" aria-label="Close">&times;</button></div>
 <form class="ask-form"><input type="text" maxlength="200" autocomplete="off" enterkeyhint="search" placeholder="Ask about this project" aria-label="Your question"><button type="submit">Ask</button></form></div>
 <div class="ask-body" tabindex="-1" aria-live="polite"></div>`;
   document.body.append(bot, box);
@@ -27,12 +27,27 @@ async function start() {
   let def, ready;
   const prepare = () => ready ||= fetch(new URL(me.id + '.json?v=1', import.meta.url)).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(d => { def = d; loadData(d, import.meta.url).catch(() => {}); return d; }).catch(e => { ready = null; throw e; });
 
+  /* ---------- voice mode: the code for it loads only when the microphone is clicked ---------- */
+  const MIC = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0v-5a3 3 0 0 1 3-3z"/><path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3"/></svg>', KEYS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="18" height="12" rx="2.5"/><path d="M7 10h.01M10.3 10h.01M13.7 10h.01M17 10h.01M8 14h8"/></svg>';
+  const mic = box.querySelector('.ask-mic'); let voice = null, starting = false;
+  const micLook = on => { mic.innerHTML = on ? KEYS : MIC; mic.title = on ? 'Back to typing' : 'Voice mode'; mic.setAttribute('aria-label', on ? 'Back to typing' : 'Talk instead of typing'); }; micLook(false);
+  mic.addEventListener('click', async () => {
+    if (voice) return voice.stop(true); if (starting) return; starting = true;
+    try {
+      const [{ startVoice }] = await Promise.all([import('./voice.js?v=1'), prepare()]); if (!box.open) return;
+      micLook(true); home(); voice = startVoice({ box, def, bot: BOT, server: SERVER, askServer: (q, signal, before) => askServer(q, signal, before), onEnd: back => { voice = null; micLook(false); if (back) mic.focus({ preventScroll: true }); } });
+    } catch (e) { console.warn('Voice mode:', e?.message); show(el('p', 'ask-answer', 'Voice mode didn’t load.'), el('p', 'ask-note', 'Check your internet and try again, or type your question above.'), def && hintButtons(about())); }
+    finally { starting = false; }
+  });
+  box.addEventListener('close', () => voice?.stop());
+
   async function open() {
     if (def && (atHome || !body.childElementCount)) home();   /* already loaded, for example while the mouse was over the bot */
     box.showModal(); if (matchMedia('(pointer: fine)').matches) input.focus(); else body.focus({ preventScroll: true });
     if (!def) { waiting('Getting the project ready'); try { await prepare(); home(); } catch { show(el('p', 'ask-note', 'The project details didn’t load. Please close this and try again.')); } }
   }
   function close() {
+    voice?.stop();
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return box.close();
     box.classList.add('is-closing'); setTimeout(() => { box.classList.remove('is-closing'); box.close(); }, 160);
   }
@@ -135,9 +150,9 @@ async function start() {
     if (r.kind === 'not_covered') return missing(q, r.answer);
     return unrelated(q);
   }
-  async function askServer(text, signal) {
+  async function askServer(text, signal, before) {
     if (window.askPreview) return window.askPreview(def, text, signal);      /* preview pages only */
-    const r = await fetch(SERVER, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ project: me.id, text }), signal });
+    const r = await fetch(SERVER + '/project', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ project: me.id, text, ...(before && { before }) }), signal });
     if (!r.ok) throw new Error(r.status); return r.json();
   }
   async function ask(text) {

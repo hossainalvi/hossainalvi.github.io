@@ -1,0 +1,25 @@
+/* Voice mode inside the "Ask my project" card. */
+.ask-mic { display: grid; place-items: center; width: 44px; height: 44px; margin: -6px -6px -6px 0; padding: 0; border: 1px solid var(--ln); border-radius: 50%; background: var(--soft); color: var(--accent); cursor: pointer; transition: border-color 160ms ease, transform 140ms var(--ease-out); }
+.ask-head .ask-mic svg { width: 22px; height: 22px; } .ask-mic:active { transform: scale(0.95); }
+@media (hover: hover) and (pointer: fine) { .ask-mic:hover { border-color: var(--accent); } }
+.ask.is-voice .ask-form, .ask.is-voice .ask-body { display: none; }
+.ask.is-voice .ask-head { margin-bottom: 0; }
+.ask-voice { display: flex; flex-direction: column; align-items: center; min-height: 0; padding: 12px 22px 24px; overflow-y: auto; text-align: center; animation: ask-fade 260ms ease; }
+.ask-orb { position: relative; flex: none; display: grid; place-items: center; width: min(310px, 74vw, 44dvh); aspect-ratio: 1; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--accent); cursor: pointer; } .ask-orb:disabled { cursor: default; color: var(--accent); }
+.ask-orb canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.ask-face { position: relative; display: grid; place-items: center; width: 34%; } .ask-face svg { display: block; width: 100%; height: auto; transition: opacity 240ms ease, transform 300ms var(--ease-out); }
+[data-state="muted"] .ask-face svg, [data-state="trouble"] .ask-face svg, [data-state="starting"] .ask-face svg { opacity: 0.5; } [data-state="thinking"] .ask-face svg { transform: scale(0.93); }
+.ask-state { margin: 0; font: 600 1.15rem/1.3 "Space Grotesk", Inter, sans-serif; color: var(--text); }
+.ask-help { min-height: 1.45em; margin: 5px 0 0; max-width: 31ch; color: var(--muted); font-size: 0.93rem; line-height: 1.45; }
+.ask-controls { display: flex; gap: 26px; margin-top: 18px; } .ask-controls[hidden] { display: none; }
+.ask-round { display: grid; justify-items: center; gap: 7px; min-width: 64px; padding: 0; border: 0; background: none; color: var(--muted); font: 500 0.86rem Inter, sans-serif; cursor: pointer; }
+.ask-round svg { box-sizing: border-box; width: 56px; height: 56px; padding: 16px; border: 1px solid var(--ln); border-radius: 50%; background: var(--soft); color: var(--text); transition: border-color 160ms ease, transform 140ms var(--ease-out); }
+.ask-round:active svg { transform: scale(0.95); } .ask-round[aria-pressed="true"] svg { border-color: var(--accent); color: var(--accent); } .ask-round--end svg { border-color: transparent; background: var(--fill); color: var(--on); }
+.ask .ask-round:focus-visible { border-radius: 14px; }
+.ask-retry { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 16px; } .ask-retry:empty { display: none; }
+@media (hover: hover) and (pointer: fine) { .ask-round:hover svg { border-color: var(--accent); } }
+/* Short screens, such as a phone held sideways: the bot on the left, the words and buttons on the right */
+@media (max-height: 560px) {
+  .ask-voice { display: grid; grid-template-columns: auto minmax(0, 1fr); align-content: center; gap: 0 14px; padding: 8px 18px 14px; }
+  .ask-orb { grid-row: 1 / 5; align-self: center; width: min(200px, 50dvh); } .ask-controls, .ask-retry { justify-content: center; margin-top: 10px; } .ask-round svg { width: 48px; height: 48px; padding: 13px; } .ask-state { align-self: end; } .ask-help { margin-inline: auto; }
+}
